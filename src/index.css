@@ -1,0 +1,4045 @@
+/* ==============================================================================
+   Thai Flood Spatial Knowledge Graph — GIS Research Workspace Theme
+   Clean, Precision-Oriented, High Data-Density GIS Interface (No AI-Slop)
+   Supports Light Mode (Default) and Dark Mode
+   ============================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==============================================================================
+   Theme Variable Definitions
+   ============================================================================== */
+
+/* 1. Light Theme (DEFAULT) */
+:root,
+.gis-workspace.theme-light {
+  --gis-bg-darkest: #f1f5f9;
+  --gis-bg-header: #ffffff;
+  --gis-bg-sidebar: #ffffff;
+  --gis-bg-panel: #f8fafc;
+  --gis-bg-card: #ffffff;
+  --gis-bg-hover: #f1f5f9;
+  
+  --gis-border: #e2e8f0;
+  --gis-border-light: #cbd5e1;
+  --gis-border-accent: #0284c7;
+  
+  --gis-text-bright: #0f172a;
+  --gis-text-main: #334155;
+  --gis-text-muted: #64748b;
+  --gis-text-dim: #94a3b8;
+  
+  --gis-hazard-red: #dc2626;
+  --gis-hazard-red-bg: rgba(220, 38, 38, 0.1);
+  
+  --gis-shelter-green: #059669;
+  --gis-shelter-green-bg: rgba(5, 150, 105, 0.1);
+  
+  --gis-prov-cyan: #0284c7;
+  --gis-prov-cyan-light: #0369a1;
+  
+  --gis-popup-bg: #ffffff;
+  --gis-popup-border: #cbd5e1;
+  --gis-popup-text: #1e293b;
+  --gis-popup-text-bright: #0f172a;
+  
+  --gis-badge-bg: #ffffff;
+  --gis-badge-border: #0284c7;
+  --gis-badge-text: #0f172a;
+  --gis-badge-count: #0284c7;
+  --gis-badge-shadow: rgba(0, 0, 0, 0.15);
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* 2. Dark Theme */
+.gis-workspace.theme-dark {
+  --gis-bg-darkest: #070a10;
+  --gis-bg-header: #0b0f17;
+  --gis-bg-sidebar: #0b0f17;
+  --gis-bg-panel: #111827;
+  --gis-bg-card: #151d2f;
+  --gis-bg-hover: #1e293b;
+  
+  --gis-border: #1e293b;
+  --gis-border-light: #334155;
+  --gis-border-accent: #0284c7;
+  
+  --gis-text-bright: #f8fafc;
+  --gis-text-main: #cbd5e1;
+  --gis-text-muted: #64748b;
+  --gis-text-dim: #475569;
+  
+  --gis-hazard-red: #ef4444;
+  --gis-hazard-red-bg: rgba(239, 68, 68, 0.15);
+  
+  --gis-shelter-green: #10b981;
+  --gis-shelter-green-bg: rgba(16, 185, 129, 0.15);
+  
+  --gis-prov-cyan: #0284c7;
+  --gis-prov-cyan-light: #38bdf8;
+  
+  --gis-popup-bg: #0f172a;
+  --gis-popup-border: #334155;
+  --gis-popup-text: #cbd5e1;
+  --gis-popup-text-bright: #f8fafc;
+  
+  --gis-badge-bg: #0b0f17;
+  --gis-badge-border: #0284c7;
+  --gis-badge-text: #f8fafc;
+  --gis-badge-count: #38bdf8;
+  --gis-badge-shadow: rgba(0, 0, 0, 0.8);
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--gis-bg-darkest);
+  font-family: var(--font-sans);
+  color: var(--gis-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--gis-bg-darkest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gis-border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gis-border-light);
+}
+
+/* Workspace Layout */
+.gis-workspace {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background-color: var(--gis-bg-darkest);
+  color: var(--gis-text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 1. Header Bar (Solid & Compact) */
+.gis-header {
+  height: 50px;
+  background-color: var(--gis-bg-header);
+  border-bottom: 1px solid var(--gis-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 16px;
+  z-index: 1000;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--gis-border);
+}
+
+.brand-text-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-title {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gis-text-bright);
+  white-space: nowrap;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gis-prov-cyan);
+  background-color: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Header Middle Search Slot */
+.header-search-slot {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+
+.gis-search-container {
+  width: 100%;
+  position: relative;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--gis-text-muted);
+  pointer-events: none;
+}
+
+.gis-input.search-input-field {
+  width: 100%;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 6px 30px 6px 30px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--gis-text-bright);
+  transition: all 0.15s ease;
+}
+
+.gis-input.search-input-field:focus {
+  outline: none;
+  border-color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-card);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+}
+
+.search-spinner {
+  position: absolute;
+  right: 28px;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--gis-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.search-clear-btn:hover {
+  color: var(--gis-text-bright);
+}
+
+/* Autocomplete Dropdown Menu */
+.search-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 2000;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.dropdown-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gis-border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gis-text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown-meta {
+  color: var(--gis-prov-cyan);
+  font-size: 9px;
+}
+
+.dropdown-items-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gis-border);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.search-result-row:hover {
+  background-color: var(--gis-bg-hover);
+}
+
+.result-main-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-name-en {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gis-text-bright);
+}
+
+.result-name-th {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+}
+
+.result-sub-info {
+  font-size: 10px;
+  color: var(--gis-text-dim);
+  display: flex;
+  gap: 8px;
+}
+
+.result-coords {
+  font-family: var(--font-mono);
+}
+
+.dropdown-presets-box {
+  padding: 10px 12px;
+}
+
+.preset-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.preset-chip {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-main);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.preset-chip:hover {
+  border-color: var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-hover);
+}
+
+/* Header Actions & SPARQL Button */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.btn-sparql-trigger {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-prov-cyan);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn-sparql-trigger:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-prov-cyan);
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.2);
+}
+
+.sparql-tag-icon {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #10b981;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-bright);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-border-light);
+  color: var(--gis-prov-cyan);
+}
+
+/* 2. Main Workspace Body (Sidebar + Map) */
+.gis-body {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 50px);
+  position: relative;
+}
+
+/* Left Sidebar (Data Density Inspector) */
+.gis-sidebar {
+  width: 320px;
+  background-color: var(--gis-bg-sidebar);
+  border-right: 1px solid var(--gis-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  flex-shrink: 0;
+  overflow-y: auto;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gis-border);
+}
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gis-text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Spatial Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.metric-cell {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-num {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+  line-height: 1.1;
+}
+
+.metric-num.prov { color: var(--gis-prov-cyan); }
+.metric-num.hazard { color: var(--gis-hazard-red); }
+.metric-num.shelter { color: var(--gis-shelter-green); }
+
+.metric-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gis-text-muted);
+  margin-top: 3px;
+}
+
+/* Layer Filter Toggles */
+.layers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layer-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.layer-toggle-row:hover {
+  background-color: var(--gis-bg-hover);
+}
+
+.layer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gis-text-bright);
+}
+
+.layer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.layer-dot.hazard { background-color: var(--gis-hazard-red); }
+.layer-dot.shelter { background-color: var(--gis-shelter-green); }
+
+.layer-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--gis-prov-cyan);
+  cursor: pointer;
+}
+
+/* Inspector / Drilldown Details */
+.inspector-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.inspector-placeholder {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--gis-text-muted);
+  padding: 12px 14px;
+  background-color: var(--gis-bg-panel);
+  border: 1px dashed var(--gis-border);
+  border-radius: 4px;
+}
+
+.province-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.province-header-box {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-left: 3px solid var(--gis-prov-cyan);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.prov-title-en {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+}
+
+.prov-title-th {
+  font-size: 12px;
+  color: var(--gis-text-muted);
+}
+
+.prov-quick-stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.prov-quick-stats span {
+  color: var(--gis-text-muted);
+}
+.prov-quick-stats strong {
+  color: var(--gis-text-bright);
+}
+
+.child-locations-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+
+.child-loc-item {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.child-loc-name {
+  font-weight: 600;
+  color: var(--gis-text-bright);
+}
+
+.child-loc-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gis-text-muted);
+  margin-top: 2px;
+}
+
+.btn-reset-view {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border-light);
+  color: var(--gis-text-bright);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  transition: all 0.1s ease;
+}
+
+.btn-reset-view:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-prov-cyan);
+}
+
+/* Map Container */
+.gis-map-viewport {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background-color: var(--gis-bg-darkest);
+}
+
+#leaflet-map {
+  width: 100%;
+  height: 100%;
+  background: var(--gis-bg-darkest);
+}
+
+/* Loading Overlay */
+.gis-loader {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 4px;
+  padding: 6px 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gis-text-bright);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.loader-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(2, 132, 199, 0.2);
+  border-top-color: var(--gis-prov-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==============================================================================
+   Custom Leaflet Minimalist Markers (Compact & Non-Overlapping)
+   ============================================================================== */
+
+/* 1. Level 1: Compact Province Badge (Micro Pin) */
+.custom-prov-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.prov-micro-badge {
+  background-color: var(--gis-badge-bg);
+  border: 1px solid var(--gis-badge-border);
+  color: var(--gis-badge-text);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px var(--gis-badge-shadow);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transition: border-color 0.1s ease, transform 0.1s ease, background-color 0.1s ease;
+}
+
+.prov-micro-badge:hover {
+  border-color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-hover);
+  transform: scale(1.15);
+  z-index: 99999 !important;
+}
+
+.prov-micro-badge .badge-count {
+  color: var(--gis-badge-count);
+  font-weight: 700;
+}
+
+/* 2. Level 2: Child Flood Hazard Pin */
+.custom-flood-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flood-micro-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(239, 68, 68, 0.8);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.flood-micro-dot:hover {
+  transform: scale(1.4);
+}
+
+/* 3. Level 2: Child Evacuation Shelter Pin */
+.custom-evac-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evac-micro-diamond {
+  width: 10px;
+  height: 10px;
+  background-color: #10b981;
+  border: 1.5px solid #ffffff;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 5px rgba(16, 185, 129, 0.8);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.evac-micro-diamond:hover {
+  transform: rotate(45deg) scale(1.4);
+}
+
+/* 4. Search Focus Pin */
+.custom-search-focus-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-focus-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.5);
+  animation: pulse-pin 1.2s infinite;
+}
+
+.search-focus-pin.hazard {
+  background-color: var(--gis-hazard-red);
+}
+
+.search-focus-pin.shelter {
+  background-color: var(--gis-shelter-green);
+}
+
+@keyframes pulse-pin {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(2, 132, 199, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+}
+
+/* ==============================================================================
+   Custom Leaflet Popup Styles (Precision Research Dark/Light Card)
+   ============================================================================== */
+.leaflet-popup-content-wrapper {
+  background: var(--gis-popup-bg) !important;
+  color: var(--gis-popup-text) !important;
+  border: 1px solid var(--gis-popup-border) !important;
+  border-radius: 4px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--gis-popup-bg) !important;
+  border: 1px solid var(--gis-popup-border) !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  line-height: 1.45 !important;
+  min-width: 280px;
+  max-width: 360px;
+}
+
+.popup-header {
+  border-bottom: 1px solid var(--gis-border);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+.popup-triplet-loc-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gis-prov-cyan);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.popup-triplet-loc-badge.shelter {
+  color: var(--gis-shelter-green);
+}
+
+.popup-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+}
+
+.popup-sub {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+}
+
+.popup-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.popup-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.popup-badge.hazard {
+  background: var(--gis-hazard-red-bg);
+  color: var(--gis-hazard-red);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.popup-badge.shelter {
+  background: var(--gis-shelter-green-bg);
+  color: var(--gis-shelter-green);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.popup-badge.admin {
+  background: rgba(3, 105, 161, 0.12);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+.popup-badge.cat {
+  background: rgba(100, 116, 139, 0.12);
+  color: var(--gis-text-dim);
+  border: 1px solid var(--gis-border);
+}
+
+.popup-coord-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.popup-coord {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--gis-text-dim);
+}
+
+.popup-gmaps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #0284c7 !important;
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  padding: 1px 6px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.popup-gmaps-btn:hover {
+  background: #0284c7;
+  color: #ffffff !important;
+  border-color: #0284c7;
+}
+
+.child-loc-gmaps-link {
+  font-size: 8.5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #0284c7 !important;
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  padding: 0 4px;
+  border-radius: 2px;
+  text-decoration: none;
+  margin-left: auto;
+  transition: all 0.15s ease;
+}
+
+.child-loc-gmaps-link:hover {
+  background: #0284c7;
+  color: #ffffff !important;
+}
+
+.popup-address {
+  font-size: 10px;
+  color: var(--gis-text-muted);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.popup-shelter-verify {
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--gis-shelter-green);
+  font-weight: 500;
+}
+
+/* Level 2 District Summary Popup */
+.popup-district-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  margin-bottom: 8px;
+  color: var(--gis-text-main);
+}
+
+.btn-popup-drill-district {
+  width: 100%;
+  background: var(--gis-prov-cyan);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-popup-drill-district:hover {
+  opacity: 0.9;
+}
+
+/* Level 3 Semantic Triplet Events List */
+.popup-events-list {
+  border-top: 1px dashed var(--gis-border);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+.popup-events-heading {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gis-text-dim);
+  margin-bottom: 6px;
+}
+
+.popup-event-item {
+  font-size: 10.5px;
+  color: var(--gis-text-main);
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.08);
+  border-left: 3px solid var(--gis-prov-cyan);
+}
+
+.popup-event-title {
+  font-weight: 600;
+  color: var(--gis-text-bright);
+  margin-bottom: 4px;
+}
+
+/* Semantic Triplet Rows (TIME & IMPACT) */
+.popup-triplet-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 9.5px;
+}
+
+.popup-triplet-row .triplet-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 8px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  min-width: 42px;
+  text-align: center;
+}
+
+.popup-triplet-row.time-row .triplet-tag {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0284c7;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.popup-triplet-row.impact-row .triplet-tag {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.popup-triplet-row .triplet-data {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.popup-pub-date {
+  font-size: 9px;
+  color: var(--gis-text-dim);
+  font-family: var(--font-mono);
+}
+
+.popup-time-chips,
+.popup-impact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 1px;
+}
+
+.popup-time-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0284c7;
+  font-family: var(--font-mono);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+.popup-time-badge.dim {
+  color: var(--gis-text-dim);
+  background: transparent;
+  border: 1px dashed var(--gis-border);
+}
+
+.popup-impact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 500;
+  background: var(--gis-bg-header, #f1f5f9);
+  color: var(--gis-text-bright);
+  border: 1px solid var(--gis-border, #cbd5e1);
+  line-height: 1.3;
+}
+
+.popup-impact-pill .popup-impact-cat {
+  color: var(--gis-text-muted, #64748b);
+  font-weight: 500;
+}
+
+.popup-impact-pill .popup-impact-val {
+  font-weight: 600;
+}
+
+.popup-impact-pill.variant-relief {
+  background: rgba(16, 185, 129, 0.08);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-relief {
+  color: #34d399;
+}
+
+.popup-impact-pill.variant-damage {
+  background: rgba(239, 68, 68, 0.08);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-damage {
+  color: #f87171;
+}
+
+.popup-impact-pill.variant-fatality,
+.popup-impact-pill.variant-injury {
+  background: rgba(225, 29, 72, 0.08);
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-fatality,
+.theme-dark .popup-impact-pill.variant-injury {
+  color: #fb7185;
+}
+
+.popup-impact-pill.variant-household,
+.popup-impact-pill.variant-human,
+.popup-impact-pill.variant-displaced {
+  background: rgba(59, 130, 246, 0.08);
+  color: #1d4ed8;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-household,
+.theme-dark .popup-impact-pill.variant-human,
+.theme-dark .popup-impact-pill.variant-displaced {
+  color: #60a5fa;
+}
+
+.popup-impact-pill.variant-structural,
+.popup-impact-pill.variant-village,
+.popup-impact-pill.variant-infra {
+  background: rgba(217, 119, 6, 0.08);
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-structural,
+.theme-dark .popup-impact-pill.variant-village,
+.theme-dark .popup-impact-pill.variant-infra {
+  color: #fbbf24;
+}
+
+.popup-impact-pill.variant-farmland {
+  background: rgba(16, 185, 129, 0.08);
+  color: #15803d;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-farmland {
+  color: #4ade80;
+}
+
+.popup-impact-pill.variant-hydro {
+  background: rgba(14, 165, 233, 0.08);
+  color: #0369a1;
+  border-color: rgba(14, 165, 233, 0.3);
+}
+.theme-dark .popup-impact-pill.variant-hydro {
+  color: #38bdf8;
+}
+
+.popup-impact-pill.more {
+  background: var(--gis-bg-panel);
+  color: var(--gis-text-muted);
+  border-style: dashed;
+}
+
+.popup-impact-pill.dim {
+  color: var(--gis-text-dim);
+  background: transparent;
+  border: 1px dashed var(--gis-border);
+}
+
+.popup-impact-section-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--gis-text-muted, #64748b);
+  margin-top: 4px;
+  margin-bottom: 3px;
+}
+.popup-impact-section-label.site-specific {
+  color: #0284c7;
+}
+.theme-dark .popup-impact-section-label.site-specific {
+  color: #38bdf8;
+}
+.popup-impact-section-label.event-aggregate {
+  color: #64748b;
+}
+
+.popup-impact-no-specific {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px dashed var(--gis-border, #cbd5e1);
+  margin-bottom: 4px;
+}
+.popup-impact-no-specific .no-specific-badge {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gis-text-muted, #64748b);
+  background: var(--gis-bg-header, #f1f5f9);
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-bottom: 2px;
+}
+.popup-impact-no-specific .no-specific-text {
+  font-size: 9.5px;
+  color: var(--gis-text-dim, #94a3b8);
+  line-height: 1.35;
+}
+
+.popup-event-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dotted var(--gis-border);
+}
+
+/* ==============================================================================
+   Floating Spatial Breadcrumb Bar
+   ============================================================================== */
+.gis-map-breadcrumbs {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.breadcrumb-node {
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gis-text-dim);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+
+.breadcrumb-node:hover {
+  color: var(--gis-text-bright);
+  background: rgba(148, 163, 184, 0.15);
+}
+
+.breadcrumb-node.active {
+  color: var(--gis-prov-cyan);
+  background: rgba(2, 132, 199, 0.12);
+}
+
+.breadcrumb-separator {
+  color: var(--gis-text-dim);
+  font-size: 12px;
+  user-select: none;
+}
+
+.breadcrumb-all-btn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: all 0.15s ease;
+}
+
+.breadcrumb-all-btn:hover {
+  background: rgba(245, 158, 11, 0.25);
+}
+
+/* ==============================================================================
+   Level 2 District Pillar Markers
+   ============================================================================== */
+.custom-district-marker {
+  background: transparent;
+}
+
+.district-pillar-badge {
+  background: var(--gis-bg-header);
+  border: 1.5px solid var(--gis-prov-cyan);
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.district-pillar-badge:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+  border-color: #0ea5e9;
+}
+
+.d-pillar-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+  margin-bottom: 2px;
+}
+
+.d-pillar-stats {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  font-size: 9px;
+  font-family: var(--font-mono);
+}
+
+.d-pillar-stats .d-stat.hazard {
+  color: var(--gis-hazard-red);
+  background: var(--gis-hazard-red-bg);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.d-pillar-stats .d-stat.events {
+  color: var(--gis-prov-cyan);
+  background: rgba(2, 132, 199, 0.1);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ==============================================================================
+   ProvinceDetailCard Synchronized Elements
+   ============================================================================== */
+.event-time-meta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-narrative-time-tag {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #0284c7;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.event-time-box {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: rgba(14, 165, 233, 0.06);
+  border: 1px solid rgba(14, 165, 233, 0.18);
+  border-radius: 4px;
+}
+
+.event-time-heading {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #0284c7;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.event-time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.event-time-pill {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--gis-text-main);
+  background: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.event-impacts-row {
+  margin-top: 6px;
+  padding: 5px 8px;
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 4px;
+}
+
+.event-impacts-heading {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #d97706;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.event-impacts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* District Tab Level 3 Enhancements */
+.district-group-card.active-district {
+  border-color: var(--gis-prov-cyan);
+  box-shadow: 0 0 0 1px var(--gis-prov-cyan);
+}
+
+.active-l3-pill {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 8.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--gis-prov-cyan);
+  color: #ffffff;
+}
+
+.district-actions-row {
+  margin: 6px 0;
+}
+
+.btn-district-drilldown {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-district-drilldown:hover {
+  background: var(--gis-prov-cyan);
+  color: #ffffff;
+}
+
+.btn-district-drilldown.selected {
+  background: var(--gis-prov-cyan);
+  color: #ffffff;
+}
+
+/* ==============================================================================
+   SPARQL Live Inspector Modal & Console Styles
+   ============================================================================== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.sparql-modal-card {
+  width: 100%;
+  max-width: 860px;
+  max-height: 85vh;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header-bar {
+  height: 48px;
+  background-color: var(--gis-bg-panel);
+  border-bottom: 1px solid var(--gis-border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sparql-badge {
+  background-color: var(--gis-prov-cyan);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.modal-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--gis-text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close-btn:hover {
+  color: var(--gis-text-bright);
+}
+
+.modal-body-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preset-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.preset-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gis-text-muted);
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-query-btn {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-main);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.preset-query-btn:hover {
+  border-color: var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+}
+
+.preset-query-btn.active {
+  background-color: rgba(2, 132, 199, 0.15);
+  border-color: var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+  font-weight: 600;
+}
+
+.sparql-editor-container {
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #0b0f17;
+}
+
+.editor-top-bar {
+  background-color: #070a10;
+  border-bottom: 1px solid var(--gis-border);
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editor-lang-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #64748b;
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-editor-action {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btn-editor-action:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.btn-execute-query {
+  background-color: #0284c7;
+  border: 1px solid #0369a1;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-execute-query:hover {
+  background-color: #0369a1;
+}
+
+.sparql-textarea {
+  width: 100%;
+  background-color: #0b0f17;
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 12px;
+  border: none;
+  resize: vertical;
+  outline: none;
+}
+
+.query-meta-bar {
+  display: flex;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.meta-pill {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  padding: 3px 8px;
+  border-radius: 3px;
+  color: var(--gis-text-main);
+}
+
+.meta-pill.success {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.query-error-box {
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.sparql-results-wrapper {
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+}
+
+.sparql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: left;
+}
+
+.sparql-table th {
+  background-color: var(--gis-bg-panel);
+  color: var(--gis-prov-cyan);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gis-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sparql-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gis-border);
+  color: var(--gis-text-bright);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sparql-table tr:hover td {
+  background-color: var(--gis-bg-hover);
+}
+
+.uri-cell {
+  color: #38bdf8;
+}
+
+/* ==============================================================================
+   Enhanced Province Inspector, Event Cards & Knowledge Graph Modal Styles
+   ============================================================================== */
+
+/* Province Scope Badge in Metrics Title */
+.prov-scope-badge {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--gis-prov-cyan);
+  padding: 1px 5px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* Province Header Box Enhanced */
+.prov-header-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-return-compact {
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-prov-cyan);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-return-compact:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-prov-cyan);
+}
+
+.prov-quick-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.stat-pill {
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  display: flex;
+  gap: 4px;
+}
+
+.stat-pill span { color: var(--gis-text-muted); }
+.stat-pill strong { color: var(--gis-text-bright); }
+.stat-pill.hazard strong { color: var(--gis-hazard-red); }
+.stat-pill.shelter strong { color: var(--gis-shelter-green); }
+
+/* Province Inspector Tabs */
+.prov-tabs-header {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--gis-border);
+  padding-bottom: 4px;
+  margin-top: 6px;
+}
+
+.prov-tab-btn {
+  flex: 1;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 5px 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gis-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.prov-tab-btn:hover {
+  color: var(--gis-text-bright);
+  background-color: var(--gis-bg-hover);
+}
+
+.prov-tab-btn.active {
+  color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-panel);
+  border-color: var(--gis-border);
+  font-weight: 700;
+}
+
+/* Province In-view Search */
+.prov-search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.prov-search-field {
+  width: 100%;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 3px;
+  padding: 5px 24px 5px 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--gis-text-bright);
+}
+
+.prov-search-field:focus {
+  outline: none;
+  border-color: var(--gis-prov-cyan);
+}
+
+.prov-search-clear {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  color: var(--gis-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Event Cards List */
+.prov-events-scroll-container,
+.prov-districts-scroll-container,
+.prov-locations-scroll-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding-right: 2px;
+}
+
+.prov-event-card {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.prov-event-card:hover {
+  border-color: var(--gis-border-light);
+}
+
+.event-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.event-article-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gis-prov-cyan);
+  background-color: rgba(2, 132, 199, 0.1);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.event-date-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gis-text-muted);
+}
+
+.event-title-en {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gis-text-bright);
+  line-height: 1.3;
+}
+
+.event-title-th {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+  line-height: 1.3;
+}
+
+/* Event Action Buttons (Source Link & KG Trigger) */
+.event-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.btn-event-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #0284c7;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+}
+
+.btn-event-source-link:hover {
+  background-color: #0369a1;
+}
+
+.btn-event-kg-flow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  color: var(--gis-text-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-event-kg-flow:hover {
+  border-color: var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-hover);
+}
+
+.source-unavailable-note {
+  font-size: 10px;
+  color: var(--gis-text-dim);
+  font-family: var(--font-mono);
+}
+
+/* Sub-locations Chips */
+.event-subloc-box {
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  border-radius: 3px;
+  padding: 5px 7px;
+}
+
+.event-subloc-heading {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--gis-hazard-red);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.event-subloc-heading.shelter {
+  color: var(--gis-shelter-green);
+}
+
+.event-subloc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.subloc-chip {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 2px;
+  padding: 2px 5px;
+  font-size: 10px;
+  color: var(--gis-text-bright);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.subloc-chip:hover {
+  border-color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-hover);
+}
+
+.subloc-chip.hazard { border-left: 2px solid var(--gis-hazard-red); }
+.subloc-chip.shelter { border-left: 2px solid var(--gis-shelter-green); }
+
+.subloc-more-badge {
+  font-size: 9px;
+  color: var(--gis-text-muted);
+  align-self: center;
+}
+
+.event-impacts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.event-impact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: var(--gis-bg-header, #f8fafc);
+  border: 1px solid var(--gis-border, #e2e8f0);
+  color: var(--gis-text-bright, #334155);
+  font-size: 9.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  line-height: 1.35;
+}
+
+.event-impact-chip .impact-chip-cat {
+  color: var(--gis-text-muted, #64748b);
+  font-weight: 500;
+}
+
+.event-impact-chip.variant-relief {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #047857;
+}
+.theme-dark .event-impact-chip.variant-relief {
+  color: #34d399;
+}
+
+.event-impact-chip.variant-damage {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.28);
+  color: #b91c1c;
+}
+.theme-dark .event-impact-chip.variant-damage {
+  color: #f87171;
+}
+
+.event-impact-chip.variant-fatality,
+.event-impact-chip.variant-injury {
+  background-color: rgba(225, 29, 72, 0.08);
+  border-color: rgba(225, 29, 72, 0.28);
+  color: #be123c;
+}
+.theme-dark .event-impact-chip.variant-fatality,
+.theme-dark .event-impact-chip.variant-injury {
+  color: #fb7185;
+}
+
+.event-impact-chip.variant-household,
+.event-impact-chip.variant-human,
+.event-impact-chip.variant-displaced {
+  background-color: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #1d4ed8;
+}
+.theme-dark .event-impact-chip.variant-household,
+.theme-dark .event-impact-chip.variant-human,
+.theme-dark .event-impact-chip.variant-displaced {
+  color: #60a5fa;
+}
+
+.event-impact-chip.variant-structural,
+.event-impact-chip.variant-village,
+.event-impact-chip.variant-infra {
+  background-color: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #b45309;
+}
+.theme-dark .event-impact-chip.variant-structural,
+.theme-dark .event-impact-chip.variant-village,
+.theme-dark .event-impact-chip.variant-infra {
+  color: #fbbf24;
+}
+
+.event-impact-chip.variant-farmland {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #15803d;
+}
+.theme-dark .event-impact-chip.variant-farmland {
+  color: #4ade80;
+}
+
+.event-impact-chip.variant-hydro {
+  background-color: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.28);
+  color: #0369a1;
+}
+.theme-dark .event-impact-chip.variant-hydro {
+  color: #38bdf8;
+}
+
+/* District Groups */
+.district-group-card {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.district-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.district-group-header:hover .district-title-name {
+  color: var(--gis-prov-cyan);
+}
+
+.district-title-name {
+  font-size: 12px;
+  color: var(--gis-text-bright);
+}
+
+.district-stats-badge {
+  display: flex;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.d-hazard {
+  background-color: var(--gis-hazard-red-bg);
+  color: var(--gis-hazard-red);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.d-shelter {
+  background-color: var(--gis-shelter-green-bg);
+  color: var(--gis-shelter-green);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.district-subloc-list {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--gis-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.district-subloc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--gis-text-main);
+  padding: 2px 4px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.district-subloc-row:hover {
+  background-color: var(--gis-bg-hover);
+  color: var(--gis-prov-cyan);
+}
+
+.subloc-bullet {
+  color: var(--gis-text-muted);
+  margin-right: 4px;
+}
+
+.subloc-coord {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gis-text-dim);
+}
+
+/* Location Filter Pills */
+.location-filter-pills {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.filter-pill {
+  flex: 1;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 3px;
+  padding: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--gis-text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  background-color: var(--gis-bg-hover);
+  color: var(--gis-text-bright);
+}
+
+.filter-pill.active {
+  background-color: var(--gis-bg-header);
+  border-color: var(--gis-prov-cyan);
+  color: var(--gis-prov-cyan);
+}
+
+.filter-pill.hazard.active {
+  border-color: var(--gis-hazard-red);
+  color: var(--gis-hazard-red);
+}
+
+.filter-pill.shelter.active {
+  border-color: var(--gis-shelter-green);
+  color: var(--gis-shelter-green);
+}
+
+.child-loc-item.clickable {
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.child-loc-item.clickable:hover {
+  border-color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-hover);
+}
+
+.child-loc-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.child-loc-admin-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--gis-prov-cyan);
+  background-color: rgba(2, 132, 199, 0.1);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.child-loc-th {
+  font-size: 10px;
+  color: var(--gis-text-muted);
+  margin-top: 1px;
+}
+
+.child-loc-addr {
+  font-size: 9px;
+  color: var(--gis-text-dim);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* Map Popups Enhanced Links & Buttons */
+.popup-event-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  gap: 6px;
+}
+
+.popup-link-source {
+  display: inline-flex;
+  align-items: center;
+  background-color: #0284c7;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.popup-link-source:hover {
+  background-color: #0369a1;
+}
+
+.popup-kg-quick-btn {
+  width: 100%;
+  margin-top: 4px;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-prov-cyan);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.popup-kg-quick-btn:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-prov-cyan);
+}
+
+/* ==============================================================================
+   Knowledge Graph Flow Modal Styles
+   ============================================================================== */
+.kg-modal-card {
+  width: 860px;
+  max-width: 94vw;
+  max-height: 90vh;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.kg-modal-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #7c3aed;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+}
+
+.kg-event-header-box {
+  padding: 12px 18px;
+  background-color: var(--gis-bg-panel);
+  border-bottom: 1px solid var(--gis-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kg-event-title-main {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+}
+
+.kg-event-title-th {
+  font-size: 12px;
+  color: var(--gis-text-muted);
+  margin-top: 2px;
+}
+
+.kg-event-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.kg-meta-tag {
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gis-text-main);
+}
+
+.kg-meta-tag.amber {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: #d97706;
+}
+
+.btn-read-source-primary {
+  background-color: #0284c7;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.btn-read-source-primary:hover {
+  background-color: #0369a1;
+  transform: translateY(-1px);
+}
+
+.kg-tabs-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 18px;
+  background-color: var(--gis-bg-header);
+  border-bottom: 1px solid var(--gis-border);
+}
+
+.kg-tab-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gis-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kg-tab-btn:hover {
+  color: var(--gis-text-bright);
+  background-color: var(--gis-bg-hover);
+}
+
+.kg-tab-btn.active {
+  background-color: var(--gis-bg-panel);
+  border-color: var(--gis-border);
+  color: var(--gis-prov-cyan);
+  font-weight: 700;
+}
+
+.kg-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+  max-height: 55vh;
+}
+
+/* KG Semantic Flow View */
+.kg-flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kg-flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kg-node-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gis-text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+}
+
+.kg-node-box {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.kg-node-box.root-event {
+  width: 100%;
+  max-width: 650px;
+  border-left: 4px solid #7c3aed;
+}
+
+.kg-node-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #7c3aed;
+}
+
+.kg-node-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+  margin: 2px 0;
+}
+
+.kg-node-desc {
+  font-size: 12px;
+  color: var(--gis-text-main);
+}
+
+.kg-node-submeta {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--gis-text-muted);
+  margin-top: 4px;
+}
+
+.kg-flow-branches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+.kg-flow-branch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-branch-header {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+}
+
+.kg-branch-header.hazard { border-left: 3px solid var(--gis-hazard-red); }
+.kg-branch-header.shelter { border-left: 3px solid var(--gis-shelter-green); }
+.kg-branch-header.impact { border-left: 3px solid #f59e0b; }
+
+.kg-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-empty-branch {
+  font-size: 10px;
+  color: var(--gis-text-dim);
+  font-style: italic;
+  padding: 8px;
+  background-color: var(--gis-bg-panel);
+  border-radius: 3px;
+}
+
+.kg-node-box.hazard-node {
+  border-left: 3px solid var(--gis-hazard-red);
+  background-color: var(--gis-bg-panel);
+}
+
+.kg-node-box.shelter-node {
+  border-left: 3px solid var(--gis-shelter-green);
+  background-color: var(--gis-bg-panel);
+}
+
+.kg-node-box.impact-node {
+  border-left: 3px solid #f59e0b;
+  background-color: var(--gis-bg-panel);
+}
+
+.kg-node-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kg-node-item-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gis-text-bright);
+}
+
+.kg-node-admin-badge {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--gis-prov-cyan);
+  background-color: rgba(2, 132, 199, 0.1);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.kg-node-admin-badge.shelter {
+  color: var(--gis-shelter-green);
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.kg-node-item-th {
+  font-size: 10px;
+  color: var(--gis-text-muted);
+}
+
+.kg-node-coords {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gis-text-muted);
+  margin-top: 3px;
+}
+
+.kg-node-addr {
+  font-size: 9px;
+  color: var(--gis-text-dim);
+  margin-top: 2px;
+}
+
+.kg-node-hierarchy-link {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gis-prov-cyan);
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px dashed var(--gis-border);
+}
+
+.kg-impact-val-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+.kg-impact-expr {
+  font-size: 10px;
+  color: var(--gis-text-main);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Code View in KG Modal */
+.kg-code-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kg-code-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gis-text-muted);
+  text-transform: uppercase;
+}
+
+.btn-copy-code {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-prov-cyan);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.btn-copy-code:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: var(--gis-prov-cyan);
+}
+
+.kg-code-block {
+  background-color: var(--gis-bg-darkest);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gis-text-bright);
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 45vh;
+}
+
+.kg-footer-info {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gis-text-muted);
+}
+
+/* ==============================================================================
+   Knowledge Graph Picture-in-Picture (PiP) Floating Panel & Controller
+   ============================================================================== */
+
+/* Backdrop: Only active in Maximized mode */
+.kg-pip-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1055;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Normal PiP: Docked at bottom-right corner */
+.kg-pip-floating-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 490px;
+  max-width: calc(100vw - 40px);
+  height: 440px;
+  max-height: calc(100vh - 90px);
+  z-index: 1050;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 8px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideUpPiP 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Maximized Mode: Full central modal view */
+.kg-pip-floating-panel.maximized {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 890px;
+  max-width: 94vw;
+  height: 86vh;
+  max-height: 90vh;
+  z-index: 1060;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+/* Minimized Pill Widget: Compact capsule button */
+.kg-pip-minimized-pill {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1050;
+  background-color: var(--gis-bg-panel);
+  border: 1.5px solid #7c3aed;
+  border-radius: 24px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: slideUpPiP 0.2s ease-out;
+}
+
+.kg-pip-minimized-pill:hover {
+  background-color: var(--gis-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
+}
+
+.kg-pip-pill-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kg-pip-pill-title {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+  max-width: 190px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kg-pip-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 1px solid var(--gis-border);
+  padding-left: 8px;
+}
+
+/* Header & Controls Bar */
+.kg-pip-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: var(--gis-bg-panel);
+  border-bottom: 1px solid var(--gis-border);
+}
+
+.kg-pip-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.kg-pip-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.kg-pip-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--gis-text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.kg-pip-ctrl-btn:hover {
+  background-color: var(--gis-bg-hover);
+  color: var(--gis-text-bright);
+}
+
+.kg-pip-ctrl-btn.close:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+@keyframes slideUpPiP {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================================================================
+   Level 3 Exact Inundated Hazard Sites (flood:hasLocation_Flood) Marker
+   ============================================================================== */
+.flood-hazard-marker-core {
+  width: 14px;
+  height: 14px;
+  background-color: #ef4444;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+  position: relative;
+  cursor: pointer;
+}
+
+.flood-hazard-marker-core::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: floodRadarPulse 2s infinite ease-out;
+}
+
+@keyframes floodRadarPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Semantic Triplet Pop-up Ontology Tag & URI */
+.popup-ontology-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-bottom: 5px;
+  letter-spacing: 0.04em;
+}
+
+.popup-uri-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gis-prov-cyan);
+  background-color: var(--gis-bg-header);
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--gis-border);
+  word-break: break-all;
+  margin: 4px 0 8px 0;
+  display: block;
+}
+
+/* Active Focused Hazard Site in PiP Panel */
+.kg-active-site-banner {
+  background: var(--gis-bg-header, #f8fafc);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-left: 4px solid #ef4444;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kg-active-site-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kg-target-badge-pill {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+}
+
+.theme-dark .kg-target-badge-pill {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.kg-target-subtext {
+  font-size: 10.5px;
+  color: var(--gis-text-muted);
+}
+
+.kg-active-site-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kg-active-site-name {
+  font-size: 12.5px;
+  color: var(--gis-text-bright);
+  font-weight: 700;
+}
+
+.kg-active-site-uri {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--gis-prov-cyan, #0284c7);
+  margin-left: auto;
+  word-break: break-all;
+}
+
+.kg-target-inline-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.theme-dark .kg-target-inline-badge {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.kg-node-box.active-focused-site {
+  border-color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.04) !important;
+  box-shadow: 0 1px 4px rgba(239, 68, 68, 0.15) !important;
+}
+
+.kg-target-inline-badge.site-match {
+  color: #0284c7;
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+.theme-dark .kg-target-inline-badge.site-match {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.2);
+}
+.kg-node-box.active-matched-impact {
+  border-color: #0284c7 !important;
+  background-color: rgba(14, 165, 233, 0.04) !important;
+  box-shadow: 0 1px 4px rgba(14, 165, 233, 0.15) !important;
+}
+
+.kg-node-box.active-focused-site::before {
+  display: none !important;
+}
+
+.kg-impact-desc-sub {
+  font-size: 10px;
+  color: var(--gis-text-muted, #64748b);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.kg-impact-val-badge.variant-relief {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.kg-impact-val-badge.variant-damage {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* ==============================================================================
+   Relational Scope Indicators & Knowledge Graph Predicate Routing
+   ============================================================================== */
+
+/* 1. Leaflet Popup Scope Elements */
+.popup-scope-header {
+  margin-bottom: 4px;
+}
+
+.popup-scope-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+.popup-scope-tag.aggregate {
+  background-color: rgba(99, 102, 241, 0.08);
+  color: #4f46e5;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+.theme-dark .popup-scope-tag.aggregate {
+  background-color: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.popup-scope-tag.local {
+  background-color: rgba(16, 185, 129, 0.08);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.popup-impact-scope-pill {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  padding: 0 4px;
+  border-radius: 2px;
+  margin-left: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.popup-impact-scope-pill.local-match {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #047857;
+}
+
+.popup-impact-scope-pill.event-total {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #475569;
+}
+.theme-dark .popup-impact-scope-pill.event-total {
+  color: #94a3b8;
+}
+
+.popup-impact-footnote {
+  font-size: 8.5px;
+  color: var(--gis-text-dim, #94a3b8);
+  font-style: italic;
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+/* 2. Province Detail Card Scope */
+.event-impacts-heading-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 3px;
+}
+
+.event-impacts-scope-badge {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--gis-prov-cyan, #0284c7);
+  background-color: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* 3. Knowledge Graph Predicate Routing Hub */
+.kg-predicate-routing-hub {
+  background: var(--gis-bg-header, #f8fafc);
+  border: 1px solid var(--gis-border, #e2e8f0);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 10px 0 14px 0;
+}
+
+.kg-predicate-hub-title {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--gis-text-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.kg-predicate-bridges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.kg-predicate-bridge-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--gis-bg-panel, #ffffff);
+  border: 1px solid var(--gis-border, #e2e8f0);
+}
+
+.kg-predicate-bridge-item.hazard {
+  border-left: 3px solid var(--gis-hazard-red, #ef4444);
+}
+
+.kg-predicate-bridge-item.shelter {
+  border-left: 3px solid var(--gis-shelter-green, #10b981);
+}
+
+.kg-predicate-bridge-item.impact {
+  border-left: 3px solid #f59e0b;
+}
+
+.bridge-arrow {
+  font-weight: 700;
+  color: var(--gis-text-muted);
+}
+
+.bridge-target {
+  font-size: 9.5px;
+  color: var(--gis-text-muted);
+  margin-left: auto;
+}
+
+.kg-branch-predicate-label {
+  font-size: 8.5px;
+  font-family: var(--font-mono);
+  color: var(--gis-text-muted);
+}
+
+.kg-branch-title-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gis-text-bright);
+}
+
+.kg-node-uri-id {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gis-prov-cyan, #0284c7);
+  margin: 1px 0 3px 0;
+}
+
+/* 4. Impact Scope in Knowledge Graph Modal */
+.kg-impact-scope-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0;
+  font-size: 9px;
+  font-family: var(--font-mono);
+}
+
+.kg-scope-pill {
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 8px;
+}
+
+.kg-scope-pill.locally-matched,
+.kg-scope-pill.site-specific {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.kg-scope-pill.event-aggregate {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+.theme-dark .kg-scope-pill.event-aggregate {
+  color: #a5b4fc;
+}
+
+.kg-scope-note {
+  font-size: 9px;
+  color: var(--gis-text-dim, #94a3b8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 5. Structured Triples Table */
+.kg-triples-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-triples-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kg-triples-hint {
+  font-size: 9.5px;
+  color: var(--gis-text-muted);
+  font-family: var(--font-mono);
+}
+
+.kg-triples-table-wrapper {
+  overflow-y: auto;
+  border: 1px solid var(--gis-border, #e2e8f0);
+  border-radius: 4px;
+}
+
+.kg-triples-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+}
+
+.kg-triples-table th {
+  position: sticky;
+  top: 0;
+  background-color: var(--gis-bg-header, #f1f5f9);
+  color: var(--gis-text-bright, #0f172a);
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gis-border, #cbd5e1);
+  z-index: 10;
+}
+
+.kg-triples-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--gis-border, #f1f5f9);
+  vertical-align: top;
+}
+
+.kg-triples-table tr:hover td {
+  background-color: var(--gis-bg-hover, rgba(0, 0, 0, 0.02));
+}
+
+.kg-t-sub {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+.kg-t-pred {
+  color: #0284c7;
+  font-weight: 600;
+}
+
+.kg-t-obj {
+  color: var(--gis-text-bright);
+  word-break: break-all;
+}
+
+.kg-t-cat {
+  font-size: 8.5px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.kg-t-cat.classassertion {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: #7c3aed;
+}
+
+.kg-t-cat.objectproperty {
+  background-color: rgba(2, 132, 199, 0.1);
+  color: #0284c7;
+}
+
+.kg-t-cat.datatypeproperty {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+/* ==============================================================================
+   ADVANCED DATA EXPORT BUILDER MODAL & HEADER TRIGGER
+   Tailored dataset exports for researchers and disaster relief organizations
+   ============================================================================== */
+
+.btn-export-trigger {
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-primary);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn-export-trigger:hover {
+  background-color: var(--gis-bg-hover);
+  border-color: #10b981;
+  color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.15);
+}
+
+.btn-export-icon {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.export-modal-card {
+  width: 100%;
+  max-width: 880px;
+  max-height: 88vh;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border-light);
+  border-radius: 8px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.export-subtitle-badge {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  color: var(--gis-text-muted);
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.export-modal-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Config Banner (Format + Counter) */
+.export-config-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  gap: 12px;
+}
+
+.export-format-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gis-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-format-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-format-toggle:hover {
+  background-color: var(--gis-bg-hover);
+  color: var(--gis-text-primary);
+}
+
+.btn-format-toggle.active {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+
+.format-code-bracket {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.export-live-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.counter-label {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+}
+
+.counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.counter-badge.success {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.counter-badge.loading {
+  background-color: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+/* Filters Grid */
+.export-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  background-color: var(--gis-bg-panel);
+  border: 1px solid var(--gis-border);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.export-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.export-filter-item.full-width {
+  grid-column: span 2;
+}
+
+.export-filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gis-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.export-select {
+  height: 32px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-primary);
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.export-select:focus {
+  border-color: #0284c7;
+}
+
+.export-input-date {
+  height: 32px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-primary);
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  outline: none;
+  transition: border-color 0.15s ease;
+  width: 100%;
+}
+
+.export-input-date:focus {
+  border-color: #0284c7;
+}
+
+.date-input-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-clear-date {
+  height: 32px;
+  padding: 0 10px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-muted);
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-clear-date:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.limit-buttons-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-limit-pill {
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-limit-pill:hover {
+  background-color: var(--gis-bg-hover);
+  color: var(--gis-text-primary);
+}
+
+.btn-limit-pill.active {
+  background-color: rgba(2, 132, 199, 0.15);
+  border-color: #0284c7;
+  color: #0284c7;
+  font-weight: 600;
+}
+
+/* Tabs Container */
+.export-tabs-container {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gis-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--gis-bg-panel);
+}
+
+.export-tabs-header {
+  display: flex;
+  border-bottom: 1px solid var(--gis-border);
+  background-color: var(--gis-bg-header);
+}
+
+.export-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--gis-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.export-tab-btn:hover {
+  color: var(--gis-text-primary);
+}
+
+.export-tab-btn.active {
+  color: #0284c7;
+  border-bottom-color: #0284c7;
+  background-color: var(--gis-bg-panel);
+}
+
+/* Tab Content: Live Preview */
+.export-preview-pane {
+  min-height: 180px;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.preview-loading-state,
+.preview-empty-state {
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--gis-text-muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.preview-table-wrapper {
+  overflow-x: auto;
+}
+
+.export-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.export-preview-table th {
+  text-align: left;
+  padding: 6px 10px;
+  background-color: var(--gis-bg-header);
+  border-bottom: 1px solid var(--gis-border);
+  color: var(--gis-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.export-preview-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gis-border);
+  color: var(--gis-text-primary);
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.export-preview-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-id {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--gis-prov-cyan);
+  white-space: nowrap;
+}
+
+.cell-date {
+  font-family: var(--font-mono);
+  color: var(--gis-text-secondary);
+  white-space: nowrap;
+}
+
+.cell-title {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cell-locations,
+.cell-impacts {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--gis-text-secondary);
+}
+
+.preview-json-code {
+  margin: 0;
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #10b981;
+  background-color: #0f172a;
+  border-radius: 4px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+/* Tab Content: Field Selector */
+.export-fields-pane {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fields-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gis-text-secondary);
+}
+
+.fields-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.fields-btn-group button {
+  background: none;
+  border: 1px solid var(--gis-border);
+  color: var(--gis-text-muted);
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fields-btn-group button:hover {
+  color: #0284c7;
+  border-color: #0284c7;
+}
+
+.fields-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.field-checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  background-color: var(--gis-bg-header);
+  border: 1px solid var(--gis-border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.field-checkbox-item:hover {
+  border-color: var(--gis-border-light);
+}
+
+.field-checkbox-item input[type='checkbox'] {
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #0284c7;
+}
+
+.field-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--gis-text-primary);
+}
+
+.field-group-tag {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  color: var(--gis-text-muted);
+  text-transform: uppercase;
+}
+
+.export-error-notice {
+  padding: 8px 12px;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  border-radius: 4px;
+  font-size: 11.5px;
+}
+
+/* Modal Footer */
+.export-modal-footer {
+  height: 52px;
+  background-color: var(--gis-bg-panel);
+  border-top: 1px solid var(--gis-border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.export-footer-meta {
+  font-size: 11px;
+  color: var(--gis-text-muted);
+  font-family: var(--font-mono);
+}
+
+.export-footer-meta strong {
+  color: var(--gis-text-primary);
+}
+
+.export-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-download-action {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background-color: #10b981;
+  color: #ffffff;
+  border: 1px solid #059669;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.btn-download-action:hover:not(:disabled) {
+  background-color: #059669;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.btn-download-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+
