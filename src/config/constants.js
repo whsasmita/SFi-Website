@@ -3,12 +3,9 @@
  * Centralized Static Constants & Environment Configuration
  */
 
-export const API_CONFIG = {
-  GRAPHQL_URI: 
-    (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GRAPHQL_URI) 
-      ? import.meta.env.VITE_GRAPHQL_URI 
-      : 'http://localhost:4000/graphql',
-};
+import { API_CONFIG } from './api.js';
+
+export { API_CONFIG };
 
 export const THEME_CONFIG = {
   STORAGE_KEY: 'sfi_theme',

@@ -1,10 +1,10 @@
-import { API_CONFIG } from '../config/constants.js';
+import { API_CONFIG } from '../config/api.js';
 
 /**
  * Helper to execute GraphQL queries against SFi-graphql-service
  */
 export async function executeGraphQL(query, variables = {}) {
-  const response = await fetch(API_CONFIG.GRAPHQL_URI, {
+  const response = await fetch(API_CONFIG.GRAPHQL_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -10,7 +10,15 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+
+# Environment files (ignore local/sensitive env, keep templates & mode defaults)
+.env
+.env.local
+.env.*.local
 *.local
+!.env.example
+!.env.development
+!.env.production
 
 # Editor directories and files
 .vscode/*
