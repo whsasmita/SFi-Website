@@ -1,0 +1,1691 @@
+/* ==========================================================================
+   SIFI — Sistem Inventory of Flood Information
+   Map-First Responsive Web GIS Stylesheet (Mobile-First, WCAG AA)
+   Breakpoints:
+     - Mobile  : < 640px (extra-compact < 360px)
+     - Tablet  : 640px – 1024px
+     - Desktop : > 1024px
+   ========================================================================== */
+
+/* 1. Theme Tokens (Light & Dark) */
+.sifi-map-shell.theme-light {
+  --sifi-glass-bg: rgba(255, 255, 255, 0.86);
+  --sifi-glass-strong: rgba(255, 255, 255, 0.95);
+  --sifi-glass-border: rgba(15, 23, 42, 0.12);
+  --sifi-surface: #ffffff;
+  --sifi-surface-subtle: #f8fafc;
+  --sifi-surface-hover: #f1f5f9;
+  --sifi-text: #0f172a;
+  --sifi-text-secondary: #334155;
+  --sifi-text-muted: #475569; /* WCAG AA >= 4.5:1 on white/light glass */
+  --sifi-accent: #0284c7;
+  --sifi-accent-strong: #0369a1;
+  --sifi-accent-soft: rgba(2, 132, 199, 0.12);
+  --sifi-hazard: #dc2626;
+  --sifi-hazard-soft: rgba(220, 38, 38, 0.12);
+  --sifi-shelter: #059669;
+  --sifi-shelter-soft: rgba(5, 150, 105, 0.12);
+  --sifi-focus-ring: #0284c7;
+  --sifi-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.1);
+  --sifi-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+  --sifi-tooltip-bg: #0f172a;
+  --sifi-tooltip-fg: #f8fafc;
+}
+
+.sifi-map-shell.theme-dark {
+  --sifi-glass-bg: rgba(15, 23, 42, 0.84);
+  --sifi-glass-strong: rgba(15, 23, 42, 0.95);
+  --sifi-glass-border: rgba(148, 163, 184, 0.2);
+  --sifi-surface: #0f172a;
+  --sifi-surface-subtle: #1e293b;
+  --sifi-surface-hover: #263449;
+  --sifi-text: #f8fafc;
+  --sifi-text-secondary: #e2e8f0;
+  --sifi-text-muted: #cbd5e1; /* WCAG AA >= 4.5:1 on slate-900 */
+  --sifi-accent: #38bdf8;
+  --sifi-accent-strong: #0284c7;
+  --sifi-accent-soft: rgba(56, 189, 248, 0.16);
+  --sifi-hazard: #f87171;
+  --sifi-hazard-soft: rgba(248, 113, 113, 0.16);
+  --sifi-shelter: #34d399;
+  --sifi-shelter-soft: rgba(52, 211, 153, 0.16);
+  --sifi-focus-ring: #38bdf8;
+  --sifi-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --sifi-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --sifi-tooltip-bg: #f8fafc;
+  --sifi-tooltip-fg: #0f172a;
+}
+
+/* 2. Full-Viewport Map-First Shell (100dvh, Safe-Area Aware) */
+.sifi-map-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--gis-bg-base);
+  color: var(--sifi-text);
+  font-family: var(--font-sans);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+.sifi-map-stage,
+.sifi-leaflet-wrapper,
+.sifi-leaflet-wrapper #leaflet-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Accessible keyboard focus ring across all SIFI controls */
+.sifi-map-shell button:focus-visible,
+.sifi-map-shell a:focus-visible,
+.sifi-map-shell input:focus-visible,
+.sifi-map-shell select:focus-visible,
+.sifi-map-shell textarea:focus-visible,
+.sifi-map-shell [role='button']:focus-visible {
+  outline: 2.5px solid var(--sifi-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Spin utility */
+@keyframes sifi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-icon {
+  animation: sifi-spin 0.9s linear infinite;
+}
+
+/* 3. Floating Glass Header & Branding */
+.sifi-top-chrome {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  left: calc(10px + var(--safe-left));
+  right: calc(10px + var(--safe-right));
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.sifi-glass-header {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 12px;
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 14px;
+  box-shadow: var(--sifi-shadow-sm);
+}
+
+/* Keep top header from colliding with right-side FAB column on tablet/desktop */
+@media (min-width: 640px) {
+  .sifi-top-chrome {
+    right: calc(68px + var(--safe-right));
+    max-width: 820px;
+  }
+}
+
+.sifi-header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.sifi-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 6px;
+  border-radius: 8px;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.sifi-brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.sifi-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.sifi-brand-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sifi-text);
+}
+
+.sifi-brand-subtitle {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--sifi-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+/* Mobile Branding Rules:
+   Show only Logo + "SIFI" on mobile; ensure subtitle is hidden at < 360px
+   (and compactly hidden on mobile phones so logo + SIFI + Search stay crisp) */
+@media (max-width: 639px) {
+  .sifi-brand-title {
+    font-size: 17px;
+    letter-spacing: 0.16em;
+  }
+
+  .sifi-brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .sifi-brand-subtitle {
+    display: none !important;
+  }
+}
+
+/* 4. SearchBox (Inline on Tablet/Desktop, Expandable Icon -> Full-Width on Mobile) */
+.sifi-header-search-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+
+.sifi-header-icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface-subtle);
+  color: var(--sifi-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-header-icon-btn:hover {
+  background: var(--sifi-surface-hover);
+  color: var(--sifi-accent);
+}
+
+.sifi-search-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.sifi-search-box.mobile-expanded {
+  max-width: 100%;
+  width: 100%;
+}
+
+.sifi-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--sifi-surface-subtle);
+  border: 1px solid var(--sifi-glass-border);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sifi-search-input-wrap:focus-within {
+  border-color: var(--sifi-accent);
+  box-shadow: 0 0 0 3px var(--sifi-accent-soft);
+  background: var(--sifi-surface);
+}
+
+.sifi-search-leading-icon {
+  color: var(--sifi-text-muted);
+  flex-shrink: 0;
+}
+
+.sifi-search-back-btn,
+.sifi-search-clear-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sifi-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sifi-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none !important;
+  background: transparent;
+  color: var(--sifi-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+/* Prevent iOS Safari zoom on input focus while maintaining >= 14px requirement */
+@media (max-width: 639px) {
+  .sifi-search-input {
+    font-size: 16px;
+  }
+}
+
+.sifi-search-input::placeholder {
+  color: var(--sifi-text-muted);
+}
+
+.sifi-search-spinner {
+  display: inline-flex;
+  color: var(--sifi-accent);
+}
+
+.sifi-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--sifi-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 12px;
+  box-shadow: var(--sifi-shadow-lg);
+  overflow: hidden;
+  z-index: 1100;
+  max-height: min(65dvh, 380px);
+  display: flex;
+  flex-direction: column;
+}
+
+.sifi-search-dropdown .dropdown-items-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sifi-search-result-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid var(--sifi-glass-border);
+  background: transparent;
+  color: var(--sifi-text);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.sifi-search-result-btn:hover,
+.sifi-search-result-btn.is-focused {
+  background: var(--sifi-accent-soft);
+}
+
+.sifi-preset-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface-subtle);
+  color: var(--sifi-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sifi-preset-chip:hover {
+  border-color: var(--sifi-accent);
+  color: var(--sifi-accent);
+}
+
+/* 5. Spatial Level Breadcrumb Chips (Horizontally Scrollable) */
+.sifi-breadcrumb-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 100%;
+  padding: 2px 2px 4px;
+}
+
+.sifi-breadcrumb-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sifi-crumb-chip,
+.sifi-crumb-action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--sifi-glass-border);
+  box-shadow: var(--sifi-shadow-sm);
+  color: var(--sifi-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sifi-crumb-chip.is-active {
+  background: var(--sifi-accent-strong);
+  border-color: var(--sifi-accent-strong);
+  color: #ffffff;
+}
+
+.sifi-crumb-lvl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.14);
+}
+
+.sifi-crumb-chip.is-active .sifi-crumb-lvl {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sifi-crumb-action-chip {
+  color: var(--sifi-accent);
+  border-color: var(--sifi-accent);
+}
+
+.sifi-crumb-sep {
+  flex-shrink: 0;
+  color: var(--sifi-text-muted);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+/* 6. Floating Action Buttons (MapControls — >= 44x44px Touch Targets) */
+.sifi-map-controls {
+  position: absolute;
+  top: calc(10px + var(--safe-top));
+  right: calc(10px + var(--safe-right));
+  bottom: calc(44px + var(--safe-bottom));
+  z-index: 880;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 2px;
+}
+
+.sifi-map-controls::-webkit-scrollbar {
+  display: none;
+}
+
+/* On mobile, start FAB dock cleanly below the floating header bar */
+@media (max-width: 639px) {
+  .sifi-map-controls {
+    top: calc(114px + var(--safe-top));
+    bottom: calc(52px + var(--safe-bottom));
+    gap: 6px;
+  }
+}
+
+.sifi-fab-group {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 12px;
+  box-shadow: var(--sifi-shadow-sm);
+  overflow: visible;
+}
+
+.sifi-fab-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-bottom: 1px solid var(--sifi-glass-border);
+  background: transparent;
+  color: var(--sifi-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-fab-btn:first-child {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+.sifi-fab-btn:last-child {
+  border-bottom: none;
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+.sifi-fab-btn:hover {
+  background: var(--sifi-surface-hover);
+  color: var(--sifi-accent);
+}
+
+.sifi-fab-btn.active {
+  background: var(--sifi-accent-strong);
+  color: #ffffff;
+}
+
+.sifi-fab-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px var(--sifi-surface);
+}
+
+/* Desktop-only Tooltip (No hover-only traps on touch devices) */
+@media (hover: hover) and (pointer: fine) {
+  .sifi-fab-btn[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--sifi-tooltip-bg);
+    color: var(--sifi-tooltip-fg);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--sifi-shadow-sm);
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    z-index: 1200;
+  }
+
+  .sifi-fab-btn[data-tooltip]:hover::after,
+  .sifi-fab-btn[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* 7. Responsive Floating Panels (Tablet 340px & Desktop) + Mobile 3-Snap Bottom Sheet */
+.sifi-floating-panel {
+  position: absolute;
+  top: calc(114px + var(--safe-top));
+  z-index: 910;
+  max-height: calc(100dvh - 166px - var(--safe-top) - var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  background: var(--sifi-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 14px;
+  box-shadow: var(--sifi-shadow-lg);
+  overflow: hidden;
+}
+
+.sifi-floating-panel.anchor-left {
+  left: calc(12px + var(--safe-left));
+}
+
+.sifi-floating-panel.anchor-right {
+  right: calc(66px + var(--safe-right));
+}
+
+/* Tablet (640px – 1024px): Floating Left Panel fixed 340px width */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .sifi-floating-panel.size-default {
+    width: 340px;
+  }
+  .sifi-floating-panel.size-compact {
+    width: 300px;
+  }
+}
+
+/* Desktop (> 1024px): Floating Left Inspector + Compact Right Panels */
+@media (min-width: 1025px) {
+  .sifi-floating-panel.size-default {
+    width: 380px;
+  }
+  .sifi-floating-panel.size-compact {
+    width: 320px;
+  }
+}
+
+.sifi-floating-panel.is-collapsed {
+  max-height: none;
+}
+
+.sifi-floating-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface-subtle);
+  flex-shrink: 0;
+}
+
+.sifi-floating-panel.is-collapsed .sifi-floating-panel-header {
+  border-bottom: none;
+}
+
+.sifi-floating-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Mobile (< 640px): Draggable 3-Snap Bottom Sheet (15% / 50% / 90%) */
+.sifi-bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 960;
+  display: flex;
+  flex-direction: column;
+  background: var(--sifi-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--sifi-glass-border);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.28);
+  padding-bottom: var(--safe-bottom);
+  overflow: hidden;
+}
+
+.sifi-sheet-drag-zone {
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  padding: 6px 14px 10px;
+  border-bottom: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface-subtle);
+}
+
+.sifi-sheet-grabber-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 20px;
+  border: none;
+  background: transparent;
+  cursor: grab;
+  padding: 0;
+}
+
+.sifi-sheet-grabber-bar {
+  width: 42px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sifi-text-muted);
+  opacity: 0.45;
+}
+
+.sifi-sheet-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sifi-sheet-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sifi-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sifi-panel-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--sifi-accent-soft);
+  color: var(--sifi-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sifi-panel-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sifi-panel-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--sifi-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sifi-panel-subtitle {
+  font-size: 12px;
+  color: var(--sifi-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sifi-panel-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sifi-snap-pills {
+  display: inline-flex;
+  background: var(--sifi-surface);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.sifi-snap-pill {
+  min-height: 30px;
+  padding: 2px 7px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sifi-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sifi-snap-pill.active {
+  background: var(--sifi-accent-strong);
+  color: #ffffff;
+}
+
+.sifi-icon-close-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--sifi-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .sifi-icon-close-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.sifi-icon-close-btn:hover {
+  background: var(--sifi-surface-hover);
+  color: var(--sifi-text);
+}
+
+.sifi-icon-close-btn.close-danger:hover {
+  background: var(--sifi-hazard-soft);
+  color: var(--sifi-hazard);
+}
+
+/* 8. LayerPanel, BasemapSwitcher & Legend Content */
+.sifi-layer-panel-list,
+.sifi-basemap-grid,
+.sifi-legend-sections {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sifi-layer-switch-card {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface);
+  color: var(--sifi-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sifi-layer-switch-card.is-on {
+  border-color: var(--sifi-accent);
+  background: var(--sifi-surface);
+}
+
+.sifi-layer-symbol {
+  flex-shrink: 0;
+}
+
+.sifi-layer-symbol.hazard-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+
+.sifi-layer-symbol.shelter-diamond {
+  width: 12px;
+  height: 12px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+
+.sifi-layer-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sifi-layer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sifi-text);
+}
+
+.sifi-layer-onto {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--sifi-text-muted);
+}
+
+.sifi-layer-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.sifi-layer-count.hazard {
+  background: var(--sifi-hazard-soft);
+  color: var(--sifi-hazard);
+}
+
+.sifi-layer-count.shelter {
+  background: var(--sifi-shelter-soft);
+  color: var(--sifi-shelter);
+}
+
+.sifi-toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: #94a3b8;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.sifi-toggle-track.checked {
+  background: var(--sifi-accent-strong);
+}
+
+.sifi-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s ease;
+}
+
+.sifi-toggle-track.checked .sifi-toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* Basemap Radio Cards */
+.sifi-basemap-card {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--sifi-glass-border);
+  background: var(--sifi-surface);
+  color: var(--sifi-text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sifi-basemap-card:hover {
+  background: var(--sifi-surface-hover);
+}
+
+.sifi-basemap-card.is-selected {
+  border-color: var(--sifi-accent);
+  background: var(--sifi-accent-soft);
+}
+
+.sifi-basemap-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--sifi-glass-border);
+  flex-shrink: 0;
+}
+
+.sifi-basemap-swatch.swatch-osm {
+  background: linear-gradient(135deg, #e2f1d5 0%, #f5efe0 50%, #bae6fd 100%);
+}
+
+.sifi-basemap-swatch.swatch-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #38bdf8 140%);
+}
+
+.sifi-basemap-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sifi-basemap-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sifi-text);
+}
+
+.sifi-basemap-desc {
+  font-size: 12px;
+  color: var(--sifi-text-muted);
+}
+
+.sifi-basemap-check {
+  color: var(--sifi-accent);
+  flex-shrink: 0;
+}
+
+/* Legend Symbology */
+.sifi-legend-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sifi-legend-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sifi-text-muted);
+}
+
+.sifi-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sifi-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--sifi-surface);
+  border: 1px solid var(--sifi-glass-border);
+}
+
+.sifi-legend-swatch {
+  flex-shrink: 0;
+}
+
+.sifi-legend-swatch.symbol-flood {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.4);
+}
+
+.sifi-legend-swatch.symbol-evac {
+  width: 12px;
+  height: 12px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+}
+
+.sifi-legend-swatch.symbol-boundary {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  border: 2px solid #0284c7;
+  background: rgba(2, 132, 199, 0.16);
+}
+
+.sifi-legend-badge-demo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.sifi-legend-badge-demo.l1 {
+  background: var(--sifi-accent-strong);
+  color: #ffffff;
+}
+
+.sifi-legend-badge-demo.l2 {
+  background: var(--sifi-surface-subtle);
+  border: 1.5px solid var(--sifi-accent);
+  color: var(--sifi-accent);
+}
+
+.sifi-legend-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sifi-legend-text strong {
+  font-size: 13.5px;
+  color: var(--sifi-text);
+}
+
+.sifi-legend-text span {
+  font-size: 12px;
+  color: var(--sifi-text-muted);
+}
+
+/* 9. InspectorSheet & National Province Directory */
+.sifi-inspector-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.sifi-placeholder-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: var(--sifi-text);
+}
+
+.sifi-prov-directory-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sifi-prov-directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sifi-prov-dir-item {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface);
+  color: var(--sifi-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sifi-prov-dir-item:hover {
+  border-color: var(--sifi-accent);
+  background: var(--sifi-surface-hover);
+}
+
+.sifi-prov-dir-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sifi-prov-dir-names strong {
+  font-size: 14px;
+  color: var(--sifi-text);
+}
+
+.sifi-prov-dir-names span {
+  font-size: 12px;
+  color: var(--sifi-text-muted);
+}
+
+.sifi-prov-dir-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sifi-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Mobile >= 14px Typography & Touch Targets inside Inspector & ProvinceDetailCard */
+@media (max-width: 639px) {
+  .sifi-inspector-content .inspector-placeholder,
+  .sifi-inspector-content .event-title-en,
+  .sifi-inspector-content .prov-tab-btn,
+  .sifi-inspector-content .prov-search-field,
+  .sifi-inspector-content .district-title-name,
+  .sifi-inspector-content .subloc-title {
+    font-size: 14px;
+  }
+
+  .sifi-inspector-content .prov-search-field {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .sifi-inspector-content .prov-tab-btn,
+  .sifi-inspector-content .filter-pill,
+  .sifi-inspector-content .btn-district-drilldown,
+  .sifi-inspector-content .btn-return-compact {
+    min-height: 44px;
+  }
+
+  .sifi-inspector-content .prov-events-scroll-container,
+  .sifi-inspector-content .prov-districts-scroll-container,
+  .sifi-inspector-content .prov-locations-scroll-container {
+    max-height: none;
+  }
+}
+
+/* 10. KGDetailPanel (Full-Screen Modal on Mobile; Draggable & Resizable PiP on Desktop) */
+.sifi-kg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.sifi-kg-panel {
+  z-index: 1250;
+  display: flex;
+  flex-direction: column;
+  background: var(--sifi-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--sifi-glass-border);
+  box-shadow: var(--sifi-shadow-lg);
+  overflow: hidden;
+  color: var(--sifi-text);
+}
+
+/* Desktop/Tablet Draggable & Resizable PiP */
+.sifi-kg-panel.is-pip {
+  position: fixed;
+  right: calc(68px + var(--safe-right));
+  bottom: calc(44px + var(--safe-bottom));
+  border-radius: 14px;
+  min-width: 360px;
+  min-height: 320px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 80px);
+}
+
+/* Desktop Maximized Modal */
+.sifi-kg-panel.is-maximized {
+  position: fixed;
+  inset: 32px;
+  border-radius: 16px;
+  max-width: 1080px;
+  margin: auto;
+}
+
+/* Mobile (< 640px) Full-Screen Modal */
+.sifi-kg-panel.is-mobile-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  border: none;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+}
+
+.sifi-kg-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--sifi-surface-subtle);
+  border-bottom: 1px solid var(--sifi-glass-border);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.sifi-kg-panel.is-pip .sifi-kg-window-bar {
+  cursor: move;
+}
+
+.sifi-kg-window-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sifi-kg-drag-hint {
+  color: var(--sifi-text-muted);
+  flex-shrink: 0;
+}
+
+.sifi-kg-window-heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sifi-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sifi-kg-sync-tag {
+  font-size: 11px;
+  color: var(--sifi-accent);
+  font-family: var(--font-mono);
+}
+
+.sifi-kg-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.sifi-kg-article-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sifi-text);
+  line-height: 1.35;
+}
+
+.sifi-kg-article-th {
+  font-size: 12.5px;
+  color: var(--sifi-text-muted);
+  margin-top: 2px;
+}
+
+.sifi-source-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Horizontally Scrollable KG Tabs */
+.sifi-kg-tabs-bar {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--sifi-glass-border);
+  background: var(--sifi-surface-subtle);
+  flex-shrink: 0;
+}
+
+.sifi-kg-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sifi-kg-tab {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  color: var(--sifi-text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sifi-kg-tab.active {
+  color: var(--sifi-accent);
+  border-bottom-color: var(--sifi-accent);
+  background: var(--sifi-surface);
+}
+
+.sifi-kg-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+}
+
+.kg-flow-branches-grid.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kg-flow-branches-grid.cols-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* Overflow-X Auto for Triples Table & RDF Turtle / SPARQL <pre> Blocks */
+.sifi-table-scroll-x {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 8px;
+}
+
+.sifi-table-scroll-x .kg-triples-table {
+  min-width: 560px;
+  width: 100%;
+}
+
+.sifi-pre-scroll-x {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.sifi-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.sifi-break-uri {
+  overflow-wrap: anywhere;
+}
+
+.sifi-kg-resize-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  cursor: nwse-resize;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--sifi-text-muted) 50%,
+    var(--sifi-text-muted) 60%,
+    transparent 60%,
+    transparent 72%,
+    var(--sifi-text-muted) 72%
+  );
+  opacity: 0.55;
+}
+
+.sifi-kg-minimized-pill {
+  position: fixed;
+  right: calc(68px + var(--safe-right));
+  bottom: calc(44px + var(--safe-bottom));
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 999px;
+  background: var(--sifi-glass-strong);
+  border: 1px solid var(--sifi-accent);
+  box-shadow: var(--sifi-shadow-lg);
+  max-width: 340px;
+}
+
+.sifi-kg-pill-restore {
+  border: none;
+  background: transparent;
+  color: var(--sifi-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* 11. Bottom GIS Elements: Scale Bar, Coordinate Readout, Compact Attribution */
+.sifi-coord-bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 820;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--sifi-glass-border);
+  box-shadow: var(--sifi-shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--sifi-text);
+  white-space: nowrap;
+}
+
+.sifi-coord-mode {
+  font-weight: 700;
+  color: var(--sifi-accent);
+  text-transform: uppercase;
+  font-size: 10.5px;
+}
+
+.sifi-coord-zoom {
+  padding-left: 6px;
+  border-left: 1px solid var(--sifi-glass-border);
+  color: var(--sifi-text-muted);
+  font-weight: 600;
+}
+
+/* Leaflet Scale & Attribution Alignment */
+.sifi-map-shell .leaflet-bottom.leaflet-left {
+  bottom: calc(6px + var(--safe-bottom));
+  left: calc(6px + var(--safe-left));
+}
+
+.sifi-map-shell .leaflet-control-scale-line {
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(8px);
+  border-color: var(--sifi-text-secondary);
+  color: var(--sifi-text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.sifi-map-shell .leaflet-bottom.leaflet-right {
+  bottom: calc(4px + var(--safe-bottom));
+  right: calc(6px + var(--safe-right));
+}
+
+.sifi-map-shell .leaflet-control-attribution {
+  background: var(--sifi-glass-bg) !important;
+  backdrop-filter: blur(8px);
+  color: var(--sifi-text-muted) !important;
+  font-size: 10.5px !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--sifi-glass-border);
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sifi-map-shell .leaflet-control-attribution a {
+  color: var(--sifi-accent) !important;
+}
+
+@media (max-width: 639px) {
+  .sifi-coord-bar {
+    bottom: calc(30px + var(--safe-bottom));
+    font-size: 11px;
+    padding: 3px 9px;
+  }
+
+  .sifi-map-shell .leaflet-control-attribution {
+    max-width: 165px;
+    font-size: 9.5px !important;
+    padding: 1px 5px !important;
+  }
+}
+
+/* Concise Marker Popup Mobile Readability */
+.sifi-map-shell .leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+  max-width: min(82vw, 290px);
+}
+
+.popup-concise-event {
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: var(--sifi-surface-subtle);
+  border-left: 3px solid var(--sifi-accent);
+}
+
+.sifi-map-shell .popup-kg-quick-btn,
+.sifi-map-shell .btn-popup-drill-district {
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 639px) {
+  .sifi-map-shell .popup-title {
+    font-size: 15px;
+  }
+  .sifi-map-shell .popup-address,
+  .sifi-map-shell .popup-event-title {
+    font-size: 14px;
+  }
+  .sifi-map-shell .popup-kg-quick-btn,
+  .sifi-map-shell .btn-popup-drill-district {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* Status / Loading / Error Floating Pills */
+.sifi-status-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(44px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--sifi-shadow-lg);
+  max-width: calc(100% - 28px);
+}
+
+@media (max-width: 639px) {
+  .sifi-status-pill {
+    bottom: calc(64px + var(--safe-bottom));
+    font-size: 13.5px;
+  }
+}
+
+.sifi-status-pill.loading,
+.sifi-status-pill.info {
+  background: var(--sifi-glass-strong);
+  border: 1px solid var(--sifi-accent);
+  color: var(--sifi-text);
+}
+
+.sifi-status-pill.error {
+  background: rgba(220, 38, 38, 0.96);
+  border: 1px solid #f87171;
+  color: #ffffff;
+}
+
+/* 12. Mobile Responsiveness for Research Modals (SPARQL Console & Data Export) */
+@media (max-width: 639px) {
+  .modal-backdrop {
+    padding: 0;
+  }
+
+  .sparql-modal-card,
+  .export-modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .modal-close-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .sparql-results-wrapper,
+  .preview-table-wrapper,
+  .preview-json-code {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .export-filters-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

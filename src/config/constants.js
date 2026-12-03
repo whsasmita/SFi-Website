@@ -1,6 +1,6 @@
 /**
- * Thai Flood Knowledge Graph — Spatial Observatory Configuration
- * Centralized Static Constants & Environment Configuration
+ * SIFI — Sistem Inventory of Flood Information
+ * Centralized Static Constants & Web GIS Configuration
  */
 
 import { API_CONFIG } from './api.js';
@@ -22,7 +22,37 @@ export const MAP_CONFIG = {
   DEFAULT_ZOOM: 6,
   DRILLDOWN_ZOOM: 9,
   MIN_ZOOM: 5,
-  MAX_ZOOM: 17,
+  MAX_ZOOM: 18,
+
+  BASEMAPS: {
+    osm: {
+      id: 'osm',
+      label: 'OpenStreetMap',
+      shortLabel: 'OpenStreetMap',
+      description: 'Standard street & administrative map (Default)',
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      options: {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        subdomains: 'abc',
+        maxZoom: 19,
+      },
+    },
+    dark: {
+      id: 'dark',
+      label: 'Dark (CARTO)',
+      shortLabel: 'Dark',
+      description: 'High-contrast dark cartography for hazard pins',
+      getUrl: (key) =>
+        `https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${key}`,
+      options: {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19,
+      },
+    },
+  },
 
   TILES: {
     LIGHT: {

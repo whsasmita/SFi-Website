@@ -1,0 +1,687 @@
+/* ==========================================================================
+   SIFI Marker Popup System — Summary (Level 1) & Detail (Level 2 / Bottom Sheet)
+   Supports Light & Dark Mode via CSS Variables, >= 12px chips, >= 14px body,
+   >= 44px touch targets, Desktop 320–360px popup, Mobile <= 92vw summary &
+   <= 70dvh Bottom Sheet detail.
+   ========================================================================== */
+
+.sifi-map-shell.theme-light {
+  --mp-bg: #ffffff;
+  --mp-border: #e2e8f0;
+  --mp-divider: #e2e8f0;
+  --mp-text: #0f172a;
+  --mp-text-sub: #334155;
+  --mp-muted: #64748b;
+  --mp-card-bg: #f8fafc;
+  --mp-uri-bg: #f8fafc;
+  --mp-uri-border: #cbd5e1;
+  --mp-accent: #0284c7;
+  --mp-accent-hover: #0369a1;
+
+  --mp-pink-bg: #ffe4e6;
+  --mp-pink-text: #be123c;
+  --mp-pink-border: #fecdd3;
+
+  --mp-red-bg: #fee2e2;
+  --mp-red-text: #b91c1c;
+  --mp-red-border: #fca5a5;
+
+  --mp-blue-bg: #e0f2fe;
+  --mp-blue-text: #0369a1;
+  --mp-blue-border: #bae6fd;
+
+  --mp-yellow-bg: #fef3c7;
+  --mp-yellow-text: #b45309;
+  --mp-yellow-border: #fcd34d;
+
+  --mp-orange-bg: #ffedd5;
+  --mp-orange-text: #c2410c;
+  --mp-orange-border: #fdba74;
+
+  --mp-green-bg: #d1fae5;
+  --mp-green-text: #047857;
+  --mp-green-border: #6ee7b7;
+
+  --mp-gray-bg: #f1f5f9;
+  --mp-gray-text: #475569;
+  --mp-gray-border: #cbd5e1;
+}
+
+.sifi-map-shell.theme-dark {
+  --mp-bg: #0f172a;
+  --mp-border: #334155;
+  --mp-divider: #1e293b;
+  --mp-text: #f8fafc;
+  --mp-text-sub: #e2e8f0;
+  --mp-muted: #94a3b8;
+  --mp-card-bg: #1e293b;
+  --mp-uri-bg: #0b1120;
+  --mp-uri-border: #334155;
+  --mp-accent: #38bdf8;
+  --mp-accent-hover: #0284c7;
+
+  --mp-pink-bg: rgba(244, 63, 94, 0.18);
+  --mp-pink-text: #fda4af;
+  --mp-pink-border: rgba(244, 63, 94, 0.4);
+
+  --mp-red-bg: rgba(239, 68, 68, 0.18);
+  --mp-red-text: #fca5a5;
+  --mp-red-border: rgba(239, 68, 68, 0.4);
+
+  --mp-blue-bg: rgba(14, 165, 233, 0.18);
+  --mp-blue-text: #7dd3fc;
+  --mp-blue-border: rgba(56, 189, 248, 0.4);
+
+  --mp-yellow-bg: rgba(245, 158, 11, 0.18);
+  --mp-yellow-text: #fcd34d;
+  --mp-yellow-border: rgba(245, 158, 11, 0.4);
+
+  --mp-orange-bg: rgba(249, 115, 22, 0.2);
+  --mp-orange-text: #fdba74;
+  --mp-orange-border: rgba(249, 115, 22, 0.42);
+
+  --mp-green-bg: rgba(16, 185, 129, 0.18);
+  --mp-green-text: #6ee7b7;
+  --mp-green-border: rgba(16, 185, 129, 0.4);
+
+  --mp-gray-bg: rgba(148, 163, 184, 0.14);
+  --mp-gray-text: #cbd5e1;
+  --mp-gray-border: #475569;
+}
+
+/* Leaflet Wrapper Overrides for React-Mounted Marker Popups */
+.sifi-map-shell .sifi-leaflet-react-popup .leaflet-popup-content-wrapper {
+  background: var(--mp-bg) !important;
+  color: var(--mp-text) !important;
+  border: 1px solid var(--mp-border) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.24) !important;
+  overflow: hidden;
+}
+
+.sifi-map-shell .sifi-leaflet-react-popup .leaflet-popup-tip {
+  background: var(--mp-bg) !important;
+  border: 1px solid var(--mp-border) !important;
+}
+
+.sifi-map-shell .sifi-leaflet-react-popup .leaflet-popup-content {
+  margin: 0 !important;
+  width: 340px !important;
+  min-width: 320px !important;
+  max-width: 360px !important;
+}
+
+@media (max-width: 639px) {
+  .sifi-map-shell .sifi-leaflet-react-popup .leaflet-popup-content {
+    width: min(92vw, 340px) !important;
+    min-width: min(86vw, 280px) !important;
+    max-width: 92vw !important;
+  }
+}
+
+/* Base Card */
+.sifi-mp-card {
+  background: var(--mp-bg);
+  color: var(--mp-text);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+
+.sifi-mp-summary {
+  padding: 12px 14px 14px;
+  max-height: 70dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Detail Card — Desktop Popup Mode */
+.sifi-mp-detail.as-popup {
+  width: 100%;
+  max-height: 70dvh;
+  overflow: hidden;
+}
+
+/* Detail Card — Mobile Bottom Sheet Mode */
+.sifi-mp-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.sifi-mp-detail.as-bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1180;
+  width: 100%;
+  max-height: 70dvh;
+  border-top: 1px solid var(--mp-border);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.32);
+  padding-bottom: var(--safe-bottom, 0px);
+  overflow: hidden;
+}
+
+.sifi-mp-sheet-handle-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 2px;
+  flex-shrink: 0;
+}
+
+.sifi-mp-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mp-muted);
+  opacity: 0.45;
+}
+
+.sifi-mp-detail-topbar {
+  padding: 8px 12px 8px 14px;
+  border-bottom: 1px solid var(--mp-divider);
+  flex-shrink: 0;
+}
+
+.sifi-mp-detail-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 16px;
+}
+
+/* 1. Top Row: Pink Ontology Pill + 44x44 Close Button */
+.sifi-mp-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.sifi-mp-detail-topbar {
+  margin-bottom: 0;
+}
+
+.sifi-mp-onto-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--mp-pink-bg);
+  color: var(--mp-pink-text);
+  border: 1px solid var(--mp-pink-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.sifi-mp-close-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -6px -6px 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mp-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-mp-close-btn:hover {
+  background: var(--mp-gray-bg);
+  color: var(--mp-text);
+}
+
+/* 2. Location Name & Local Subtitle */
+.sifi-mp-loc-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--mp-text);
+  line-height: 1.3;
+}
+
+.sifi-mp-loc-sub {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--mp-muted);
+  line-height: 1.35;
+}
+
+/* 3. Resource URI Monospace Box (Detail Mode) */
+.sifi-mp-uri-box {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--mp-uri-bg);
+  border: 1px solid var(--mp-uri-border);
+  overflow-x: auto;
+}
+
+.sifi-mp-uri-box code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mp-text-sub);
+  white-space: nowrap;
+}
+
+/* 4. Classification Badges */
+.sifi-mp-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sifi-mp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.sifi-mp-badge.badge-flood {
+  background: var(--mp-red-bg);
+  color: var(--mp-red-text);
+  border: 1px solid var(--mp-red-border);
+}
+
+.sifi-mp-badge.badge-shelter {
+  background: var(--mp-green-bg);
+  color: var(--mp-green-text);
+  border: 1px solid var(--mp-green-border);
+}
+
+.sifi-mp-badge.badge-report-count,
+.sifi-mp-badge.badge-level {
+  background: var(--mp-blue-bg);
+  color: var(--mp-blue-text);
+  border: 1px solid var(--mp-blue-border);
+}
+
+.sifi-mp-badge.badge-category {
+  background: var(--mp-gray-bg);
+  color: var(--mp-gray-text);
+  border: 1px solid var(--mp-gray-border);
+}
+
+/* 5. Divider & Coordinates Row */
+.sifi-mp-divider {
+  border: none;
+  border-top: 1px solid var(--mp-divider);
+  margin: 10px 0 6px;
+}
+
+.sifi-mp-coord-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sifi-mp-coord-row.is-detail {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mp-divider);
+}
+
+.sifi-mp-coord-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mp-muted);
+}
+
+.sifi-mp-maps-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--mp-blue-bg);
+  color: var(--mp-blue-text) !important;
+  border: 1px solid var(--mp-blue-border);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-mp-maps-link:hover {
+  background: var(--mp-accent);
+  color: #ffffff !important;
+  border-color: var(--mp-accent);
+}
+
+/* 6. Address */
+.sifi-mp-address {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--mp-muted);
+  line-height: 1.4;
+}
+
+/* 7. Summary Report Card (Left Blue Border, 3-Line Clamp, Pink Impact) */
+.sifi-mp-summary-report {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--mp-card-bg);
+  border: 1px solid var(--mp-border);
+  border-left: 4px solid #0284c7;
+}
+
+.sifi-mp-summary-report-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mp-text);
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sifi-mp-summary-date {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--mp-muted);
+}
+
+.sifi-mp-summary-impact-wrap {
+  margin-top: 7px;
+}
+
+.sifi-mp-summary-pink-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--mp-pink-bg);
+  color: var(--mp-pink-text);
+  border: 1px solid var(--mp-pink-border);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* Full-Width Bordered "Detail & Knowledge Graph →" Button */
+.sifi-mp-detail-btn {
+  margin-top: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--mp-accent);
+  background: transparent;
+  color: var(--mp-accent);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-mp-detail-btn:hover {
+  background: var(--mp-accent);
+  color: #ffffff;
+}
+
+/* 8. Detail Reports Section & <ReportCard/> */
+.sifi-mp-reports-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--mp-border);
+}
+
+.sifi-mp-reports-heading {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mp-muted);
+  margin-bottom: 8px;
+}
+
+.sifi-mp-reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sifi-mp-report-card {
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: var(--mp-card-bg);
+  border: 1px solid var(--mp-border);
+  border-left: 4px solid #0284c7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sifi-mp-report-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mp-text);
+  line-height: 1.4;
+}
+
+.sifi-mp-triplet-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sifi-mp-row-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.sifi-mp-row-tag.tag-time {
+  background: var(--mp-blue-bg);
+  color: var(--mp-blue-text);
+  border: 1px solid var(--mp-blue-border);
+}
+
+.sifi-mp-row-tag.tag-impact {
+  background: var(--mp-orange-bg);
+  color: var(--mp-orange-text);
+  border: 1px solid var(--mp-orange-border);
+}
+
+.sifi-mp-row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sifi-mp-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sifi-mp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.sifi-mp-time-pub {
+  background: var(--mp-gray-bg);
+  color: var(--mp-gray-text);
+  border: 1px solid var(--mp-gray-border);
+  font-family: var(--font-mono);
+}
+
+.sifi-mp-time-expr {
+  background: var(--mp-blue-bg);
+  color: var(--mp-blue-text);
+  border: 1px solid var(--mp-blue-border);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Impact Chip Color Tones:
+   - Fatalities / Injuries: Red
+   - Affected Population / Households / Hydro: Blue
+   - Financial Impact / Structural: Yellow
+   - Relief / Farmland: Green */
+.sifi-mp-impact-chip.tone-red {
+  background: var(--mp-red-bg);
+  color: var(--mp-red-text);
+  border: 1px solid var(--mp-red-border);
+}
+
+.sifi-mp-impact-chip.tone-blue {
+  background: var(--mp-blue-bg);
+  color: var(--mp-blue-text);
+  border: 1px solid var(--mp-blue-border);
+}
+
+.sifi-mp-impact-chip.tone-yellow {
+  background: var(--mp-yellow-bg);
+  color: var(--mp-yellow-text);
+  border: 1px solid var(--mp-yellow-border);
+}
+
+.sifi-mp-impact-chip.tone-green {
+  background: var(--mp-green-bg);
+  color: var(--mp-green-text);
+  border: 1px solid var(--mp-green-border);
+}
+
+.sifi-mp-impact-chip.tone-neutral {
+  background: var(--mp-gray-bg);
+  color: var(--mp-gray-text);
+  border: 1px solid var(--mp-gray-border);
+}
+
+/* Interactive "+N more" Chip Button (>= 44px touch target) */
+.sifi-mp-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px dashed var(--mp-accent);
+  background: var(--mp-bg);
+  color: var(--mp-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-mp-more-btn:hover {
+  background: var(--mp-blue-bg);
+}
+
+/* Report Card Action Row ("Read Source ↗" & "Knowledge Graph PiP →") */
+.sifi-mp-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--mp-border);
+}
+
+.sifi-mp-btn-source {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #0284c7;
+  color: #ffffff !important;
+  border: 1px solid #0284c7;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.sifi-mp-btn-source:hover {
+  background: #0369a1;
+}
+
+.sifi-mp-btn-kg-outline {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mp-accent);
+  border: 1.5px solid var(--mp-accent);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sifi-mp-btn-kg-outline:hover {
+  background: var(--mp-accent);
+  color: #ffffff;
+}

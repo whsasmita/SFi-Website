@@ -338,11 +338,12 @@ export default function ProvinceDetailCard({
 
                   {onOpenEventKg && (
                     <button
+                      type="button"
                       className="btn-event-kg-flow"
                       onClick={() => onOpenEventKg(ev)}
                       title="Inspect Knowledge Graph flow & RDF triples for this report"
                     >
-                      <span>Knowledge Graph PiP &rarr;</span>
+                      <span>Detail &amp; KG &rarr;</span>
                     </button>
                   )}
                 </div>
