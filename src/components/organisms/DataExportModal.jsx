@@ -303,7 +303,7 @@ export default function DataExportModal({
       document.body.appendChild(tempLink);
       tempLink.click();
       document.body.removeChild(tempLink);
-      window.URL.revokeObjectURL(downloadUrl);
+      window.setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 1000);
     } catch (err) {
       console.error('Download error:', err);
       setError(`Failed to generate export file: ${err.message}`);
