@@ -1,0 +1,8 @@
+# SIFI 301 Redirects for Legacy URLs & SPA Fallback
+/index.html              /                        301
+/province/:slug          /provinsi/:slug          301
+/provinces/:slug         /provinsi/:slug          301
+/events/:param           /event/:param            301
+
+# Prerendered static routes take precedence automatically; fallback unknown routes to SPA / 404
+/*                       /index.html              200

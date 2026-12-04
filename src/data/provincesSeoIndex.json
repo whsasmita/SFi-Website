@@ -1,0 +1,926 @@
+[
+  {
+    "nameEn": "Amnat Charoen",
+    "slug": "amnat-charoen",
+    "lat": 15.8827,
+    "lng": 104.7658,
+    "bbox": [
+      15.4714,
+      104.4246,
+      16.294,
+      105.107
+    ]
+  },
+  {
+    "nameEn": "Ang Thong",
+    "slug": "ang-thong",
+    "lat": 14.6181,
+    "lng": 100.3566,
+    "bbox": [
+      14.4395,
+      100.1967,
+      14.7966,
+      100.5165
+    ]
+  },
+  {
+    "nameEn": "Bangkok Metropolis",
+    "slug": "bangkok-metropolis",
+    "lat": 13.7196,
+    "lng": 100.6256,
+    "bbox": [
+      13.4893,
+      100.327,
+      13.9498,
+      100.9243
+    ]
+  },
+  {
+    "nameEn": "Bueng Kan",
+    "slug": "bueng-kan",
+    "lat": 18.1048,
+    "lng": 103.7185,
+    "bbox": [
+      17.7681,
+      103.2337,
+      18.4415,
+      104.2033
+    ]
+  },
+  {
+    "nameEn": "Buri Ram",
+    "slug": "buri-ram",
+    "lat": 14.9607,
+    "lng": 102.9712,
+    "bbox": [
+      14.1321,
+      102.4424,
+      15.7892,
+      103.5
+    ]
+  },
+  {
+    "nameEn": "Chachoengsao",
+    "slug": "chachoengsao",
+    "lat": 13.5731,
+    "lng": 101.4187,
+    "bbox": [
+      13.1717,
+      100.841,
+      13.9744,
+      101.9963
+    ]
+  },
+  {
+    "nameEn": "Chai Nat",
+    "slug": "chai-nat",
+    "lat": 15.1653,
+    "lng": 100.0135,
+    "bbox": [
+      14.909,
+      99.7176,
+      15.4216,
+      100.3093
+    ]
+  },
+  {
+    "nameEn": "Chaiyaphum",
+    "slug": "chaiyaphum",
+    "lat": 15.9592,
+    "lng": 101.877,
+    "bbox": [
+      15.2141,
+      101.3004,
+      16.7042,
+      102.4536
+    ]
+  },
+  {
+    "nameEn": "Chanthaburi",
+    "slug": "chanthaburi",
+    "lat": 12.8212,
+    "lng": 102.0968,
+    "bbox": [
+      12.3062,
+      101.6871,
+      13.3362,
+      102.5066
+    ]
+  },
+  {
+    "nameEn": "Chiang Mai",
+    "slug": "chiang-mai",
+    "lat": 18.7011,
+    "lng": 98.8367,
+    "bbox": [
+      17.2494,
+      98.0832,
+      20.1528,
+      99.5902
+    ]
+  },
+  {
+    "nameEn": "Chiang Rai",
+    "slug": "chiang-rai",
+    "lat": 19.7217,
+    "lng": 99.9059,
+    "bbox": [
+      18.9984,
+      99.2613,
+      20.445,
+      100.5506
+    ]
+  },
+  {
+    "nameEn": "Chon Buri",
+    "slug": "chon-buri",
+    "lat": 13.0942,
+    "lng": 101.2775,
+    "bbox": [
+      12.598,
+      100.8374,
+      13.5904,
+      101.7176
+    ]
+  },
+  {
+    "nameEn": "Chumphon",
+    "slug": "chumphon",
+    "lat": 10.3203,
+    "lng": 99.0754,
+    "bbox": [
+      9.6012,
+      98.6355,
+      11.0394,
+      99.5153
+    ]
+  },
+  {
+    "nameEn": "Kalasin",
+    "slug": "kalasin",
+    "lat": 16.6448,
+    "lng": 103.6789,
+    "bbox": [
+      16.1894,
+      103.1131,
+      17.1003,
+      104.2446
+    ]
+  },
+  {
+    "nameEn": "Kamphaeng Phet",
+    "slug": "kamphaeng-phet",
+    "lat": 16.3363,
+    "lng": 99.5098,
+    "bbox": [
+      15.7846,
+      98.9875,
+      16.8879,
+      100.0322
+    ]
+  },
+  {
+    "nameEn": "Kanchanaburi",
+    "slug": "kanchanaburi",
+    "lat": 14.6994,
+    "lng": 99.0255,
+    "bbox": [
+      13.7237,
+      98.1604,
+      15.6751,
+      99.8906
+    ]
+  },
+  {
+    "nameEn": "Khon Kaen",
+    "slug": "khon-kaen",
+    "lat": 16.3478,
+    "lng": 102.4729,
+    "bbox": [
+      15.6211,
+      101.7514,
+      17.0745,
+      103.1944
+    ]
+  },
+  {
+    "nameEn": "Krabi",
+    "slug": "krabi",
+    "lat": 8.0709,
+    "lng": 98.9839,
+    "bbox": [
+      7.4672,
+      98.6221,
+      8.6746,
+      99.3457
+    ]
+  },
+  {
+    "nameEn": "Lampang",
+    "slug": "lampang",
+    "lat": 18.3563,
+    "lng": 99.5707,
+    "bbox": [
+      17.2043,
+      99.0106,
+      19.5083,
+      100.1309
+    ]
+  },
+  {
+    "nameEn": "Lamphun",
+    "slug": "lamphun",
+    "lat": 18.0945,
+    "lng": 98.9979,
+    "bbox": [
+      17.4828,
+      98.6809,
+      18.7063,
+      99.3148
+    ]
+  },
+  {
+    "nameEn": "Loei",
+    "slug": "loei",
+    "lat": 17.4863,
+    "lng": 101.517,
+    "bbox": [
+      16.7588,
+      100.8827,
+      18.2138,
+      102.1513
+    ]
+  },
+  {
+    "nameEn": "Lop Buri",
+    "slug": "lop-buri",
+    "lat": 15.0768,
+    "lng": 100.9439,
+    "bbox": [
+      14.6559,
+      100.4337,
+      15.4976,
+      101.4541
+    ]
+  },
+  {
+    "nameEn": "Mae Hong Son",
+    "slug": "mae-hong-son",
+    "lat": 18.6812,
+    "lng": 98.0032,
+    "bbox": [
+      17.5549,
+      97.3514,
+      19.8076,
+      98.655
+    ]
+  },
+  {
+    "nameEn": "Maha Sarakham",
+    "slug": "maha-sarakham",
+    "lat": 16.0226,
+    "lng": 103.188,
+    "bbox": [
+      15.4017,
+      102.8504,
+      16.6434,
+      103.5256
+    ]
+  },
+  {
+    "nameEn": "Mukdahan",
+    "slug": "mukdahan",
+    "lat": 16.5434,
+    "lng": 104.5304,
+    "bbox": [
+      16.1906,
+      104.0729,
+      16.8962,
+      104.988
+    ]
+  },
+  {
+    "nameEn": "Nakhon Nayok",
+    "slug": "nakhon-nayok",
+    "lat": 14.2291,
+    "lng": 101.2104,
+    "bbox": [
+      13.9554,
+      100.9053,
+      14.5028,
+      101.5156
+    ]
+  },
+  {
+    "nameEn": "Nakhon Pathom",
+    "slug": "nakhon-pathom",
+    "lat": 13.9171,
+    "lng": 100.0717,
+    "bbox": [
+      13.657,
+      99.8078,
+      14.1771,
+      100.3357
+    ]
+  },
+  {
+    "nameEn": "Nakhon Phanom",
+    "slug": "nakhon-phanom",
+    "lat": 17.384,
+    "lng": 104.4042,
+    "bbox": [
+      16.7494,
+      103.9884,
+      18.0186,
+      104.82
+    ]
+  },
+  {
+    "nameEn": "Nakhon Ratchasima",
+    "slug": "nakhon-ratchasima",
+    "lat": 14.947,
+    "lng": 102.1028,
+    "bbox": [
+      14.087,
+      101.1871,
+      15.8069,
+      103.0184
+    ]
+  },
+  {
+    "nameEn": "Nakhon Sawan",
+    "slug": "nakhon-sawan",
+    "lat": 15.6991,
+    "lng": 99.9557,
+    "bbox": [
+      15.0604,
+      99.0788,
+      16.3379,
+      100.8325
+    ]
+  },
+  {
+    "nameEn": "Nakhon Si Thammarat",
+    "slug": "nakhon-si-thammarat",
+    "lat": 8.5622,
+    "lng": 99.7916,
+    "bbox": [
+      7.8017,
+      99.2408,
+      9.3227,
+      100.3425
+    ]
+  },
+  {
+    "nameEn": "Nan",
+    "slug": "nan",
+    "lat": 18.8124,
+    "lng": 100.8373,
+    "bbox": [
+      18.0112,
+      100.3481,
+      19.6136,
+      101.3264
+    ]
+  },
+  {
+    "nameEn": "Narathiwat",
+    "slug": "narathiwat",
+    "lat": 6.1835,
+    "lng": 101.7276,
+    "bbox": [
+      5.7381,
+      101.382,
+      6.6288,
+      102.0731
+    ]
+  },
+  {
+    "nameEn": "Nong Bua Lam Phu",
+    "slug": "nong-bua-lam-phu",
+    "lat": 17.2006,
+    "lng": 102.3111,
+    "bbox": [
+      16.7613,
+      101.9464,
+      17.6399,
+      102.6758
+    ]
+  },
+  {
+    "nameEn": "Nong Khai",
+    "slug": "nong-khai",
+    "lat": 17.9456,
+    "lng": 102.747,
+    "bbox": [
+      17.596,
+      102.0584,
+      18.2952,
+      103.4357
+    ]
+  },
+  {
+    "nameEn": "Nonthaburi",
+    "slug": "nonthaburi",
+    "lat": 13.9655,
+    "lng": 100.4074,
+    "bbox": [
+      13.7949,
+      100.2634,
+      14.1362,
+      100.5515
+    ]
+  },
+  {
+    "nameEn": "Pathum Thani",
+    "slug": "pathum-thani",
+    "lat": 14.0897,
+    "lng": 100.6254,
+    "bbox": [
+      13.918,
+      100.3362,
+      14.2613,
+      100.9145
+    ]
+  },
+  {
+    "nameEn": "Pattani",
+    "slug": "pattani",
+    "lat": 6.7489,
+    "lng": 101.3806,
+    "bbox": [
+      6.5432,
+      101.0377,
+      6.9546,
+      101.7235
+    ]
+  },
+  {
+    "nameEn": "Phangnga",
+    "slug": "phangnga",
+    "lat": 8.6884,
+    "lng": 98.2743,
+    "bbox": [
+      7.9038,
+      97.8353,
+      9.473,
+      98.7133
+    ]
+  },
+  {
+    "nameEn": "Phatthalung",
+    "slug": "phatthalung",
+    "lat": 7.4977,
+    "lng": 100.0615,
+    "bbox": [
+      7.0917,
+      99.7443,
+      7.9038,
+      100.3788
+    ]
+  },
+  {
+    "nameEn": "Phayao",
+    "slug": "phayao",
+    "lat": 19.2681,
+    "lng": 100.16,
+    "bbox": [
+      18.8117,
+      99.6874,
+      19.7244,
+      100.6325
+    ]
+  },
+  {
+    "nameEn": "Phetchabun",
+    "slug": "phetchabun",
+    "lat": 16.209,
+    "lng": 101.2103,
+    "bbox": [
+      15.302,
+      100.6301,
+      17.116,
+      101.7906
+    ]
+  },
+  {
+    "nameEn": "Phetchaburi",
+    "slug": "phetchaburi",
+    "lat": 12.939,
+    "lng": 99.5963,
+    "bbox": [
+      12.5449,
+      99.0883,
+      13.333,
+      100.1043
+    ]
+  },
+  {
+    "nameEn": "Phichit",
+    "slug": "phichit",
+    "lat": 16.2515,
+    "lng": 100.3739,
+    "bbox": [
+      15.9094,
+      99.9775,
+      16.5936,
+      100.7703
+    ]
+  },
+  {
+    "nameEn": "Phitsanulok",
+    "slug": "phitsanulok",
+    "lat": 17.0274,
+    "lng": 100.4904,
+    "bbox": [
+      16.347,
+      99.8874,
+      17.7078,
+      101.0934
+    ]
+  },
+  {
+    "nameEn": "Phra Nakhon Si Ayutthaya",
+    "slug": "phra-nakhon-si-ayutthaya",
+    "lat": 14.3984,
+    "lng": 100.522,
+    "bbox": [
+      14.1109,
+      100.221,
+      14.6859,
+      100.8229
+    ]
+  },
+  {
+    "nameEn": "Phrae",
+    "slug": "phrae",
+    "lat": 18.2537,
+    "lng": 99.9263,
+    "bbox": [
+      17.6766,
+      99.3106,
+      18.8308,
+      100.5419
+    ]
+  },
+  {
+    "nameEn": "Phuket",
+    "slug": "phuket",
+    "lat": 7.9798,
+    "lng": 98.347,
+    "bbox": [
+      7.7677,
+      98.2542,
+      8.1918,
+      98.4398
+    ]
+  },
+  {
+    "nameEn": "Prachin Buri",
+    "slug": "prachin-buri",
+    "lat": 14.089,
+    "lng": 101.5938,
+    "bbox": [
+      13.7168,
+      101.1348,
+      14.4613,
+      102.0528
+    ]
+  },
+  {
+    "nameEn": "Prachuap Khiri Khan",
+    "slug": "prachuap-khiri-khan",
+    "lat": 11.7958,
+    "lng": 99.5805,
+    "bbox": [
+      10.9555,
+      99.1409,
+      12.6362,
+      100.02
+    ]
+  },
+  {
+    "nameEn": "Ranong",
+    "slug": "ranong",
+    "lat": 10.0473,
+    "lng": 98.6803,
+    "bbox": [
+      9.3064,
+      98.3849,
+      10.7882,
+      98.9757
+    ]
+  },
+  {
+    "nameEn": "Ratchaburi",
+    "slug": "ratchaburi",
+    "lat": 13.5438,
+    "lng": 99.6127,
+    "bbox": [
+      13.1432,
+      99.1468,
+      13.9445,
+      100.0787
+    ]
+  },
+  {
+    "nameEn": "Rayong",
+    "slug": "rayong",
+    "lat": 12.8733,
+    "lng": 101.4019,
+    "bbox": [
+      12.5956,
+      100.9736,
+      13.1509,
+      101.8301
+    ]
+  },
+  {
+    "nameEn": "Roi Et",
+    "slug": "roi-et",
+    "lat": 15.9413,
+    "lng": 103.8265,
+    "bbox": [
+      15.4102,
+      103.2971,
+      16.4723,
+      104.3559
+    ]
+  },
+  {
+    "nameEn": "Sa Kaeo",
+    "slug": "sa-kaeo",
+    "lat": 13.6722,
+    "lng": 102.3844,
+    "bbox": [
+      13.1587,
+      101.855,
+      14.1856,
+      102.9139
+    ]
+  },
+  {
+    "nameEn": "Sakon Nakhon",
+    "slug": "sakon-nakhon",
+    "lat": 17.4217,
+    "lng": 103.8454,
+    "bbox": [
+      16.7793,
+      103.2465,
+      18.0642,
+      104.4443
+    ]
+  },
+  {
+    "nameEn": "Samut Prakan",
+    "slug": "samut-prakan",
+    "lat": 13.5961,
+    "lng": 100.7037,
+    "bbox": [
+      13.4782,
+      100.4599,
+      13.7141,
+      100.9475
+    ]
+  },
+  {
+    "nameEn": "Samut Sakhon",
+    "slug": "samut-sakhon",
+    "lat": 13.578,
+    "lng": 100.2247,
+    "bbox": [
+      13.426,
+      100.0379,
+      13.7301,
+      100.4116
+    ]
+  },
+  {
+    "nameEn": "Samut Songkhram",
+    "slug": "samut-songkhram",
+    "lat": 13.3748,
+    "lng": 99.9736,
+    "bbox": [
+      13.2383,
+      99.8582,
+      13.5113,
+      100.089
+    ]
+  },
+  {
+    "nameEn": "Saraburi",
+    "slug": "saraburi",
+    "lat": 14.5487,
+    "lng": 100.9087,
+    "bbox": [
+      14.2139,
+      100.5744,
+      14.8834,
+      101.2429
+    ]
+  },
+  {
+    "nameEn": "Satun",
+    "slug": "satun",
+    "lat": 9.5794,
+    "lng": 100.0709,
+    "bbox": [
+      6.4423,
+      97.6288,
+      12.7166,
+      102.513
+    ]
+  },
+  {
+    "nameEn": "Si Sa Ket",
+    "slug": "si-sa-ket",
+    "lat": 14.9607,
+    "lng": 104.4176,
+    "bbox": [
+      14.3569,
+      103.9169,
+      15.5645,
+      104.9184
+    ]
+  },
+  {
+    "nameEn": "Sing Buri",
+    "slug": "sing-buri",
+    "lat": 14.9462,
+    "lng": 100.3434,
+    "bbox": [
+      14.7248,
+      100.1936,
+      15.1675,
+      100.4932
+    ]
+  },
+  {
+    "nameEn": "Songkhla",
+    "slug": "songkhla",
+    "lat": 7.1183,
+    "lng": 100.5681,
+    "bbox": [
+      6.2979,
+      100.0306,
+      7.9388,
+      101.1056
+    ]
+  },
+  {
+    "nameEn": "Sukhothai",
+    "slug": "sukhothai",
+    "lat": 17.2525,
+    "lng": 99.7009,
+    "bbox": [
+      16.6881,
+      99.2699,
+      17.8169,
+      100.1319
+    ]
+  },
+  {
+    "nameEn": "Suphan Buri",
+    "slug": "suphan-buri",
+    "lat": 14.5671,
+    "lng": 99.7806,
+    "bbox": [
+      14.0618,
+      99.2791,
+      15.0725,
+      100.2821
+    ]
+  },
+  {
+    "nameEn": "Surat Thani",
+    "slug": "surat-thani",
+    "lat": 9.0577,
+    "lng": 99.2723,
+    "bbox": [
+      8.3135,
+      98.4539,
+      9.8018,
+      100.0907
+    ]
+  },
+  {
+    "nameEn": "Surin",
+    "slug": "surin",
+    "lat": 14.9114,
+    "lng": 103.5885,
+    "bbox": [
+      14.3404,
+      103.1002,
+      15.4823,
+      104.0767
+    ]
+  },
+  {
+    "nameEn": "Tak",
+    "slug": "tak",
+    "lat": 16.4884,
+    "lng": 98.627,
+    "bbox": [
+      15.2206,
+      97.908,
+      17.7562,
+      99.346
+    ]
+  },
+  {
+    "nameEn": "Trang",
+    "slug": "trang",
+    "lat": 7.524,
+    "lng": 99.6466,
+    "bbox": [
+      7.056,
+      99.2468,
+      7.992,
+      100.0464
+    ]
+  },
+  {
+    "nameEn": "Trat",
+    "slug": "trat",
+    "lat": 12.1547,
+    "lng": 102.5892,
+    "bbox": [
+      11.5634,
+      102.2495,
+      12.746,
+      102.9288
+    ]
+  },
+  {
+    "nameEn": "Ubon Ratchathani",
+    "slug": "ubon-ratchathani",
+    "lat": 15.155,
+    "lng": 105.0165,
+    "bbox": [
+      14.2141,
+      104.3819,
+      16.0959,
+      105.651
+    ]
+  },
+  {
+    "nameEn": "Udon Thani",
+    "slug": "udon-thani",
+    "lat": 17.458,
+    "lng": 102.8404,
+    "bbox": [
+      16.8276,
+      102.0236,
+      18.0884,
+      103.6572
+    ]
+  },
+  {
+    "nameEn": "Uthai Thani",
+    "slug": "uthai-thani",
+    "lat": 15.3587,
+    "lng": 99.5275,
+    "bbox": [
+      14.9442,
+      98.9804,
+      15.7731,
+      100.0746
+    ]
+  },
+  {
+    "nameEn": "Uttaradit",
+    "slug": "uttaradit",
+    "lat": 17.7679,
+    "lng": 100.5309,
+    "bbox": [
+      17.1642,
+      99.8966,
+      18.3716,
+      101.1652
+    ]
+  },
+  {
+    "nameEn": "Yala",
+    "slug": "yala",
+    "lat": 6.1528,
+    "lng": 101.2176,
+    "bbox": [
+      5.6299,
+      100.8215,
+      6.6758,
+      101.6137
+    ]
+  },
+  {
+    "nameEn": "Yasothon",
+    "slug": "yasothon",
+    "lat": 15.815,
+    "lng": 104.4085,
+    "bbox": [
+      15.2848,
+      104.0041,
+      16.3452,
+      104.8129
+    ]
+  }
+]

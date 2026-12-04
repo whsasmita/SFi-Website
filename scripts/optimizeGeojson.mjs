@@ -7,10 +7,8 @@ const ROOT = path.resolve(__dirname, '..');
 const INPUT_FILE = path.join(ROOT, 'src', 'assets', 'thailand_provinces_detailed.json');
 const OUT_DIR = path.join(ROOT, 'public', 'geo');
 const OUT_PROV_DIR = path.join(OUT_DIR, 'provinces');
+const OUT_INDEX_FILE = path.join(ROOT, 'src', 'data', 'provincesSeoIndex.json');
 
-/**
- * Perpendicular squared distance from point p to segment [a, b]
- */
 function getSqSegDist(p, a, b) {
   let x = a[0];
   let y = a[1];
@@ -33,9 +31,6 @@ function getSqSegDist(p, a, b) {
   return dx * dx + dy * dy;
 }
 
-/**
- * Ramer-Douglas-Peucker polyline simplification + coordinate precision rounding
- */
 function simplifyDPStep(points, first, last, sqTolerance, simplified) {
   let maxSqDist = sqTolerance;
   let index = -1;
@@ -69,7 +64,6 @@ function simplifyRing(ring, tolerance, decimals = 5) {
   simplifyDPStep(ring, 0, last, sqTolerance, simplified);
   simplified.push(ring[last]);
 
-  // Ensure valid closed ring (>= 4 vertices)
   const source = simplified.length >= 4 ? simplified : ring;
   return source.map(([lng, lat]) => [
     Number(lng.toFixed(decimals)),
@@ -98,6 +92,42 @@ function simplifyGeometry(geometry, tolerance, decimals) {
   return geometry;
 }
 
+function computeBboxAndCenter(geometry) {
+  let minLng = Infinity;
+  let minLat = Infinity;
+  let maxLng = -Infinity;
+  let maxLat = -Infinity;
+
+  function visitRing(ring) {
+    ring.forEach(([lng, lat]) => {
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+    });
+  }
+
+  if (geometry?.type === 'Polygon') {
+    geometry.coordinates.forEach(visitRing);
+  } else if (geometry?.type === 'MultiPolygon') {
+    geometry.coordinates.forEach((poly) => poly.forEach(visitRing));
+  }
+
+  const centerLat = Number(((minLat + maxLat) / 2).toFixed(4));
+  const centerLng = Number(((minLng + maxLng) / 2).toFixed(4));
+
+  return {
+    bbox: [
+      Number(minLat.toFixed(4)),
+      Number(minLng.toFixed(4)),
+      Number(maxLat.toFixed(4)),
+      Number(maxLng.toFixed(4)),
+    ], // [southLat, westLng, northLat, eastLng] for Schema.org GeoShape.box
+    lat: centerLat,
+    lng: centerLng,
+  };
+}
+
 export function slugifyProvince(name = '') {
   return String(name)
     .replace(/\s+Province/i, '')
@@ -111,46 +141,45 @@ const rawBytes = fs.readFileSync(INPUT_FILE, 'utf8');
 const rawGeo = JSON.parse(rawBytes);
 
 fs.mkdirSync(OUT_PROV_DIR, { recursive: true });
+fs.mkdirSync(path.dirname(OUT_INDEX_FILE), { recursive: true });
 
-// 1. Build lightweight National LOD GeoJSON (zoom <= 7, tolerance 0.008 deg ~850m, 4-5 decimals)
 const lowFeatures = rawGeo.features.map((f) => ({
   type: 'Feature',
   properties: {
     name: f.properties?.name || '',
     slug: slugifyProvince(f.properties?.name || ''),
   },
-  geometry: simplifyGeometry(f.geometry, 0.008, 4),
+  geometry: simplifyGeometry(f.geometry, 0.012, 4),
 }));
 
-const nationalLowPath = path.join(OUT_DIR, 'thailand_provinces_low.json');
-const nationalLowJson = JSON.stringify({
-  type: 'FeatureCollection',
-  features: lowFeatures,
-});
-fs.writeFileSync(nationalLowPath, nationalLowJson);
+fs.writeFileSync(
+  path.join(OUT_DIR, 'thailand_provinces_low.json'),
+  JSON.stringify({ type: 'FeatureCollection', features: lowFeatures })
+);
 
-// 2. Prebuild per-province detail GeoJSON (zoom >= 8, tolerance 0.0012 deg ~130m, 5 decimals)
-let totalProvBytes = 0;
+const seoIndex = [];
 rawGeo.features.forEach((f) => {
   const name = f.properties?.name || '';
   const slug = slugifyProvince(name);
   if (!slug) return;
+  const spatial = computeBboxAndCenter(f.geometry);
+  seoIndex.push({
+    nameEn: name,
+    slug,
+    lat: spatial.lat,
+    lng: spatial.lng,
+    bbox: spatial.bbox,
+  });
+
   const provFeature = {
     type: 'Feature',
     properties: { name, slug },
-    geometry: simplifyGeometry(f.geometry, 0.001, 5),
+    geometry: simplifyGeometry(f.geometry, 0.0012, 5),
   };
-  const str = JSON.stringify(provFeature);
-  totalProvBytes += Buffer.byteLength(str);
-  fs.writeFileSync(path.join(OUT_PROV_DIR, `${slug}.json`), str);
+  fs.writeFileSync(path.join(OUT_PROV_DIR, `${slug}.json`), JSON.stringify(provFeature));
 });
 
-console.log(
-  `[GeoJSON Optimizer] Original: ${(Buffer.byteLength(rawBytes) / 1024).toFixed(1)} KB`
-);
-console.log(
-  `[GeoJSON Optimizer] National LOD (thailand_provinces_low.json): ${(Buffer.byteLength(nationalLowJson) / 1024).toFixed(1)} KB`
-);
-console.log(
-  `[GeoJSON Optimizer] ${rawGeo.features.length} Per-Province files avg: ${(totalProvBytes / rawGeo.features.length / 1024).toFixed(2)} KB`
-);
+seoIndex.sort((a, b) => a.nameEn.localeCompare(b.nameEn));
+fs.writeFileSync(OUT_INDEX_FILE, JSON.stringify(seoIndex, null, 2));
+
+console.log(`[GeoJSON & SEO Index] Generated ${seoIndex.length} provinces index + simplified GeoJSON.`);

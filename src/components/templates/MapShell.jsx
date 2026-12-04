@@ -1,15 +1,11 @@
 import React from 'react';
 import { FiChevronRight, FiZap, FiAlertCircle, FiLoader } from 'react-icons/fi';
+import CoordinateBar from '../molecules/CoordinateBar.jsx';
+import { buildProvincePath } from '../../seo/seoUtils.js';
 
 /**
  * MapShell Template Component
- * Full-page Map-First Web GIS Shell (100dvh x 100%).
- * Renders the full-bleed map canvas underneath floating glass UI overlays:
- * - Slim glass Header (HeaderBrand + SearchBox)
- * - Horizontally scrollable Spatial Breadcrumb chips (Thailand > Province > Area)
- * - Edge FAB toolbar (MapControls)
- * - Floating / Bottom-Sheet panels (InspectorSheet, LayerPanel, BasemapSwitcher, Legend, KGDetailPanel)
- * - Bottom GIS Coordinate readout (Cursor on desktop, Map Center on mobile)
+ * Semantic HTML5 Web GIS Shell (<header>, <nav>, <main>, <aside>, <footer>)
  */
 export default function MapShell({
   shellRef,
@@ -22,37 +18,41 @@ export default function MapShell({
   onResetNational,
   onResetDistrict,
   onViewAllProvinceSites,
-  coordinates,
+  telemetryBusRef,
   loading = false,
   loadingMessage = '',
   error = null,
   map,
   controls,
   panels,
+  footer,
   modals,
 }) {
-  const latStr =
-    coordinates?.lat !== undefined && coordinates?.lat !== null
-      ? Number(coordinates.lat).toFixed(5)
-      : '13.20000';
-  const lngStr =
-    coordinates?.lng !== undefined && coordinates?.lng !== null
-      ? Number(coordinates.lng).toFixed(5)
-      : '101.00000';
-  const zoomVal = coordinates?.zoom ?? 6;
-  const coordPrefix = coordinates?.mode === 'cursor' ? 'Cursor' : 'Center';
+  const provPath = selectedProvince ? buildProvincePath(selectedProvince.nameEn) : '/';
+
+  const handleLinkAction = (e, callback) => {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.shiftKey
+    ) {
+      return;
+    }
+    e.preventDefault();
+    callback?.();
+  };
 
   return (
-    <div
-      ref={shellRef}
-      className={`sifi-map-shell theme-${theme}`}
-    >
-      {/* 1. Full-Viewport Map Canvas */}
-      <main className="sifi-map-stage" aria-label="SIFI Interactive Flood Map">
+    <div ref={shellRef} className={`sifi-map-shell theme-${theme}`}>
+      {/* 1. Full-Viewport Map Canvas (<main>) */}
+      <main className="sifi-map-stage" aria-label="Peta Banjir Interaktif SIFI">
         {map}
       </main>
 
-      {/* 2. Floating Top Glass Header + Spatial Breadcrumb Chips */}
+      {/* 2. Floating Top Glass Header (<header>) + Breadcrumb (<nav>) */}
       <div className="sifi-top-chrome">
         <header
           className={`sifi-glass-header ${isMobileSearchExpanded ? 'search-expanded' : ''}`}
@@ -64,33 +64,29 @@ export default function MapShell({
           <div className="sifi-header-search-area">{searchBox}</div>
         </header>
 
-        {/* Spatial Level Breadcrumb Chips (Thailand > Province > Area) */}
-        <nav
-          className="sifi-breadcrumb-bar"
-          aria-label="Spatial hierarchy breadcrumb"
-        >
-          <button
-            type="button"
+        <nav className="sifi-breadcrumb-bar" aria-label="Breadcrumb wilayah spasial">
+          <a
+            href="/"
             className={`sifi-crumb-chip ${!selectedProvince ? 'is-active' : ''}`}
-            onClick={onResetNational}
-            aria-current={!selectedProvince ? 'location' : undefined}
+            onClick={(e) => handleLinkAction(e, onResetNational)}
+            aria-current={!selectedProvince ? 'page' : undefined}
           >
             <span>Thailand</span>
             <span className="sifi-crumb-lvl">L1</span>
-          </button>
+          </a>
 
           {selectedProvince && (
             <>
               <FiChevronRight className="sifi-crumb-sep" size={14} aria-hidden="true" />
-              <button
-                type="button"
+              <a
+                href={provPath}
                 className={`sifi-crumb-chip ${!selectedDistrict ? 'is-active' : ''}`}
-                onClick={onResetDistrict}
-                aria-current={!selectedDistrict ? 'location' : undefined}
+                onClick={(e) => handleLinkAction(e, onResetDistrict)}
+                aria-current={!selectedDistrict ? 'page' : undefined}
               >
                 <span>{selectedProvince.nameEn.replace(/\s+Province/i, '')}</span>
                 <span className="sifi-crumb-lvl">L2</span>
-              </button>
+              </a>
             </>
           )}
 
@@ -113,7 +109,7 @@ export default function MapShell({
               type="button"
               className="sifi-crumb-action-chip"
               onClick={onViewAllProvinceSites}
-              title="Show all exact flood and evacuation sites in this province"
+              aria-label="Tampilkan seluruh titik banjir di provinsi ini"
             >
               <FiZap size={13} aria-hidden="true" />
               <span>All Sites (L3)</span>
@@ -122,17 +118,17 @@ export default function MapShell({
         </nav>
       </div>
 
-      {/* 3. Right-Edge Floating Action Buttons (MapControls) */}
+      {/* 3. Right-Edge Floating Action Buttons */}
       {controls}
 
-      {/* 4. Floating / Bottom-Sheet Panels */}
+      {/* 4. Floating / Bottom-Sheet Panels (<aside> / <section>) */}
       {panels}
 
       {/* 5. Loading & Error Status Pills */}
       {loading && (
         <div className="sifi-status-pill loading" role="status" aria-live="polite">
           <FiLoader size={14} className="spin-icon" aria-hidden="true" />
-          <span>{loadingMessage || 'Loading Knowledge Graph...'}</span>
+          <span>{loadingMessage || 'Memuat Knowledge Graph...'}</span>
         </div>
       )}
 
@@ -143,19 +139,13 @@ export default function MapShell({
         </div>
       )}
 
-      {/* 6. Bottom Coordinate Readout Bar (Cursor on Desktop / Map Center on Mobile) */}
-      <div
-        className="sifi-coord-bar"
-        aria-label="Map coordinates and zoom level"
-      >
-        <span className="sifi-coord-mode">{coordPrefix}</span>
-        <span className="sifi-coord-vals">
-          {latStr}, {lngStr}
-        </span>
-        <span className="sifi-coord-zoom">Z{zoomVal}</span>
-      </div>
+      {/* 6. Isolated Bottom Coordinate Readout Bar (Zero Parent Re-renders) */}
+      <CoordinateBar telemetryBusRef={telemetryBusRef} />
 
-      {/* 7. Full Modals (Export / SPARQL Console) */}
+      {/* 7. Crawlable Semantic Summary & Province Directory Footer (<footer>) */}
+      {footer}
+
+      {/* 8. Lazy-Loaded Research Modals */}
       {modals}
     </div>
   );

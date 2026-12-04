@@ -1,0 +1,16 @@
+# SIFI — Sistem Inventory of Flood Information
+# Robots Exclusion Protocol Configuration
+
+User-agent: *
+Allow: /
+Allow: /provinsi/
+Allow: /event/
+Allow: /og/
+Allow: /geo/
+
+# Prevent duplicate crawling of raw query-param permutations (canonical points to clean URL)
+Disallow: /*?lat=*
+Disallow: /*&lat=*
+Disallow: /api/admin/
+
+Sitemap: https://sifi.wefgis.com/sitemap.xml

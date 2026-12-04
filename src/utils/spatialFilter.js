@@ -4,17 +4,34 @@
  * and protects against cross-regional location bleeding in multi-location disaster events.
  */
 
-import thailandGeoData from '../assets/thailand_provinces_detailed.json' with { type: 'json' };
+import provincesSeoIndex from '../data/provincesSeoIndex.json';
 import { formatEnglishAddress } from './addressNormalizer.js';
 
-// Pre-index GeoJSON features by normalized lowercase English province name
+// Pre-index lightweight bounding boxes (5 KB) + dynamically registered GeoJSON geometries
 const provinceFeatureMap = new Map();
+const provinceBboxMap = new Map();
 
-if (thailandGeoData && thailandGeoData.features) {
-  thailandGeoData.features.forEach((feature) => {
-    const rawName = feature.properties?.name || '';
+(provincesSeoIndex || []).forEach((entry) => {
+  const cleanName = String(entry.nameEn || '')
+    .toLowerCase()
+    .replace(/\s+province/i, '')
+    .trim();
+  if (cleanName && Array.isArray(entry.bbox)) {
+    provinceBboxMap.set(cleanName, entry.bbox); // [southLat, westLng, northLat, eastLng]
+  }
+});
+
+export function registerGeoJsonFeatures(geoJsonOrFeature) {
+  if (!geoJsonOrFeature) return;
+  const list = Array.isArray(geoJsonOrFeature.features)
+    ? geoJsonOrFeature.features
+    : geoJsonOrFeature.type === 'Feature'
+      ? [geoJsonOrFeature]
+      : [];
+  list.forEach((feature) => {
+    const rawName = feature?.properties?.name || '';
     const cleanName = rawName.toLowerCase().replace(/\s+province/i, '').trim();
-    if (cleanName) {
+    if (cleanName && feature.geometry) {
       provinceFeatureMap.set(cleanName, feature);
     }
   });
@@ -109,10 +126,23 @@ export function isLocationInProvince(loc, province) {
     return false;
   }
 
-  // 1. Primary check: Point-in-Polygon against official boundary
+  // 1. Primary check: Point-in-Polygon against registered boundary (or lightweight bbox pre-check)
   const feature = provinceFeatureMap.get(provNameEn);
-  if (feature && isPointInGeometry(loc.lat, loc.lng, feature.geometry)) {
-    return true;
+  if (feature) {
+    if (isPointInGeometry(loc.lat, loc.lng, feature.geometry)) {
+      return true;
+    }
+  } else {
+    const bbox = provinceBboxMap.get(provNameEn);
+    if (
+      bbox &&
+      loc.lat >= bbox[0] &&
+      loc.lng >= bbox[1] &&
+      loc.lat <= bbox[2] &&
+      loc.lng <= bbox[3]
+    ) {
+      return true;
+    }
   }
 
   // 2. Secondary fallback: Address / Name text verification

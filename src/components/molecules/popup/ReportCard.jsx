@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import TimeChips from './TimeChips.jsx';
 import ImpactChips, { extractValidImpacts } from './ImpactChips.jsx';
+import { buildEventPath } from '../../../seo/seoUtils.js';
 
 function isNonEmptyUrl(url) {
   if (!url) return false;
@@ -31,10 +32,29 @@ export default function ReportCard({ event, site, onOpenKgPip }) {
     (event.articleId ? `Disaster Report #${event.articleId}` : '');
 
   const hasSourceUrl = isNonEmptyUrl(event.url);
+  const eventPath = event.articleId ? buildEventPath(event) : null;
 
   return (
     <article className="sifi-mp-report-card">
-      {title && <h4 className="sifi-mp-report-title">{title}</h4>}
+      {title && (
+        <h4 className="sifi-mp-report-title">
+          {eventPath ? (
+            <a
+              href={eventPath}
+              className="sifi-mp-report-title-link"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onOpenKgPip?.(event, site);
+              }}
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h4>
+      )}
 
       {/* TIME Row */}
       <div className="sifi-mp-triplet-row">
@@ -60,7 +80,7 @@ export default function ReportCard({ event, site, onOpenKgPip }) {
           <a
             href={event.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
             className="sifi-mp-btn-source"
           >
             Read Source &#8599;

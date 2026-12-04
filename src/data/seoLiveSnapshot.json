@@ -1,0 +1,2418 @@
+{
+  "generatedAt": "2026-12-04",
+  "getSpatialStatistics": {
+    "totalEvents": 345,
+    "totalFloodLocations": 876,
+    "totalEvacuationLocations": 54
+  },
+  "getProvinces": [
+    {
+      "nameEn": "Songkhla Province",
+      "eventCount": 51
+    },
+    {
+      "nameEn": "Bangkok Province",
+      "eventCount": 50
+    },
+    {
+      "nameEn": "Chiang Rai Province",
+      "eventCount": 47
+    },
+    {
+      "nameEn": "Chiang Mai Province",
+      "eventCount": 36
+    },
+    {
+      "nameEn": "Phra Nakhon Si Ayutthaya Province",
+      "eventCount": 35
+    },
+    {
+      "nameEn": "Nan Province",
+      "eventCount": 29
+    },
+    {
+      "nameEn": "Phayao Province",
+      "eventCount": 23
+    },
+    {
+      "nameEn": "Chai Nat Province",
+      "eventCount": 23
+    },
+    {
+      "nameEn": "Lampang Province",
+      "eventCount": 22
+    },
+    {
+      "nameEn": "Phrae Province",
+      "eventCount": 22
+    },
+    {
+      "nameEn": "Ang Thong Province",
+      "eventCount": 22
+    },
+    {
+      "nameEn": "Phetchabun Province",
+      "eventCount": 21
+    },
+    {
+      "nameEn": "Sukhothai Province",
+      "eventCount": 21
+    },
+    {
+      "nameEn": "Nakhon Sawan Province",
+      "eventCount": 21
+    },
+    {
+      "nameEn": "Phitsanulok Province",
+      "eventCount": 20
+    },
+    {
+      "nameEn": "Loei Province",
+      "eventCount": 18
+    },
+    {
+      "nameEn": "Sing Buri Province",
+      "eventCount": 18
+    },
+    {
+      "nameEn": "Trat Province",
+      "eventCount": 16
+    },
+    {
+      "nameEn": "Sena District",
+      "eventCount": 15
+    },
+    {
+      "nameEn": "Nonthaburi Province",
+      "eventCount": 15
+    },
+    {
+      "nameEn": "Phatthalung Province",
+      "eventCount": 14
+    },
+    {
+      "nameEn": "Uthai Thani Province",
+      "eventCount": 14
+    },
+    {
+      "nameEn": "Nong Khai Province",
+      "eventCount": 13
+    },
+    {
+      "nameEn": "Nakhon Si Thammarat Province",
+      "eventCount": 13
+    },
+    {
+      "nameEn": "Lamphun Province",
+      "eventCount": 12
+    },
+    {
+      "nameEn": "Mae Hong Son Province",
+      "eventCount": 12
+    },
+    {
+      "nameEn": "Trang Province",
+      "eventCount": 11
+    },
+    {
+      "nameEn": "Uttaradit Province",
+      "eventCount": 11
+    },
+    {
+      "nameEn": "Tak Province",
+      "eventCount": 11
+    },
+    {
+      "nameEn": "Nakhon Phanom Province",
+      "eventCount": 10
+    },
+    {
+      "nameEn": "Narathiwat Province",
+      "eventCount": 10
+    },
+    {
+      "nameEn": "Pathum Thani Province",
+      "eventCount": 10
+    },
+    {
+      "nameEn": "Udon Thani Province",
+      "eventCount": 9
+    },
+    {
+      "nameEn": "Satun Province",
+      "eventCount": 9
+    },
+    {
+      "nameEn": "Yala Province",
+      "eventCount": 9
+    },
+    {
+      "nameEn": "Suphan Buri Province",
+      "eventCount": 9
+    },
+    {
+      "nameEn": "Bueng Kan Province",
+      "eventCount": 9
+    },
+    {
+      "nameEn": "Chaiyaphum Province",
+      "eventCount": 8
+    },
+    {
+      "nameEn": "Pattani Province",
+      "eventCount": 8
+    },
+    {
+      "nameEn": "Surat Thani Province",
+      "eventCount": 8
+    },
+    {
+      "nameEn": "Khon Kaen Province",
+      "eventCount": 8
+    },
+    {
+      "nameEn": "Samut Prakan Province",
+      "eventCount": 8
+    },
+    {
+      "nameEn": "Nakhon Pathom Province",
+      "eventCount": 7
+    },
+    {
+      "nameEn": "Lopburi Province",
+      "eventCount": 7
+    },
+    {
+      "nameEn": "Phichit Province",
+      "eventCount": 7
+    },
+    {
+      "nameEn": "Prachinburi Province",
+      "eventCount": 7
+    },
+    {
+      "nameEn": "Ubon Ratchathani Province",
+      "eventCount": 7
+    },
+    {
+      "nameEn": "Phuket Province",
+      "eventCount": 6
+    },
+    {
+      "nameEn": "Nakhon Ratchasima Province",
+      "eventCount": 6
+    },
+    {
+      "nameEn": "Maha Sarakham Province",
+      "eventCount": 6
+    },
+    {
+      "nameEn": "Krabi Province",
+      "eventCount": 5
+    },
+    {
+      "nameEn": "Kalasin Province",
+      "eventCount": 5
+    },
+    {
+      "nameEn": "Chumphon Province",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Saraburi Province",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Nakhon Nayok Province",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Phimai District",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Mueang District",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Chanthaburi Province",
+      "eventCount": 4
+    },
+    {
+      "nameEn": "Chonburi Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Phang Nga Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Sakon Nakhon Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Rayong Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Kanchanaburi Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Mukdahan Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Roi Et Province",
+      "eventCount": 3
+    },
+    {
+      "nameEn": "Ranong Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Ratchaburi Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Samut Sakhon Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Lomkao District",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Chachoengsao Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Surin Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Nong Bua Lamphu Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Sisaket Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Yasothon Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Samut Songkhram Province",
+      "eventCount": 2
+    },
+    {
+      "nameEn": "Buriram Province",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Kamphaeng Phet Province",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Sa Kaeo Province",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Takbai District",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Betng District",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Amnat Charoen Province",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Prachuap Khiri Khan Province",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Phusang District",
+      "eventCount": 1
+    },
+    {
+      "nameEn": "Phetchaburi Province",
+      "eventCount": 0
+    }
+  ],
+  "getFloodEvents": [
+    {
+      "articleId": 688,
+      "titleEn": "Governor Mae Hong Son Ordered to Accelerate Bridge Repair Flood Damage Indicate 40 N.R. attached to building at school Untrue",
+      "title": "Event #688: Governor Mae Hong Son Ordered to Accelerate Bridge Repair Flood Damage Indicate 40 N.R. attached to building at school Untrue",
+      "publishDate": null
+    },
+    {
+      "articleId": 685,
+      "titleEn": "The nation is trembling regarded as a brotherly rain such heat is heavy all year round - the prefecture is confident there will be no overnight accommodation",
+      "title": "Event #685: The nation is trembling regarded as a brotherly rain such heat is heavy all year round - the prefecture is confident there will be no overnight accommodation",
+      "publishDate": null
+    },
+    {
+      "articleId": 683,
+      "titleEn": "Sludge! flash flood pigs drown 40 dead and another 8 thousand still unaccounted for Tak",
+      "title": "Event #683: Sludge! flash flood pigs drown 40 dead and another 8 thousand still unaccounted for Tak",
+      "publishDate": null
+    },
+    {
+      "articleId": 679,
+      "titleEn": "National-Technical Commission to inspect floodwaters in the city hoping to build new roads to solve problems Waiting for contractors to submit new tenders",
+      "title": "Event #679: National-Technical Commission to inspect floodwaters in the city hoping to build new roads to solve problems Waiting for contractors to submit new tenders",
+      "publishDate": null
+    },
+    {
+      "articleId": 677,
+      "titleEn": "Pivandhu orders the care of the tenant-tenant-manager of the flooded area Chonburi reiterates to resign without considering it as a day of resignation",
+      "title": "Event #677: Pivandhu orders the care of the tenant-tenant-manager of the flooded area Chonburi reiterates to resign without considering it as a day of resignation",
+      "publishDate": null
+    },
+    {
+      "articleId": 676,
+      "titleEn": "Croatian people cry water for 5 days a child has to swim in the water for P.R.R still no authorities come to help",
+      "title": "Event #676: Croatian people cry water for 5 days a child has to swim in the water for P.R.R still no authorities come to help",
+      "publishDate": null
+    },
+    {
+      "articleId": 671,
+      "titleEn": "In a crisis! falling or flooding decreases back into normalcy Pshsh. accelerate cleaning of the apartment building",
+      "title": "Event #671: In a crisis! falling or flooding decreases back into normalcy Pshsh. accelerate cleaning of the apartment building",
+      "publishDate": null
+    },
+    {
+      "articleId": 669,
+      "titleEn": "After being flooded around 3 waterways, mud-sliding pipelines, demolished houses-agricultural land have been heavily damaged.",
+      "title": "Event #669: After being flooded around 3 waterways, mud-sliding pipelines, demolished houses-agricultural land have been heavily damaged.",
+      "publishDate": null
+    },
+    {
+      "articleId": 667,
+      "titleEn": "It's raining Rayong Deluxe submersible or 'Vice-Mayor sub.' Mid-street sub-mersible-water filtered beautifully registered disappeared again",
+      "title": "Event #667: It's raining Rayong Deluxe submersible or 'Vice-Mayor sub.' Mid-street sub-mersible-water filtered beautifully registered disappeared again",
+      "publishDate": null
+    },
+    {
+      "articleId": 666,
+      "titleEn": "Flood-resistant slide Trat Province Maximum water level of 50 cm. Traffic is not allowed through",
+      "title": "Event #666: Flood-resistant slide Trat Province Maximum water level of 50 cm. Traffic is not allowed through",
+      "publishDate": null
+    },
+    {
+      "articleId": 665,
+      "titleEn": "Satellite Sentinel-1A points to Sukhothai - more than one hundred thousand farms with collective farming areas.",
+      "title": "Event #665: Satellite Sentinel-1A points to Sukhothai - more than one hundred thousand farms with collective farming areas.",
+      "publishDate": null
+    },
+    {
+      "articleId": 664,
+      "titleEn": "The water situation in Chiang Rai is slightly clear but the Chiang Saen XENDX area is at risk of flooding in 1-2 days",
+      "title": "Event #664: The water situation in Chiang Rai is slightly clear but the Chiang Saen XENDX area is at risk of flooding in 1-2 days",
+      "publishDate": null
+    },
+    {
+      "articleId": 663,
+      "titleEn": "Heavy rain all night long! Bangkok flooded flood water tank 28.8 cm high. small car running through non-combustible. several decorators",
+      "title": "Event #663: Heavy rain all night long! Bangkok flooded flood water tank 28.8 cm high. small car running through non-combustible. several decorators",
+      "publishDate": null
+    },
+    {
+      "articleId": 659,
+      "titleEn": "The Municipality of Nan announces a warning to citizens in the former large common land of 54 prepare to deal with the mass of water",
+      "title": "Event #659: The Municipality of Nan announces a warning to citizens in the former large common land of 54 prepare to deal with the mass of water",
+      "publishDate": null
+    },
+    {
+      "articleId": 658,
+      "titleEn": "Trat flooded! heavy floodwaters, power lines and overhead power lines fell on the road, police officers came to the rescue.",
+      "title": "Event #658: Trat flooded! heavy floodwaters, power lines and overhead power lines fell on the road, police officers came to the rescue.",
+      "publishDate": null
+    },
+    {
+      "articleId": 656,
+      "titleEn": "Open image of damage Flood water almost 1 meter Primary school measured by Jungbu Bu chair-table floating rolling",
+      "title": "Event #656: Open image of damage Flood water almost 1 meter Primary school measured by Jungbu Bu chair-table floating rolling",
+      "publishDate": null
+    },
+    {
+      "articleId": 655,
+      "titleEn": "Flooding in several areas after continuous rainfall almost all night.",
+      "title": "Event #655: Flooding in several areas after continuous rainfall almost all night.",
+      "publishDate": null
+    },
+    {
+      "articleId": 653,
+      "titleEn": "Printing has returned to normal after heavy rains flash flood power supply flooded the municipality",
+      "title": "Event #653: Printing has returned to normal after heavy rains flash flood power supply flooded the municipality",
+      "publishDate": null
+    },
+    {
+      "articleId": 649,
+      "titleEn": "Nan 3 days still worrisome Floodwaters flood 2 thousand homes submerged Shops-R.E.R. Banks closed and the R.A. has been partially involved",
+      "title": "Event #649: Nan 3 days still worrisome Floodwaters flood 2 thousand homes submerged Shops-R.E.R. Banks closed and the R.A. has been partially involved",
+      "publishDate": null
+    },
+    {
+      "articleId": 645,
+      "titleEn": "Rainstorms Nan Villagers hit by floodwaters Survived flu deaths 8 districts flooded houses in torrential rains.",
+      "title": "Event #645: Rainstorms Nan Villagers hit by floodwaters Survived flu deaths 8 districts flooded houses in torrential rains.",
+      "publishDate": null
+    },
+    {
+      "articleId": 642,
+      "titleEn": "Chiang Rai crash! sudden flood water tank caught in the middle of the water-no.30 lives Trapped in a building Municipality Wiang Kaen XENDX won an emergency rescue",
+      "title": "Event #642: Chiang Rai crash! sudden flood water tank caught in the middle of the water-no.30 lives Trapped in a building Municipality Wiang Kaen XENDX won an emergency rescue",
+      "publishDate": null
+    },
+    {
+      "articleId": 641,
+      "titleEn": "Nan Crisis! 5th hole of water leak closed after 500 holes of water pipe ruptured R.R.E. announces 1 day school break",
+      "title": "Event #641: Nan Crisis! 5th hole of water leak closed after 500 holes of water pipe ruptured R.R.E. announces 1 day school break",
+      "publishDate": null
+    },
+    {
+      "articleId": 640,
+      "titleEn": "Residents of Nan trapped in the village, running water, missing bridges, houses damaged",
+      "title": "Event #640: Residents of Nan trapped in the village, running water, missing bridges, houses damaged",
+      "publishDate": null
+    },
+    {
+      "articleId": 637,
+      "titleEn": "All places in the northern risk area prepare for heavy rain-including sudden flash flood.",
+      "title": "Event #637: All places in the northern risk area prepare for heavy rain-including sudden flash flood.",
+      "publishDate": null
+    },
+    {
+      "articleId": 636,
+      "titleEn": "The governor Nan landed on the ground after flooding of more than 8 meters high ordered vigilance for intruders into the municipality tonight",
+      "title": "Event #636: The governor Nan landed on the ground after flooding of more than 8 meters high ordered vigilance for intruders into the municipality tonight",
+      "publishDate": null
+    },
+    {
+      "articleId": 635,
+      "titleEn": "It's been hot for thousands of years! flash flood damaged Lampang shared 15 villages warned of flooding. north wall street- Phayao XJedin slide",
+      "title": "Event #635: It's been hot for thousands of years! flash flood damaged Lampang shared 15 villages warned of flooding. north wall street- Phayao XJedin slide",
+      "publishDate": null
+    },
+    {
+      "articleId": 631,
+      "titleEn": "In the event of floodwaters causing repairs, 8 utilities had to be shut down, indicating that there is a cleaning system in place and a contingency plan in place.",
+      "title": "Event #631: In the event of floodwaters causing repairs, 8 utilities had to be shut down, indicating that there is a cleaning system in place and a contingency plan in place.",
+      "publishDate": null
+    },
+    {
+      "articleId": 627,
+      "titleEn": "'naturanas- aid worker' LUYU Phayao - Nan X donated a life jacket to help the survivors of the flood.",
+      "title": "Event #627: 'naturanas- aid worker' LUYU Phayao - Nan X donated a life jacket to help the survivors of the flood.",
+      "publishDate": null
+    },
+    {
+      "articleId": 625,
+      "titleEn": "Commander-in-Chief charged field units to expedite disaster relief, reiterated the provision of special patrol equipment.",
+      "title": "Event #625: Commander-in-Chief charged field units to expedite disaster relief, reiterated the provision of special patrol equipment.",
+      "publishDate": null
+    },
+    {
+      "articleId": 623,
+      "titleEn": "Phayao Heavily affected 5 districts The governor has ordered all sectors to rush to the rescue of the victims Warning psh. follow up listening to news",
+      "title": "Event #623: Phayao Heavily affected 5 districts The governor has ordered all sectors to rush to the rescue of the victims Warning psh. follow up listening to news",
+      "publishDate": null
+    },
+    {
+      "articleId": 621,
+      "titleEn": "Bangkok equipped with north water intake vice governor sailing as close as possible adding sandbags using base 54",
+      "title": "Event #621: Bangkok equipped with north water intake vice governor sailing as close as possible adding sandbags using base 54",
+      "publishDate": null
+    },
+    {
+      "articleId": 619,
+      "titleEn": "A jet ski team enters a resort in Long County to save 300 floodwaters on the roof of a house.",
+      "title": "Event #619: A jet ski team enters a resort in Long County to save 300 floodwaters on the roof of a house.",
+      "publishDate": null
+    },
+    {
+      "articleId": 610,
+      "titleEn": "The city Phrae water is decreasing and is flowing to 3 districts 'Chai-Long-Wang' per month, receiving water from various hands.",
+      "title": "Event #610: The city Phrae water is decreasing and is flowing to 3 districts 'Chai-Long-Wang' per month, receiving water from various hands.",
+      "publishDate": null
+    },
+    {
+      "articleId": 608,
+      "titleEn": "Geography order to give real information do not lie P.S. It is not as heavy as 54 years ago Please ensure water reliability below Bangkok",
+      "title": "Event #608: Geography order to give real information do not lie P.S. It is not as heavy as 54 years ago Please ensure water reliability below Bangkok",
+      "publishDate": null
+    },
+    {
+      "articleId": 607,
+      "titleEn": "Statistics Framework Water Situation 2011 2565 2567 Office of the National Water Resources (ONWR) reiterates that this year there has been less heavy rainfall than in '54 more",
+      "title": "Event #607: Statistics Framework Water Situation 2011 2565 2567 Office of the National Water Resources (ONWR) reiterates that this year there has been less heavy rainfall than in '54 more",
+      "publishDate": null
+    },
+    {
+      "articleId": 606,
+      "titleEn": "Bueng Kan is still in the mix! 12 meters of farmland have been shared by thousands of rice farms for more than 2 weeks",
+      "title": "Event #606: Bueng Kan is still in the mix! 12 meters of farmland have been shared by thousands of rice farms for more than 2 weeks",
+      "publishDate": null
+    },
+    {
+      "articleId": 605,
+      "titleEn": "All departments are on high alert, monitoring the situation and ready to assist citizens from disasters in the northern area by opening the hotline 1374 to receive reports 24 hours a day.",
+      "title": "Event #605: All departments are on high alert, monitoring the situation and ready to assist citizens from disasters in the northern area by opening the hotline 1374 to receive reports 24 hours a day.",
+      "publishDate": null
+    },
+    {
+      "articleId": 603,
+      "titleEn": "Open the War Room, be on the lookout, receive a flood alert, rise above to help the Peshwas.",
+      "title": "Event #603: Open the War Room, be on the lookout, receive a flood alert, rise above to help the Peshwas.",
+      "publishDate": null
+    },
+    {
+      "articleId": 598,
+      "titleEn": "Shopping, Monitoring Water Situation Bang Ban Prepare to receive water north with protective equipment.",
+      "title": "Event #598: Shopping, Monitoring Water Situation Bang Ban Prepare to receive water north with protective equipment.",
+      "publishDate": null
+    },
+    {
+      "articleId": 596,
+      "titleEn": "Chao Phraya Dam Increased water leakage warns citizens in 11 provinces to move supplies up at high-watch close observation",
+      "title": "Event #596: Chao Phraya Dam Increased water leakage warns citizens in 11 provinces to move supplies up at high-watch close observation",
+      "publishDate": null
+    },
+    {
+      "articleId": 594,
+      "titleEn": "The Department of Agriculture Promotion expedited the inspection of the disaster area, ready to assist the farmers.",
+      "title": "Event #594: The Department of Agriculture Promotion expedited the inspection of the disaster area, ready to assist the farmers.",
+      "publishDate": null
+    },
+    {
+      "articleId": 593,
+      "titleEn": "The national monitor of the northern water Yankunkong block Chao Phraya receiver ready to test sandbags 1.5 million sheets of squeeze",
+      "title": "Event #593: The national monitor of the northern water Yankunkong block Chao Phraya receiver ready to test sandbags 1.5 million sheets of squeeze",
+      "publishDate": null
+    },
+    {
+      "articleId": 591,
+      "titleEn": "Nan The water has already receded, leaving billions of dollars in damage Many schools are still closed.",
+      "title": "Event #591: Nan The water has already receded, leaving billions of dollars in damage Many schools are still closed.",
+      "publishDate": null
+    },
+    {
+      "articleId": 590,
+      "titleEn": "The Little River Lingling Falls District Sena U.S. 641 Roof of the house The residents of the woolly Falls repeat the spill almost every year",
+      "title": "Event #590: The Little River Lingling Falls District Sena U.S. 641 Roof of the house The residents of the woolly Falls repeat the spill almost every year",
+      "publishDate": null
+    },
+    {
+      "articleId": 587,
+      "titleEn": "'Victory' attracts the attention of the Bengal state flood relief agency indicating that this year has been lighter than ever before, believed to be not even severe.",
+      "title": "Event #587: 'Victory' attracts the attention of the Bengal state flood relief agency indicating that this year has been lighter than ever before, believed to be not even severe.",
+      "publishDate": null
+    },
+    {
+      "articleId": 585,
+      "titleEn": "Mekong River Rise up another uh long anti-tolling dam along the rough landmark road, more than 3 km long.",
+      "title": "Event #585: Mekong River Rise up another uh long anti-tolling dam along the rough landmark road, more than 3 km long.",
+      "publishDate": null
+    },
+    {
+      "articleId": 584,
+      "titleEn": "Teacher-N.R. Fleeing high water ordered to cease classes fleeing flash flood north lakeside",
+      "title": "Event #584: Teacher-N.R. Fleeing high water ordered to cease classes fleeing flash flood north lakeside",
+      "publishDate": null
+    },
+    {
+      "articleId": 582,
+      "titleEn": "Sukhothai The floodwaters of Tling Laam reached Group 4 of the village of Klung Tancang, blocking road 1 with a traffic channel almost 2 km long.",
+      "title": "Event #582: Sukhothai The floodwaters of Tling Laam reached Group 4 of the village of Klung Tancang, blocking road 1 with a traffic channel almost 2 km long.",
+      "publishDate": null
+    },
+    {
+      "articleId": 581,
+      "titleEn": "Lampang Midnight record! flash flood landslide north palace district people trapped in trees emergency rescue help",
+      "title": "Event #581: Lampang Midnight record! flash flood landslide north palace district people trapped in trees emergency rescue help",
+      "publishDate": null
+    },
+    {
+      "articleId": 579,
+      "titleEn": "Water from the north enters Chao Phraya Dam The unscrupulous villagers start packing up their belongings on high ground",
+      "title": "Event #579: Water from the north enters Chao Phraya Dam The unscrupulous villagers start packing up their belongings on high ground",
+      "publishDate": null
+    },
+    {
+      "articleId": 576,
+      "titleEn": "Floodwaters in 4 districts Chiang Mai Province No injuries found- deceased",
+      "title": "Event #576: Floodwaters in 4 districts Chiang Mai Province No injuries found- deceased",
+      "publishDate": null
+    },
+    {
+      "articleId": 575,
+      "titleEn": "In the capital, please invite His Excellency the Deputy Minister to hand over the decree to the victims of the disaster Phrae Province",
+      "title": "Event #575: In the capital, please invite His Excellency the Deputy Minister to hand over the decree to the victims of the disaster Phrae Province",
+      "publishDate": null
+    },
+    {
+      "articleId": 571,
+      "titleEn": "Practice Participate in the discussion Join Sukhothai Develop a long-term emergency preparedness plan",
+      "title": "Event #571: Practice Participate in the discussion Join Sukhothai Develop a long-term emergency preparedness plan",
+      "publishDate": null
+    },
+    {
+      "articleId": 569,
+      "titleEn": "Warning! people of Nakhon Phanom get ready to deal with Mekong River - stream branch the bottom of the stream until this 1 September",
+      "title": "Event #569: Warning! people of Nakhon Phanom get ready to deal with Mekong River - stream branch the bottom of the stream until this 1 September",
+      "publishDate": null
+    },
+    {
+      "articleId": 568,
+      "titleEn": "Shopping malls in Thailand Assess disaster damage 6 billion Let the state prepare a flood management plan to minimize the damage",
+      "title": "Event #568: Shopping malls in Thailand Assess disaster damage 6 billion Let the state prepare a flood management plan to minimize the damage",
+      "publishDate": null
+    },
+    {
+      "articleId": 567,
+      "titleEn": "Joint 4 provinces affecting 4,026 households boosting emergency relief forces",
+      "title": "Event #567: Joint 4 provinces affecting 4,026 households boosting emergency relief forces",
+      "publishDate": null
+    },
+    {
+      "articleId": 566,
+      "titleEn": "Taking lessons from the 1954 disaster, Thailand's economy stopped repeating itself.",
+      "title": "Event #566: Taking lessons from the 1954 disaster, Thailand's economy stopped repeating itself.",
+      "publishDate": null
+    },
+    {
+      "articleId": 565,
+      "titleEn": "Phichit Flooding Floodwaters Flooding in Tlingit 2 districts 17 villages Nearly 500 roofs of dwellings submerged The governor ordered maximum measures to be taken",
+      "title": "Event #565: Phichit Flooding Floodwaters Flooding in Tlingit 2 districts 17 villages Nearly 500 roofs of dwellings submerged The governor ordered maximum measures to be taken",
+      "publishDate": null
+    },
+    {
+      "articleId": 564,
+      "titleEn": "Record midnight! flash flood large mountainous plains flooded villages floods floods. feathers of fleeing shields",
+      "title": "Event #564: Record midnight! flash flood large mountainous plains flooded villages floods floods. feathers of fleeing shields",
+      "publishDate": null
+    },
+    {
+      "articleId": 563,
+      "titleEn": "Natural precipitation 3 months of accumulated rainfall 13% higher than normal The reservoir can hold another 2.8 trillion minus.m",
+      "title": "Event #563: Natural precipitation 3 months of accumulated rainfall 13% higher than normal The reservoir can hold another 2.8 trillion minus.m",
+      "publishDate": null
+    },
+    {
+      "articleId": 562,
+      "titleEn": "Cold sea water in the evening uh joined community mosque to brick Nonthaburi gradually returned to normal in 3 hours.",
+      "title": "Event #562: Cold sea water in the evening uh joined community mosque to brick Nonthaburi gradually returned to normal in 3 hours.",
+      "publishDate": null
+    },
+    {
+      "articleId": 561,
+      "titleEn": "Bangkok Will it survive? set the past, set the future, maybe it's time to set the Ministry of Water.",
+      "title": "Event #561: Bangkok Will it survive? set the past, set the future, maybe it's time to set the Ministry of Water.",
+      "publishDate": null
+    },
+    {
+      "articleId": 560,
+      "titleEn": "Residents carrying supplies fleeing the flood are in severe distress, find a burglar, steal a car, need to find a guard.",
+      "title": "Event #560: Residents carrying supplies fleeing the flood are in severe distress, find a burglar, steal a car, need to find a guard.",
+      "publishDate": null
+    },
+    {
+      "articleId": 559,
+      "titleEn": "Farmer rescues flood relief 6 months of initial repayment-increased cash cycle to recover both individual and business customers",
+      "title": "Event #559: Farmer rescues flood relief 6 months of initial repayment-increased cash cycle to recover both individual and business customers",
+      "publishDate": null
+    },
+    {
+      "articleId": 557,
+      "titleEn": "'Manpr' Sheng of the Central Bank 4.8 billion Repairing roads damaged by floods Fully approved",
+      "title": "Event #557: 'Manpr' Sheng of the Central Bank 4.8 billion Repairing roads damaged by floods Fully approved",
+      "publishDate": null
+    },
+    {
+      "articleId": 556,
+      "titleEn": "Community Village! residents of the house at the mouth of the ditch Bang Rakam Plunk flood crisis Fishing and enhanced livelihoods",
+      "title": "Event #556: Community Village! residents of the house at the mouth of the ditch Bang Rakam Plunk flood crisis Fishing and enhanced livelihoods",
+      "publishDate": null
+    },
+    {
+      "articleId": 554,
+      "titleEn": "Typhoon Haiyan in Vietnam killed 35 people, injured nearly 300 repeated flood warnings",
+      "title": "Event #554: Typhoon Haiyan in Vietnam killed 35 people, injured nearly 300 repeated flood warnings",
+      "publishDate": null
+    },
+    {
+      "articleId": 553,
+      "titleEn": "Mae Ai Wet flash flood leak found the body of 'child' dead floating with water",
+      "title": "Event #553: Mae Ai Wet flash flood leak found the body of 'child' dead floating with water",
+      "publishDate": null
+    },
+    {
+      "articleId": 550,
+      "titleEn": "Mae Ai Landing crash Crushed 1 life is searched for 4 more missing items",
+      "title": "Event #550: Mae Ai Landing crash Crushed 1 life is searched for 4 more missing items",
+      "publishDate": null
+    },
+    {
+      "articleId": 549,
+      "titleEn": "'Samrajedi' Anxiety of villagers stress during floods Directs mental health department to expedite rehabilitation of mind",
+      "title": "Event #549: 'Samrajedi' Anxiety of villagers stress during floods Directs mental health department to expedite rehabilitation of mind",
+      "publishDate": null
+    },
+    {
+      "articleId": 548,
+      "titleEn": "Floodwaters Chiang Rai - Mae Sai XENDX still critical Two deaths and two injuries The building collapse did not last a day",
+      "title": "Event #548: Floodwaters Chiang Rai - Mae Sai XENDX still critical Two deaths and two injuries The building collapse did not last a day",
+      "publishDate": null
+    },
+    {
+      "articleId": 544,
+      "titleEn": "Tak observed the 2nd joint vigil within a year of finding the 1st Thai-Myanmar Friendship Bridge whose water level is higher than Tlingit",
+      "title": "Event #544: Tak observed the 2nd joint vigil within a year of finding the 1st Thai-Myanmar Friendship Bridge whose water level is higher than Tlingit",
+      "publishDate": null
+    },
+    {
+      "articleId": 540,
+      "titleEn": "Electricity Chiang Rai announces 35 area power cuts after floodwaters rose rapidly.",
+      "title": "Event #540: Electricity Chiang Rai announces 35 area power cuts after floodwaters rose rapidly.",
+      "publishDate": null
+    },
+    {
+      "articleId": 536,
+      "titleEn": "Assembly Fang rushing citizens out of their homes in a low-lying cluster after sewage flowed into the main downtown pipeline",
+      "title": "Event #536: Assembly Fang rushing citizens out of their homes in a low-lying cluster after sewage flowed into the main downtown pipeline",
+      "publishDate": null
+    },
+    {
+      "articleId": 533,
+      "titleEn": "Landing Area Urban Economy Chiang Rai Flood tracking shows that the airport is now open for business",
+      "title": "Event #533: Landing Area Urban Economy Chiang Rai Flood tracking shows that the airport is now open for business",
+      "publishDate": null
+    },
+    {
+      "articleId": 528,
+      "titleEn": "Real Estate Chiang Rai Joint GoBank failed to pass 80% flood repeatedly forecast market recovery for 69",
+      "title": "Event #528: Real Estate Chiang Rai Joint GoBank failed to pass 80% flood repeatedly forecast market recovery for 69",
+      "publishDate": null
+    },
+    {
+      "articleId": 527,
+      "titleEn": "Nakhon Phanom Worrying! Mekong River X postponed the leaping again one day more almost a meter watch out for the hazardous area",
+      "title": "Event #527: Nakhon Phanom Worrying! Mekong River X postponed the leaping again one day more almost a meter watch out for the hazardous area",
+      "publishDate": null
+    },
+    {
+      "articleId": 524,
+      "titleEn": "N.T. rush check out of hotel escape together Chiang Rai carrying suitcase water stream back piercing downtown",
+      "title": "Event #524: N.T. rush check out of hotel escape together Chiang Rai carrying suitcase water stream back piercing downtown",
+      "publishDate": null
+    },
+    {
+      "articleId": 516,
+      "titleEn": "Coach, record a minute, see the flood, have to sleep on the roof for 2 days, shake I've never seen before in my life.",
+      "title": "Event #516: Coach, record a minute, see the flood, have to sleep on the roof for 2 days, shake I've never seen before in my life.",
+      "publishDate": null
+    },
+    {
+      "articleId": 510,
+      "titleEn": "Mekong River Luang Prabang Chiang Khan Vientiane XPREVENTS the joint level and then points jointly to 18 September",
+      "title": "Event #510: Mekong River Luang Prabang Chiang Khan Vientiane XPREVENTS the joint level and then points jointly to 18 September",
+      "publishDate": null
+    },
+    {
+      "articleId": 509,
+      "titleEn": "PM unveils the names of 300 rescuers from across the country Flood Rescuers Chiang Rai Netizens appreciate you are a hero",
+      "title": "Event #509: PM unveils the names of 300 rescuers from across the country Flood Rescuers Chiang Rai Netizens appreciate you are a hero",
+      "publishDate": null
+    },
+    {
+      "articleId": 508,
+      "titleEn": "Bueng Kan Mekong River XENDX Shoot another 60 cm. the villagers go out to find a fish that failed to fall into the pipe and drowned.",
+      "title": "Event #508: Bueng Kan Mekong River XENDX Shoot another 60 cm. the villagers go out to find a fish that failed to fall into the pipe and drowned.",
+      "publishDate": null
+    },
+    {
+      "articleId": 503,
+      "titleEn": "The precious metal waterproofing wall has collapsed and the Mekong River mass has penetrated into the Nong Khai XENDX evacuation warning.",
+      "title": "Event #503: The precious metal waterproofing wall has collapsed and the Mekong River mass has penetrated into the Nong Khai XENDX evacuation warning.",
+      "publishDate": null
+    },
+    {
+      "articleId": 501,
+      "titleEn": "More than 2,100 victims were involved, 521 were found to have high levels of stress, 13 were at risk of suicide.",
+      "title": "Event #501: More than 2,100 victims were involved, 521 were found to have high levels of stress, 13 were at risk of suicide.",
+      "publishDate": null
+    },
+    {
+      "articleId": 499,
+      "titleEn": "Tragic! agents.- Villagers prepare to receive body 'S' rescue flood rescue hopefully there will be pain change the name of the cave.",
+      "title": "Event #499: Tragic! agents.- Villagers prepare to receive body 'S' rescue flood rescue hopefully there will be pain change the name of the cave.",
+      "publishDate": null
+    },
+    {
+      "articleId": 498,
+      "titleEn": "The Chiang Rai Hotel can't stand it! time line to customers find out whether up the price of the flood stage",
+      "title": "Event #498: The Chiang Rai Hotel can't stand it! time line to customers find out whether up the price of the flood stage",
+      "publishDate": null
+    },
+    {
+      "articleId": 497,
+      "titleEn": "The lieutenant governor ordered the governor-general to warn the area to be on high alert for floods and mudslides, repeating Highways 1567 and 1784 to provide 24-hour assistance.",
+      "title": "Event #497: The lieutenant governor ordered the governor-general to warn the area to be on high alert for floods and mudslides, repeating Highways 1567 and 1784 to provide 24-hour assistance.",
+      "publishDate": null
+    },
+    {
+      "articleId": 495,
+      "titleEn": "Mekong River Nong Khai X continues to decrease but is still not relieved Villagers are crying this year the water is coming fast, unmanageable.",
+      "title": "Event #495: Mekong River Nong Khai X continues to decrease but is still not relieved Villagers are crying this year the water is coming fast, unmanageable.",
+      "publishDate": null
+    },
+    {
+      "articleId": 494,
+      "titleEn": "Nong Khai Mekong River High support Co-existence of the highway The police department cut power to prevent accidents The municipality ordered the closure of the road for 1 week",
+      "title": "Event #494: Nong Khai Mekong River High support Co-existence of the highway The police department cut power to prevent accidents The municipality ordered the closure of the road for 1 week",
+      "publishDate": null
+    },
+    {
+      "articleId": 485,
+      "titleEn": "Thiruthin replies to the post on behalf of the Prime Minister, installs the official app, obtains rights to flood remediation, targets reducing water-electricity bills.",
+      "title": "Event #485: Thiruthin replies to the post on behalf of the Prime Minister, installs the official app, obtains rights to flood remediation, targets reducing water-electricity bills.",
+      "publishDate": null
+    },
+    {
+      "articleId": 484,
+      "titleEn": "Mekong River Nong Khai X decreased but still high R.R. in cities temporarily closed",
+      "title": "Event #484: Mekong River Nong Khai X decreased but still high R.R. in cities temporarily closed",
+      "publishDate": null
+    },
+    {
+      "articleId": 478,
+      "titleEn": "Jirapra reiterates that emergency services are assisting flood victims and that the country is fully recovering",
+      "title": "Event #478: Jirapra reiterates that emergency services are assisting flood victims and that the country is fully recovering",
+      "publishDate": null
+    },
+    {
+      "articleId": 477,
+      "titleEn": "Vegetables-perfume trees go up in price a little bit during the chicken-butter store decrease the amount of roy in front of the tree safe capital",
+      "title": "Event #477: Vegetables-perfume trees go up in price a little bit during the chicken-butter store decrease the amount of roy in front of the tree safe capital",
+      "publishDate": null
+    },
+    {
+      "articleId": 476,
+      "titleEn": "The water seeped into the city centre Lampang not even the district headquarters.",
+      "title": "Event #476: The water seeped into the city centre Lampang not even the district headquarters.",
+      "publishDate": null
+    },
+    {
+      "articleId": 472,
+      "titleEn": "Pinging idea Gino spraying with water washing the dirt out.dash point indicator properties that are not suitable",
+      "title": "Event #472: Pinging idea Gino spraying with water washing the dirt out.dash point indicator properties that are not suitable",
+      "publishDate": null
+    },
+    {
+      "articleId": 471,
+      "titleEn": "flash flood from the hill water fall flood flood inundated house floodplain Songkhla Province warning flood edge upper east side watch out for flood water flooding tling",
+      "title": "Event #471: flash flood from the hill water fall flood flood inundated house floodplain Songkhla Province warning flood edge upper east side watch out for flood water flooding tling",
+      "publishDate": null
+    },
+    {
+      "articleId": 470,
+      "titleEn": "Rescue rescue helps villagers trapped in the water after moving and being swept away by floodwaters",
+      "title": "Event #470: Rescue rescue helps villagers trapped in the water after moving and being swept away by floodwaters",
+      "publishDate": null
+    },
+    {
+      "articleId": 469,
+      "titleEn": "Nakhon Phanom received grass for animal feed by decree to help farmers affected by the floods",
+      "title": "Event #469: Nakhon Phanom received grass for animal feed by decree to help farmers affected by the floods",
+      "publishDate": null
+    },
+    {
+      "articleId": 468,
+      "titleEn": "Suggestions Recommendation to speed up water management plan indicating when to lay the infrastructure, drainage, floodwaters, and waterfalls",
+      "title": "Event #468: Suggestions Recommendation to speed up water management plan indicating when to lay the infrastructure, drainage, floodwaters, and waterfalls",
+      "publishDate": null
+    },
+    {
+      "articleId": 467,
+      "titleEn": "Sabieda contacts joint situation Chiang Rai directive policy bring a vacuum cleaner to the rescue of the municipality this Friday.",
+      "title": "Event #467: Sabieda contacts joint situation Chiang Rai directive policy bring a vacuum cleaner to the rescue of the municipality this Friday.",
+      "publishDate": null
+    },
+    {
+      "articleId": 463,
+      "titleEn": "The Office of the National Water Resources (ONWR) has issued a nationwide warning to avoid heavy rainfall this 22nd.",
+      "title": "Event #463: The Office of the National Water Resources (ONWR) has issued a nationwide warning to avoid heavy rainfall this 22nd.",
+      "publishDate": null
+    },
+    {
+      "articleId": 458,
+      "titleEn": "The brain drain of finding a way out after the great flood saw the urgency of preparing an urban regeneration plan in time for the tourist season.",
+      "title": "Event #458: The brain drain of finding a way out after the great flood saw the urgency of preparing an urban regeneration plan in time for the tourist season.",
+      "publishDate": null
+    },
+    {
+      "articleId": 457,
+      "titleEn": "49 dead, 49 bodies Flooding in 35 provinces still critical 16 provinces waiting for emergency rescue",
+      "title": "Event #457: 49 dead, 49 bodies Flooding in 35 provinces still critical 16 provinces waiting for emergency rescue",
+      "publishDate": null
+    },
+    {
+      "articleId": 456,
+      "titleEn": "'Loei' flash flood flood flowing into the hamlet accelerating the load up at high altitude",
+      "title": "Event #456: 'Loei' flash flood flood flowing into the hamlet accelerating the load up at high altitude",
+      "publishDate": null
+    },
+    {
+      "articleId": 455,
+      "titleEn": "From 10 days also flooded many points ' Mae Sai ' found sea mud cost of cleaning manpower 500 per day",
+      "title": "Event #455: From 10 days also flooded many points ' Mae Sai ' found sea mud cost of cleaning manpower 500 per day",
+      "publishDate": null
+    },
+    {
+      "articleId": 454,
+      "titleEn": "Buttons Pundada People's table Mae Sai Chiang Rai X There is not a lot of food crying for 30 pieces of meat-rice urgently",
+      "title": "Event #454: Buttons Pundada People's table Mae Sai Chiang Rai X There is not a lot of food crying for 30 pieces of meat-rice urgently",
+      "publishDate": null
+    },
+    {
+      "articleId": 453,
+      "titleEn": "Warning Phrae Province Watch out for flooding Increased tendency to accelerate Relief area Wiang Pa Pao XENDX Finder flash flood",
+      "title": "Event #453: Warning Phrae Province Watch out for flooding Increased tendency to accelerate Relief area Wiang Pa Pao XENDX Finder flash flood",
+      "publishDate": null
+    },
+    {
+      "articleId": 451,
+      "titleEn": "Geography Reiterates the need for focus Floodwaters- stimulate the economy before the constitutional amendment.",
+      "title": "Event #451: Geography Reiterates the need for focus Floodwaters- stimulate the economy before the constitutional amendment.",
+      "publishDate": null
+    },
+    {
+      "articleId": 450,
+      "titleEn": "Temporary closure ordered School in Khon Kaen Flood level 1 m.",
+      "title": "Event #450: Temporary closure ordered School in Khon Kaen Flood level 1 m.",
+      "publishDate": null
+    },
+    {
+      "articleId": 447,
+      "titleEn": "The waters of the Eun-river are still flowing, flooding agricultural land and more than 6,000 farms.The villagers near the river are suffering from severe heat.",
+      "title": "Event #447: The waters of the Eun-river are still flowing, flooding agricultural land and more than 6,000 farms.The villagers near the river are suffering from severe heat.",
+      "publishDate": null
+    },
+    {
+      "articleId": 446,
+      "titleEn": "Chiang Mai Warning at 3 p.m. this evening New state bridge water level 4.45 meters, warning residents to be on the lookout-follow closely",
+      "title": "Event #446: Chiang Mai Warning at 3 p.m. this evening New state bridge water level 4.45 meters, warning residents to be on the lookout-follow closely",
+      "publishDate": null
+    },
+    {
+      "articleId": 445,
+      "titleEn": "The cost of electricity for houses flooded 'North-Easan' district of the village was reduced by 30%",
+      "title": "Event #445: The cost of electricity for houses flooded 'North-Easan' district of the village was reduced by 30%",
+      "publishDate": null
+    },
+    {
+      "articleId": 444,
+      "titleEn": "The mud bath blocking the Yangtze River in Mamta District has collapsed.",
+      "title": "Event #444: The mud bath blocking the Yangtze River in Mamta District has collapsed.",
+      "publishDate": null
+    },
+    {
+      "articleId": 442,
+      "titleEn": "The floodwaters are breaking through the Jedi Diaspora Chiang Mai Re-measured at 3 p.m. the water level has begun to decrease",
+      "title": "Event #442: The floodwaters are breaking through the Jedi Diaspora Chiang Mai Re-measured at 3 p.m. the water level has begun to decrease",
+      "publishDate": null
+    },
+    {
+      "articleId": 441,
+      "titleEn": "'Geographical' is removed from the list.Accelerate clearing area Chiang Rai before 'PM-RAMT.'",
+      "title": "Event #441: 'Geographical' is removed from the list.Accelerate clearing area Chiang Rai before 'PM-RAMT.'",
+      "publishDate": null
+    },
+    {
+      "articleId": 439,
+      "titleEn": "The water level of the new state bridge reaches 4.83 meters near reaches 5 meters",
+      "title": "Event #439: The water level of the new state bridge reaches 4.83 meters near reaches 5 meters",
+      "publishDate": null
+    },
+    {
+      "articleId": 438,
+      "titleEn": "Madame Flour in collaboration with UNICEF landed at Chiang Rai and donated relief supplies to flood victims.",
+      "title": "Event #438: Madame Flour in collaboration with UNICEF landed at Chiang Rai and donated relief supplies to flood victims.",
+      "publishDate": null
+    },
+    {
+      "articleId": 437,
+      "titleEn": "Chiang Mai Flood! flooded hospital lanna3 water level pinging crisis",
+      "title": "Event #437: Chiang Mai Flood! flooded hospital lanna3 water level pinging crisis",
+      "publishDate": null
+    },
+    {
+      "articleId": 435,
+      "titleEn": "11 Provinces store of Chao Phraya Dam adds to the supply of burned-out coal- Bang Ban XENDX records",
+      "title": "Event #435: 11 Provinces store of Chao Phraya Dam adds to the supply of burned-out coal- Bang Ban XENDX records",
+      "publishDate": null
+    },
+    {
+      "articleId": 433,
+      "titleEn": "Lampang participated on the 9th of January and already 4 lives 2 large reservoirs and tank rapid release of water",
+      "title": "Event #433: Lampang participated on the 9th of January and already 4 lives 2 large reservoirs and tank rapid release of water",
+      "publishDate": null
+    },
+    {
+      "articleId": 432,
+      "titleEn": "Three thousand pigs drowned for three days and 300 died.",
+      "title": "Event #432: Three thousand pigs drowned for three days and 300 died.",
+      "publishDate": null
+    },
+    {
+      "articleId": 427,
+      "titleEn": "The season landed on the ground to monitor the situation Chao Phraya River prepare a proposal. consensus federal budget medical farmers",
+      "title": "Event #427: The season landed on the ground to monitor the situation Chao Phraya River prepare a proposal. consensus federal budget medical farmers",
+      "publishDate": null
+    },
+    {
+      "articleId": 422,
+      "titleEn": "Loei joint! flash flood joint village level2m residents in heat, living on rooftops all night emergency responders",
+      "title": "Event #422: Loei joint! flash flood joint village level2m residents in heat, living on rooftops all night emergency responders",
+      "publishDate": null
+    },
+    {
+      "articleId": 421,
+      "titleEn": "General report on the flood situation in 14 provinces Emergency responders are providing relief to the people",
+      "title": "Event #421: General report on the flood situation in 14 provinces Emergency responders are providing relief to the people",
+      "publishDate": null
+    },
+    {
+      "articleId": 419,
+      "titleEn": "The flooded mass of Chiang Mai this evening! the record-breaking pipe has surpassed 5 meters",
+      "title": "Event #419: The flooded mass of Chiang Mai this evening! the record-breaking pipe has surpassed 5 meters",
+      "publishDate": null
+    },
+    {
+      "articleId": 418,
+      "titleEn": "The director of the administrative center elephant crying, the situation is very difficult",
+      "title": "Event #418: The director of the administrative center elephant crying, the situation is very difficult",
+      "publishDate": null
+    },
+    {
+      "articleId": 416,
+      "titleEn": "General Summary 50 days water situation in 38 provinces, affecting 1,900 households, most recently 18 million people.",
+      "title": "Event #416: General Summary 50 days water situation in 38 provinces, affecting 1,900 households, most recently 18 million people.",
+      "publishDate": null
+    },
+    {
+      "articleId": 414,
+      "titleEn": "Flooded Economic Zone Chiang Mai Some spots are as narrow as 2 meters The Sri Donshai Bridge is already neck-deep in water",
+      "title": "Event #414: Flooded Economic Zone Chiang Mai Some spots are as narrow as 2 meters The Sri Donshai Bridge is already neck-deep in water",
+      "publishDate": null
+    },
+    {
+      "articleId": 411,
+      "titleEn": "At the end of the rainy season, dams, forests, conserve water 100% sure if there is no storm Lopburi",
+      "title": "Event #411: At the end of the rainy season, dams, forests, conserve water 100% sure if there is no storm Lopburi",
+      "publishDate": null
+    },
+    {
+      "articleId": 408,
+      "titleEn": "Officials from Bangkok come to help clean-up the sewage and rehabilitate the city's floodwaters.",
+      "title": "Event #408: Officials from Bangkok come to help clean-up the sewage and rehabilitate the city's floodwaters.",
+      "publishDate": null
+    },
+    {
+      "articleId": 401,
+      "titleEn": "The flood relief dam Chiang Mai opens the dam to supply 48 000 litres/day of water with the installation of a campground.",
+      "title": "Event #401: The flood relief dam Chiang Mai opens the dam to supply 48 000 litres/day of water with the installation of a campground.",
+      "publishDate": null
+    },
+    {
+      "articleId": 400,
+      "titleEn": "Bigtaoi' is a regional police force of Region 5 that looks after the citizens in the disaster area.",
+      "title": "Event #400: Bigtaoi' is a regional police force of Region 5 that looks after the citizens in the disaster area.",
+      "publishDate": null
+    },
+    {
+      "articleId": 399,
+      "titleEn": "Agriculture is affirmed ! waterproof Bangkok -province",
+      "title": "Event #399: Agriculture is affirmed ! waterproof Bangkok -province",
+      "publishDate": null
+    },
+    {
+      "articleId": 397,
+      "titleEn": "Monsignor. follow up on the recovery Mae Sai prepare a proposal. the cost of mud washing per floor 10 thousand baht XENDX",
+      "title": "Event #397: Monsignor. follow up on the recovery Mae Sai prepare a proposal. the cost of mud washing per floor 10 thousand baht XENDX",
+      "publishDate": null
+    },
+    {
+      "articleId": 396,
+      "titleEn": "The floodwaters of the river led a team of youths to help the teacher carry the R.R. goods up to the high ground and covered the entire village.",
+      "title": "Event #396: The floodwaters of the river led a team of youths to help the teacher carry the R.R. goods up to the high ground and covered the entire village.",
+      "publishDate": null
+    },
+    {
+      "articleId": 394,
+      "titleEn": "Floodwaters flash flood flooding flood house lab bang latest No. 1 speed of evacuation citizens",
+      "title": "Event #394: Floodwaters flash flood flooding flood house lab bang latest No. 1 speed of evacuation citizens",
+      "publishDate": null
+    },
+    {
+      "articleId": 393,
+      "titleEn": "M.Chamber of Commerce estimated flood damage 67 3.6 trillion",
+      "title": "Event #393: M.Chamber of Commerce estimated flood damage 67 3.6 trillion",
+      "publishDate": null
+    },
+    {
+      "articleId": 392,
+      "titleEn": "General Summary Flood events Chiang Mai Second round Double up 5 wounded 1",
+      "title": "Event #392: General Summary Flood events Chiang Mai Second round Double up 5 wounded 1",
+      "publishDate": null
+    },
+    {
+      "articleId": 391,
+      "titleEn": "The problem is that with the exception of the dictionary, the advertiser group.and the drama flooded Chiang Mai downloaded Mekong River",
+      "title": "Event #391: The problem is that with the exception of the dictionary, the advertiser group.and the drama flooded Chiang Mai downloaded Mekong River",
+      "publishDate": null
+    },
+    {
+      "articleId": 390,
+      "titleEn": "A record 52 accumulated floods in 15 provinces, affecting 50,000 households.",
+      "title": "Event #390: A record 52 accumulated floods in 15 provinces, affecting 50,000 households.",
+      "publishDate": null
+    },
+    {
+      "articleId": 389,
+      "titleEn": "Bang Ban system Water up by the hour Roads houses Households Dumps Water Supply Reports in real time",
+      "title": "Event #389: Bang Ban system Water up by the hour Roads houses Households Dumps Water Supply Reports in real time",
+      "publishDate": null
+    },
+    {
+      "articleId": 388,
+      "titleEn": "Gujarat, Sri Lanka Floods are expected to cause $5.95 trillion worth of damage, and this year's GDP at 2.4% is expected to decline by the end of the year.",
+      "title": "Event #388: Gujarat, Sri Lanka Floods are expected to cause $5.95 trillion worth of damage, and this year's GDP at 2.4% is expected to decline by the end of the year.",
+      "publishDate": null
+    },
+    {
+      "articleId": 387,
+      "titleEn": "'Special Warfare Commander' ordered an expeditionary force to the northern relief area, grabbed a life raft to transfer the sick to bed",
+      "title": "Event #387: 'Special Warfare Commander' ordered an expeditionary force to the northern relief area, grabbed a life raft to transfer the sick to bed",
+      "publishDate": null
+    },
+    {
+      "articleId": 386,
+      "titleEn": "Agriculture has reduced the steps to provide disaster relief.",
+      "title": "Event #386: Agriculture has reduced the steps to provide disaster relief.",
+      "publishDate": null
+    },
+    {
+      "articleId": 383,
+      "titleEn": "The Department of Meteorology warns of 'southeast' heavy rain, sudden flooding and 'Bangkok -province' hit by 70%",
+      "title": "Event #383: The Department of Meteorology warns of 'southeast' heavy rain, sudden flooding and 'Bangkok -province' hit by 70%",
+      "publishDate": null
+    },
+    {
+      "articleId": 380,
+      "titleEn": "Yala Heavy rain crashes slide down the side of the bridge flash flood landslides flooding landslides saddlung66°",
+      "title": "Event #380: Yala Heavy rain crashes slide down the side of the bridge flash flood landslides flooding landslides saddlung66°",
+      "publishDate": null
+    },
+    {
+      "articleId": 377,
+      "titleEn": "It's been 5 days! city Lamphun Sinking foul water smell foul-smelling clover speed pushing water expect a week of normal face",
+      "title": "Event #377: It's been 5 days! city Lamphun Sinking foul water smell foul-smelling clover speed pushing water expect a week of normal face",
+      "publishDate": null
+    },
+    {
+      "articleId": 375,
+      "titleEn": "Record flash flood many midnight farm houses in Utai Prefecture flooded rapidly evacuate sick- villagers still trapped in their homes too many",
+      "title": "Event #375: Record flash flood many midnight farm houses in Utai Prefecture flooded rapidly evacuate sick- villagers still trapped in their homes too many",
+      "publishDate": null
+    },
+    {
+      "articleId": 373,
+      "titleEn": "Water reduction debt relief farmers od have to borrow money to grow new corn",
+      "title": "Event #373: Water reduction debt relief farmers od have to borrow money to grow new corn",
+      "publishDate": null
+    },
+    {
+      "articleId": 371,
+      "titleEn": "Residents of He, Chaada, etc. landed on the ground Solve common problems Households in distress Ordered to expedite expansion of extra sewage pipes",
+      "title": "Event #371: Residents of He, Chaada, etc. landed on the ground Solve common problems Households in distress Ordered to expedite expansion of extra sewage pipes",
+      "publishDate": null
+    },
+    {
+      "articleId": 370,
+      "titleEn": "The Bishop asserted that the Governor had acted in accordance with the opinion of the C.M.G.Y. The cost of free electricity in the flooded area",
+      "title": "Event #370: The Bishop asserted that the Governor had acted in accordance with the opinion of the C.M.G.Y. The cost of free electricity in the flooded area",
+      "publishDate": null
+    },
+    {
+      "articleId": 368,
+      "titleEn": "How long do you have to endure the people of Lamphun The rocks open the view from a high angle, the floodwaters start to turn black, the scents spread, the effects on the mind.",
+      "title": "Event #368: How long do you have to endure the people of Lamphun The rocks open the view from a high angle, the floodwaters start to turn black, the scents spread, the effects on the mind.",
+      "publishDate": null
+    },
+    {
+      "articleId": 365,
+      "titleEn": "Chapter 4 awarded white-sigaki-Thai clothing to Chiang Rai teachers who experienced flood disaster put to work",
+      "title": "Event #365: Chapter 4 awarded white-sigaki-Thai clothing to Chiang Rai teachers who experienced flood disaster put to work",
+      "publishDate": null
+    },
+    {
+      "articleId": 364,
+      "titleEn": "Business Chiang Rai Hoping to see thunder after rain connect this winter tourism grows but worries. not yet recovered",
+      "title": "Event #364: Business Chiang Rai Hoping to see thunder after rain connect this winter tourism grows but worries. not yet recovered",
+      "publishDate": null
+    },
+    {
+      "articleId": 362,
+      "titleEn": "Open minute flash flood Collapse Farmhouse Uthai Thani Buying a water buoy, closing of the market, raw grain, damaged food.",
+      "title": "Event #362: Open minute flash flood Collapse Farmhouse Uthai Thani Buying a water buoy, closing of the market, raw grain, damaged food.",
+      "publishDate": null
+    },
+    {
+      "articleId": 361,
+      "titleEn": "Bishop Chiang Rai prepared to hand over the area from 28 villages to the province and municipality for continuous management.",
+      "title": "Event #361: Bishop Chiang Rai prepared to hand over the area from 28 villages to the province and municipality for continuous management.",
+      "publishDate": null
+    },
+    {
+      "articleId": 360,
+      "titleEn": "The plan of cure-action is jointly developed by Safe Factory- Thai Economy.",
+      "title": "Event #360: The plan of cure-action is jointly developed by Safe Factory- Thai Economy.",
+      "publishDate": null
+    },
+    {
+      "articleId": 359,
+      "titleEn": "Chao Phraya Dam Reducer of water leakage minus m.m. reliever of medium impact heavy rainfall from the influence of the olfactory bulb force force force",
+      "title": "Event #359: Chao Phraya Dam Reducer of water leakage minus m.m. reliever of medium impact heavy rainfall from the influence of the olfactory bulb force force force",
+      "publishDate": null
+    },
+    {
+      "articleId": 358,
+      "titleEn": "We need to evacuate urgently! floodwaters in the immigration center of Tepa Songkhla Province and then the agent of the accelerator of the goods escaped The water came very quickly",
+      "title": "Event #358: We need to evacuate urgently! floodwaters in the immigration center of Tepa Songkhla Province and then the agent of the accelerator of the goods escaped The water came very quickly",
+      "publishDate": null
+    },
+    {
+      "articleId": 357,
+      "titleEn": "'Geographical' all sectors contribute to flood south full after the summit. traffic will land on the ground",
+      "title": "Event #357: 'Geographical' all sectors contribute to flood south full after the summit. traffic will land on the ground",
+      "publishDate": null
+    },
+    {
+      "articleId": 355,
+      "titleEn": "Pattani Joint Heavy flooding water leaked into 4 hospitals announced closure",
+      "title": "Event #355: Pattani Joint Heavy flooding water leaked into 4 hospitals announced closure",
+      "publishDate": null
+    },
+    {
+      "articleId": 354,
+      "titleEn": "Check 11 route Pattani was cut off by floodwaters record! hurry to help a midwife-migrant villagers",
+      "title": "Event #354: Check 11 route Pattani was cut off by floodwaters record! hurry to help a midwife-migrant villagers",
+      "publishDate": null
+    },
+    {
+      "articleId": 352,
+      "titleEn": "Rural highway open flood lane Narathiwat Vehicles cannot pass through",
+      "title": "Event #352: Rural highway open flood lane Narathiwat Vehicles cannot pass through",
+      "publishDate": null
+    },
+    {
+      "articleId": 349,
+      "titleEn": "Residents of Hat Yai floodwaters, food shortages, municipality raises yellow flag warning9 communities",
+      "title": "Event #349: Residents of Hat Yai floodwaters, food shortages, municipality raises yellow flag warning9 communities",
+      "publishDate": null
+    },
+    {
+      "articleId": 345,
+      "titleEn": "Heavy rain continues flash flood Flood inundates house of Betong residents, damaged several houses",
+      "title": "Event #345: Heavy rain continues flash flood Flood inundates house of Betong residents, damaged several houses",
+      "publishDate": null
+    },
+    {
+      "articleId": 344,
+      "titleEn": "Province 5 still has a flood situation Provincial Coordinator to accelerate emergency relief experienced survivors",
+      "title": "Event #344: Province 5 still has a flood situation Provincial Coordinator to accelerate emergency relief experienced survivors",
+      "publishDate": null
+    },
+    {
+      "articleId": 343,
+      "titleEn": "Phatthalung Zimbadal announcement of school closure Reminder to residents at the end of the rain showers Get ready to take in the floodwaters this fall",
+      "title": "Event #343: Phatthalung Zimbadal announcement of school closure Reminder to residents at the end of the rain showers Get ready to take in the floodwaters this fall",
+      "publishDate": null
+    },
+    {
+      "articleId": 342,
+      "titleEn": "The governor laid out 4 guidelines for dealing with a flood situation.",
+      "title": "Event #342: The governor laid out 4 guidelines for dealing with a flood situation.",
+      "publishDate": null
+    },
+    {
+      "articleId": 341,
+      "titleEn": "Floodwaters Narathiwat R.R. orders 'cease and desist' of teaching classes after every school building is flooded",
+      "title": "Event #341: Floodwaters Narathiwat R.R. orders 'cease and desist' of teaching classes after every school building is flooded",
+      "publishDate": null
+    },
+    {
+      "articleId": 339,
+      "titleEn": "Floodwaters begin to recede Phatthalung After the rain stopped falling, operators in Won State accelerated the rescue effort.",
+      "title": "Event #339: Floodwaters begin to recede Phatthalung After the rain stopped falling, operators in Won State accelerated the rescue effort.",
+      "publishDate": null
+    },
+    {
+      "articleId": 338,
+      "titleEn": "The flooded city is in crisis, the river is still receiving continuous rains, overwhelming all rescue units.",
+      "title": "Event #338: The flooded city is in crisis, the river is still receiving continuous rains, overwhelming all rescue units.",
+      "publishDate": null
+    },
+    {
+      "articleId": 337,
+      "titleEn": "The department is still reviewing the city of Kon, finding that many areas are still flooded.",
+      "title": "Event #337: The department is still reviewing the city of Kon, finding that many areas are still flooded.",
+      "publishDate": null
+    },
+    {
+      "articleId": 335,
+      "titleEn": "Narathiwat Complex flood crisis 3 lives rescued from the flu after saving the villagers at Tak XENDX leaves",
+      "title": "Event #335: Narathiwat Complex flood crisis 3 lives rescued from the flu after saving the villagers at Tak XENDX leaves",
+      "publishDate": null
+    },
+    {
+      "articleId": 334,
+      "titleEn": "Floodwaters Songkhla 8 dead and 8 wounded The governor has ordered relief efforts to be expedited.",
+      "title": "Event #334: Floodwaters Songkhla 8 dead and 8 wounded The governor has ordered relief efforts to be expedited.",
+      "publishDate": null
+    },
+    {
+      "articleId": 331,
+      "titleEn": "Floodwaters Narathiwat still in crisis, ask the pump to speed up the drainage, vibrating with repeated downpours.",
+      "title": "Event #331: Floodwaters Narathiwat still in crisis, ask the pump to speed up the drainage, vibrating with repeated downpours.",
+      "publishDate": null
+    },
+    {
+      "articleId": 330,
+      "titleEn": "Deputy Governor Suras Sattar hastened to repair floodwaters after declaring disaster zones and then 5 districts",
+      "title": "Event #330: Deputy Governor Suras Sattar hastened to repair floodwaters after declaring disaster zones and then 5 districts",
+      "publishDate": null
+    },
+    {
+      "articleId": 327,
+      "titleEn": "Flooded island after a calm rain stop-and-go search for missing shipwreck indicator strong wind wave obstruction search at sea",
+      "title": "Event #327: Flooded island after a calm rain stop-and-go search for missing shipwreck indicator strong wind wave obstruction search at sea",
+      "publishDate": null
+    },
+    {
+      "articleId": 326,
+      "titleEn": "Phatthalung Flood Flood even when it's not raining, flood when it isn't, flooding when it doesn't rain, floods when it won't.",
+      "title": "Event #326: Phatthalung Flood Flood even when it's not raining, flood when it isn't, flooding when it doesn't rain, floods when it won't.",
+      "publishDate": null
+    },
+    {
+      "articleId": 324,
+      "titleEn": "The back of the water Chao Phraya Dam level up makes the area outside the flood-proof zone 60 cm high.",
+      "title": "Event #324: The back of the water Chao Phraya Dam level up makes the area outside the flood-proof zone 60 cm high.",
+      "publishDate": null
+    },
+    {
+      "articleId": 322,
+      "titleEn": "Texas flood drowned 24 summer camp kids missing 25 more 'trumps' sadly shaking very badly",
+      "title": "Event #322: Texas flood drowned 24 summer camp kids missing 25 more 'trumps' sadly shaking very badly",
+      "publishDate": null
+    },
+    {
+      "articleId": 321,
+      "titleEn": "The Office of the National Water Resources (ONWR) has issued an alert for flash flooding in the 10-13 May range covering 4 regions.",
+      "title": "Event #321: The Office of the National Water Resources (ONWR) has issued an alert for flash flooding in the 10-13 May range covering 4 regions.",
+      "publishDate": null
+    },
+    {
+      "articleId": 317,
+      "titleEn": "Heavy rains, uncontrollable flooding and hundreds of crops were destroyed.",
+      "title": "Event #317: Heavy rains, uncontrollable flooding and hundreds of crops were destroyed.",
+      "publishDate": null
+    },
+    {
+      "articleId": 316,
+      "titleEn": "Residents of Mae Sai sign a petition for the prime minister to go to pay off their home renovation debt - officials predict more people than every year",
+      "title": "Event #316: Residents of Mae Sai sign a petition for the prime minister to go to pay off their home renovation debt - officials predict more people than every year",
+      "publishDate": null
+    },
+    {
+      "articleId": 314,
+      "titleEn": "It rained heavily all night Participate Maha Sarakham Participate School announces 'class break' escape from the water",
+      "title": "Event #314: It rained heavily all night Participate Maha Sarakham Participate School announces 'class break' escape from the water",
+      "publishDate": null
+    },
+    {
+      "articleId": 313,
+      "titleEn": "The Prime Minister is following up on the floods Mae Sai Worried about 'rat poison' Kok River XENDX Ordered to inspect water-food-sanitation strictly",
+      "title": "Event #313: The Prime Minister is following up on the floods Mae Sai Worried about 'rat poison' Kok River XENDX Ordered to inspect water-food-sanitation strictly",
+      "publishDate": null
+    },
+    {
+      "articleId": 309,
+      "titleEn": "Nakhon Phanom Mekong River XENDX extend continuously to the crisis point exceeding 12 meters of slope along the road for a distance of 5 km.",
+      "title": "Event #309: Nakhon Phanom Mekong River XENDX extend continuously to the crisis point exceeding 12 meters of slope along the road for a distance of 5 km.",
+      "publishDate": null
+    },
+    {
+      "articleId": 308,
+      "titleEn": "2 Mission of national importance Jet ski rescues flooded north before the Belgian Grand Prix",
+      "title": "Event #308: 2 Mission of national importance Jet ski rescues flooded north before the Belgian Grand Prix",
+      "publishDate": null
+    },
+    {
+      "articleId": 306,
+      "titleEn": "Sri Monk's Monastery Open area for survivors Floodwaters Nan Beijing Free with food and drink available",
+      "title": "Event #306: Sri Monk's Monastery Open area for survivors Floodwaters Nan Beijing Free with food and drink available",
+      "publishDate": null
+    },
+    {
+      "articleId": 302,
+      "titleEn": "Heavy rainfall planted more than 15,000 rice fields declared a disaster area in 6 districts",
+      "title": "Event #302: Heavy rainfall planted more than 15,000 rice fields declared a disaster area in 6 districts",
+      "publishDate": null
+    },
+    {
+      "articleId": 301,
+      "titleEn": "The water from Spsp.Lao arrives at Chiang Khan this afternoon and the boiling water will rise another 5 meters, quickly evacuating the villagers.",
+      "title": "Event #301: The water from Spsp.Lao arrives at Chiang Khan this afternoon and the boiling water will rise another 5 meters, quickly evacuating the villagers.",
+      "publishDate": null
+    },
+    {
+      "articleId": 300,
+      "titleEn": "Japan is experiencing record-breaking heavy rains Flooding in Tokyo warned today of even heavier rainfall.",
+      "title": "Event #300: Japan is experiencing record-breaking heavy rains Flooding in Tokyo warned today of even heavier rainfall.",
+      "publishDate": null
+    },
+    {
+      "articleId": 298,
+      "titleEn": "Chaiyaphum flooded by rain- flash flood the dam broke down again after just completing a 2 lakh budget restoration.",
+      "title": "Event #298: Chaiyaphum flooded by rain- flash flood the dam broke down again after just completing a 2 lakh budget restoration.",
+      "publishDate": null
+    },
+    {
+      "articleId": 296,
+      "titleEn": "Bangkok Heavy rains in several districts, heavy rainfall in rural areas, high floodwaters",
+      "title": "Event #296: Bangkok Heavy rains in several districts, heavy rainfall in rural areas, high floodwaters",
+      "publishDate": null
+    },
+    {
+      "articleId": 295,
+      "titleEn": "Soldiers responded to help villagers in the village of Satamuul by placing sandbags on the roofs of hundreds of houses.",
+      "title": "Event #295: Soldiers responded to help villagers in the village of Satamuul by placing sandbags on the roofs of hundreds of houses.",
+      "publishDate": null
+    },
+    {
+      "articleId": 294,
+      "titleEn": "The northern water flows into Chao Phraya Dam Continuous high tide 81 yards not evacuated to escape the floodwaters lying in bed watching the house",
+      "title": "Event #294: The northern water flows into Chao Phraya Dam Continuous high tide 81 yards not evacuated to escape the floodwaters lying in bed watching the house",
+      "publishDate": null
+    },
+    {
+      "articleId": 292,
+      "titleEn": "Uthai Thani co-located residents of the house hostel Chao Phraya cohoused house on the 4th day of summer 2 village 50 roof",
+      "title": "Event #292: Uthai Thani co-located residents of the house hostel Chao Phraya cohoused house on the 4th day of summer 2 village 50 roof",
+      "publishDate": null
+    },
+    {
+      "articleId": 291,
+      "titleEn": "Ang Thong Chao Phraya River Continuous elevators flooded public housing and 4 districts",
+      "title": "Event #291: Ang Thong Chao Phraya River Continuous elevators flooded public housing and 4 districts",
+      "publishDate": null
+    },
+    {
+      "articleId": 290,
+      "titleEn": "Chai Nat Heavy rains are still in the air, and residents are accelerating construction to prepare for evacuation.",
+      "title": "Event #290: Chai Nat Heavy rains are still in the air, and residents are accelerating construction to prepare for evacuation.",
+      "publishDate": null
+    },
+    {
+      "articleId": 287,
+      "titleEn": "Old ruins encountered flash flood Flooded 2 villages Affected already 50 roofs of houses",
+      "title": "Event #287: Old ruins encountered flash flood Flooded 2 villages Affected already 50 roofs of houses",
+      "publishDate": null
+    },
+    {
+      "articleId": 286,
+      "titleEn": "Several hours of rain made Sukhothai flooded several areas of the river reservoir.",
+      "title": "Event #286: Several hours of rain made Sukhothai flooded several areas of the river reservoir.",
+      "publishDate": null
+    },
+    {
+      "articleId": 285,
+      "titleEn": "The oil spill in Tlingit Flooded 6 villages with 500 inhabitants roofs of houses, agricultural land damaged Thousands of farms",
+      "title": "Event #285: The oil spill in Tlingit Flooded 6 villages with 500 inhabitants roofs of houses, agricultural land damaged Thousands of farms",
+      "publishDate": null
+    },
+    {
+      "articleId": 284,
+      "titleEn": "Urgently! expect 5 pm tonight floodwaters low-lying communities by the creek district municipality Nakhon Si Thammarat",
+      "title": "Event #284: Urgently! expect 5 pm tonight floodwaters low-lying communities by the creek district municipality Nakhon Si Thammarat",
+      "publishDate": null
+    },
+    {
+      "articleId": 283,
+      "titleEn": "Residents of Ranga village have witnessed massive flooding, the worst in 10 years.",
+      "title": "Event #283: Residents of Ranga village have witnessed massive flooding, the worst in 10 years.",
+      "publishDate": null
+    },
+    {
+      "articleId": 282,
+      "titleEn": "The Office of the National Water Resources (ONWR) uses the frontal centers of the central and wetlands- Nan to quickly relieve the water situation after continuous heavy rainfall.",
+      "title": "Event #282: The Office of the National Water Resources (ONWR) uses the frontal centers of the central and wetlands- Nan to quickly relieve the water situation after continuous heavy rainfall.",
+      "publishDate": null
+    },
+    {
+      "articleId": 281,
+      "titleEn": "The floodwaters caused a catastrophic disaster in 1954 and the economic damage was estimated at no less than 100 million.",
+      "title": "Event #281: The floodwaters caused a catastrophic disaster in 1954 and the economic damage was estimated at no less than 100 million.",
+      "publishDate": null
+    },
+    {
+      "articleId": 279,
+      "titleEn": "The wall cracks and water leaks in, residents carrying their belongings fleeing the midnight water after Chao Phraya velocity flow 2,700 minus.m",
+      "title": "Event #279: The wall cracks and water leaks in, residents carrying their belongings fleeing the midnight water after Chao Phraya velocity flow 2,700 minus.m",
+      "publishDate": null
+    },
+    {
+      "articleId": 278,
+      "titleEn": "The nation reiterates the water is not over but unstoppable order the weak spot dealing with Hurricane Kalmagui",
+      "title": "Event #278: The nation reiterates the water is not over but unstoppable order the weak spot dealing with Hurricane Kalmagui",
+      "publishDate": null
+    },
+    {
+      "articleId": 277,
+      "titleEn": "Residents of Wyeong on Monday afternoon went on strike due to repeated downpours, flooding, traffic jams in the sprawling city of Wan Don.",
+      "title": "Event #277: Residents of Wyeong on Monday afternoon went on strike due to repeated downpours, flooding, traffic jams in the sprawling city of Wan Don.",
+      "publishDate": null
+    },
+    {
+      "articleId": 276,
+      "titleEn": "Let's work together! Bangkok 88 km long barrier installed water pump replacement big bag 9.1 thousand sheets",
+      "title": "Event #276: Let's work together! Bangkok 88 km long barrier installed water pump replacement big bag 9.1 thousand sheets",
+      "publishDate": null
+    },
+    {
+      "articleId": 275,
+      "titleEn": "Phichit Heavy heat, flash flood, displacement of houses, jail cells, the governor has ordered continued vigilance Immediate transfer of bedridden patients",
+      "title": "Event #275: Phichit Heavy heat, flash flood, displacement of houses, jail cells, the governor has ordered continued vigilance Immediate transfer of bedridden patients",
+      "publishDate": null
+    },
+    {
+      "articleId": 273,
+      "titleEn": "Progress slider village Pang Oong Chiang Mai deaths increased to a total of 2 missing 1 is D.J. aged 12",
+      "title": "Event #273: Progress slider village Pang Oong Chiang Mai deaths increased to a total of 2 missing 1 is D.J. aged 12",
+      "publishDate": null
+    },
+    {
+      "articleId": 271,
+      "titleEn": "Heavy rains flooded the main highway making it difficult for cars to get through.",
+      "title": "Event #271: Heavy rains flooded the main highway making it difficult for cars to get through.",
+      "publishDate": null
+    },
+    {
+      "articleId": 270,
+      "titleEn": "P.T.J. State responds to how the floodwaters 'Shekidda' flow into the camp.14 villages approve the relief fund 6 billion baht",
+      "title": "Event #270: P.T.J. State responds to how the floodwaters 'Shekidda' flow into the camp.14 villages approve the relief fund 6 billion baht",
+      "publishDate": null
+    },
+    {
+      "articleId": 269,
+      "titleEn": "Loei Province Superstorm force buoys raining all night flash flood - flooded at several points roads in the metropolitan area collapsed",
+      "title": "Event #269: Loei Province Superstorm force buoys raining all night flash flood - flooded at several points roads in the metropolitan area collapsed",
+      "publishDate": null
+    },
+    {
+      "articleId": 266,
+      "titleEn": "Narathiwat Warning: Follow the announcement closely, floodwaters are falling in many areas.",
+      "title": "Event #266: Narathiwat Warning: Follow the announcement closely, floodwaters are falling in many areas.",
+      "publishDate": null
+    },
+    {
+      "articleId": 265,
+      "titleEn": "Lieutenant-Colonel Ed Peretin announces the payment of compensation for the southern floodwaters despite not examining the damage, hoping for an election result or not",
+      "title": "Event #265: Lieutenant-Colonel Ed Peretin announces the payment of compensation for the southern floodwaters despite not examining the damage, hoping for an election result or not",
+      "publishDate": null
+    },
+    {
+      "articleId": 264,
+      "titleEn": "Floods spread across 11 districts, affecting 58,477 households, killing 14 people.",
+      "title": "Event #264: Floods spread across 11 districts, affecting 58,477 households, killing 14 people.",
+      "publishDate": null
+    },
+    {
+      "articleId": 261,
+      "titleEn": "Water levels have risen three times, flooding as high as 2m.The villagers weigh as much as they did in '54, and there are more mammoths.",
+      "title": "Event #261: Water levels have risen three times, flooding as high as 2m.The villagers weigh as much as they did in '54, and there are more mammoths.",
+      "publishDate": null
+    },
+    {
+      "articleId": 260,
+      "titleEn": "Uttaradit Heavy flooding 'golden-sandstone floodwaters' The effects of Hurricane Buloy Villagers unable to settle down Trapped in their homes",
+      "title": "Event #260: Uttaradit Heavy flooding 'golden-sandstone floodwaters' The effects of Hurricane Buloy Villagers unable to settle down Trapped in their homes",
+      "publishDate": null
+    },
+    {
+      "articleId": 256,
+      "titleEn": "Shirin calls on the Deputy Attorney General to do some work Don't let the Irrigation Department drain the water at will The risk of immigration into the city from Sing Buri to Bangkok",
+      "title": "Event #256: Shirin calls on the Deputy Attorney General to do some work Don't let the Irrigation Department drain the water at will The risk of immigration into the city from Sing Buri to Bangkok",
+      "publishDate": null
+    },
+    {
+      "articleId": 255,
+      "titleEn": "flash flood uh joint frontal arthritis Phichit administered to patients with few symptoms treated with side effects",
+      "title": "Event #255: flash flood uh joint frontal arthritis Phichit administered to patients with few symptoms treated with side effects",
+      "publishDate": null
+    },
+    {
+      "articleId": 254,
+      "titleEn": "Bangkok equipped with handheld Various north water High-power pumping system installed - Set the test scattered and 100 %",
+      "title": "Event #254: Bangkok equipped with handheld Various north water High-power pumping system installed - Set the test scattered and 100 %",
+      "publishDate": null
+    },
+    {
+      "articleId": 253,
+      "titleEn": "The Office of the National Water Resources (ONWR) manages water management during a crisis, dealing with the last heavy rain in 15 days.",
+      "title": "Event #253: The Office of the National Water Resources (ONWR) manages water management during a crisis, dealing with the last heavy rain in 15 days.",
+      "publishDate": null
+    },
+    {
+      "articleId": 252,
+      "titleEn": "There are more than 4,000 farms that die, waste water, give off a foul odor, produce dams, shake storms over and over again.",
+      "title": "Event #252: There are more than 4,000 farms that die, waste water, give off a foul odor, produce dams, shake storms over and over again.",
+      "publishDate": null
+    },
+    {
+      "articleId": 251,
+      "titleEn": "Nationally Deal across state. yan is not as worrying as the year 54 luy czech 'water flow' general secretary Pathum Thani",
+      "title": "Event #251: Nationally Deal across state. yan is not as worrying as the year 54 luy czech 'water flow' general secretary Pathum Thani",
+      "publishDate": null
+    },
+    {
+      "articleId": 249,
+      "titleEn": "Homeowners in crisis! large leakage found village pharmacy Sing Buri water infiltration into community risk 700 households",
+      "title": "Event #249: Homeowners in crisis! large leakage found village pharmacy Sing Buri water infiltration into community risk 700 households",
+      "publishDate": null
+    },
+    {
+      "articleId": 248,
+      "titleEn": "Move Chao Phraya Dam Joint 5 villages flooded Villagers distrust the water situation carrying bags of beds by the side of the road",
+      "title": "Event #248: Move Chao Phraya Dam Joint 5 villages flooded Villagers distrust the water situation carrying bags of beds by the side of the road",
+      "publishDate": null
+    },
+    {
+      "articleId": 244,
+      "titleEn": "Ang Thong Avoid the .33 Fog Forest After the Flood 2 Side of the Road",
+      "title": "Event #244: Ang Thong Avoid the .33 Fog Forest After the Flood 2 Side of the Road",
+      "publishDate": null
+    },
+    {
+      "articleId": 239,
+      "titleEn": "Floodwaters Sena Heavy Heat Pumps The municipality is accelerating the construction of a 'wooden bridge' for pedestrians.",
+      "title": "Event #239: Floodwaters Sena Heavy Heat Pumps The municipality is accelerating the construction of a 'wooden bridge' for pedestrians.",
+      "publishDate": null
+    },
+    {
+      "articleId": 238,
+      "titleEn": "Landing on the site of the shelter center Driving a vulnerable group of people staying in a hotel Ordered to speed up the removal of traffic jams Hoping to quickly open the fence system",
+      "title": "Event #238: Landing on the site of the shelter center Driving a vulnerable group of people staying in a hotel Ordered to speed up the removal of traffic jams Hoping to quickly open the fence system",
+      "publishDate": null
+    },
+    {
+      "articleId": 237,
+      "titleEn": "Resident Bang Ban Odd feeling psychotic- living life is difficult after dam increased water supply heavy tremors repeated",
+      "title": "Event #237: Resident Bang Ban Odd feeling psychotic- living life is difficult after dam increased water supply heavy tremors repeated",
+      "publishDate": null
+    },
+    {
+      "articleId": 233,
+      "titleEn": "Female elephants resistant to waterproofing Soy People War 11 Trembling inconvenient walking- flooded houses, crunchy humming more people will take the blame",
+      "title": "Event #233: Female elephants resistant to waterproofing Soy People War 11 Trembling inconvenient walking- flooded houses, crunchy humming more people will take the blame",
+      "publishDate": null
+    },
+    {
+      "articleId": 231,
+      "titleEn": "Nationalist คุยปะสะพานพุทธเจ้า ลุย sucking the battle water indicating better than yesterday taking the road a little narrower",
+      "title": "Event #231: Nationalist คุยปะสะพานพุทธเจ้า ลุย sucking the battle water indicating better than yesterday taking the road a little narrower",
+      "publishDate": null
+    },
+    {
+      "articleId": 230,
+      "titleEn": "Chao Phraya Increase water drainage warning 4 J.W. Move the bucket, don't just lift things down from a height.",
+      "title": "Event #230: Chao Phraya Increase water drainage warning 4 J.W. Move the bucket, don't just lift things down from a height.",
+      "publishDate": null
+    },
+    {
+      "articleId": 229,
+      "titleEn": "Floodwaters flooded Taesung village 3rd round homeowners heat up heavily vegetables wash-waste floating trembling sends a foul odor",
+      "title": "Event #229: Floodwaters flooded Taesung village 3rd round homeowners heat up heavily vegetables wash-waste floating trembling sends a foul odor",
+      "publishDate": null
+    },
+    {
+      "articleId": 226,
+      "titleEn": "Villagers complained that the Agriculture Minister, the head of the Ministry of Agriculture, had mismanaged the water supply.",
+      "title": "Event #226: Villagers complained that the Agriculture Minister, the head of the Ministry of Agriculture, had mismanaged the water supply.",
+      "publishDate": null
+    },
+    {
+      "articleId": 225,
+      "titleEn": "Chennai main sinkings 2nd round Chao Phraya Dam system increase latest water height 1.5 m. 205 households",
+      "title": "Event #225: Chennai main sinkings 2nd round Chao Phraya Dam system increase latest water height 1.5 m. 205 households",
+      "publishDate": null
+    },
+    {
+      "articleId": 224,
+      "titleEn": "The Office of the National Water Resources (ONWR) has budgeted billions without success.",
+      "title": "Event #224: The Office of the National Water Resources (ONWR) has budgeted billions without success.",
+      "publishDate": null
+    },
+    {
+      "articleId": 223,
+      "titleEn": "The Minister of Water has joined in and has intensified the desert-surveillance 24-hour vigil.",
+      "title": "Event #223: The Minister of Water has joined in and has intensified the desert-surveillance 24-hour vigil.",
+      "publishDate": null
+    },
+    {
+      "articleId": 222,
+      "titleEn": "'Saphyaya' is a pre-municipal pump after Chao Phraya Dam XENDX increases the water supply beyond 2,700 minus.m. to handle the Kalmagi",
+      "title": "Event #222: 'Saphyaya' is a pre-municipal pump after Chao Phraya Dam XENDX increases the water supply beyond 2,700 minus.m. to handle the Kalmagi",
+      "publishDate": null
+    },
+    {
+      "articleId": 219,
+      "titleEn": "Opening of treatment Department of livestock Floods in the southern region 9 jwt. flood 8 Jwt. dead-missing animals Nearly 80,000",
+      "title": "Event #219: Opening of treatment Department of livestock Floods in the southern region 9 jwt. flood 8 Jwt. dead-missing animals Nearly 80,000",
+      "publishDate": null
+    },
+    {
+      "articleId": 215,
+      "titleEn": "The water level continues to rise!Rep. Sukhothai closed the entrance and exit gates, the governor ordered that facilities be provided for patients-infected.",
+      "title": "Event #215: The water level continues to rise!Rep. Sukhothai closed the entrance and exit gates, the governor ordered that facilities be provided for patients-infected.",
+      "publishDate": null
+    },
+    {
+      "articleId": 214,
+      "titleEn": "Tragic discovery of a 95-year-old woman's body submerged in water in Interbury Sing Buri Screens Water level still high Full area of house on 1st floor",
+      "title": "Event #214: Tragic discovery of a 95-year-old woman's body submerged in water in Interbury Sing Buri Screens Water level still high Full area of house on 1st floor",
+      "publishDate": null
+    },
+    {
+      "articleId": 213,
+      "titleEn": "The State Department replied, \"Why is my house flooded?\"The answer is swamp water - the dam is fully constructed.",
+      "title": "Event #213: The State Department replied, \"Why is my house flooded?\"The answer is swamp water - the dam is fully constructed.",
+      "publishDate": null
+    },
+    {
+      "articleId": 211,
+      "titleEn": "The breach of the waterproof walls in Baekje village Chai Nat More than 1,000 houses were submerged, including the entire province, which saved 150,000 people",
+      "title": "Event #211: The breach of the waterproof walls in Baekje village Chai Nat More than 1,000 houses were submerged, including the entire province, which saved 150,000 people",
+      "publishDate": null
+    },
+    {
+      "articleId": 210,
+      "titleEn": "Question: Who let the people drown for 6 months indicates the government is facing problems after the war.",
+      "title": "Event #210: Question: Who let the people drown for 6 months indicates the government is facing problems after the war.",
+      "publishDate": null
+    },
+    {
+      "articleId": 209,
+      "titleEn": "In September, 11 districts were severely affected with 62,348 households severely crushed and 15 cows severely injured.",
+      "title": "Event #209: In September, 11 districts were severely affected with 62,348 households severely crushed and 15 cows severely injured.",
+      "publishDate": null
+    },
+    {
+      "articleId": 207,
+      "titleEn": "Involved in Hat Yai heavy roads Lopburi Rameshwar street was cut off 4 lives sleeping on the roof - child 1 month require immediate help",
+      "title": "Event #207: Involved in Hat Yai heavy roads Lopburi Rameshwar street was cut off 4 lives sleeping on the roof - child 1 month require immediate help",
+      "publishDate": null
+    },
+    {
+      "articleId": 206,
+      "titleEn": "Competent Do not abandon the problem Reiterate the need to accelerate the construction Solve jointly Sukhothai Move forward with the right bank project",
+      "title": "Event #206: Competent Do not abandon the problem Reiterate the need to accelerate the construction Solve jointly Sukhothai Move forward with the right bank project",
+      "publishDate": null
+    },
+    {
+      "articleId": 204,
+      "titleEn": "The Prime Minister apologized to the people of Ang Thong, relieved the inconvenience, and arranged a monthly subsidy for the water catchment area.",
+      "title": "Event #204: The Prime Minister apologized to the people of Ang Thong, relieved the inconvenience, and arranged a monthly subsidy for the water catchment area.",
+      "publishDate": null
+    },
+    {
+      "articleId": 199,
+      "titleEn": "Permitting withdrawal of flood relief funds to build irrigation projects if the Ministry of Agriculture proposes immediate approval",
+      "title": "Event #199: Permitting withdrawal of flood relief funds to build irrigation projects if the Ministry of Agriculture proposes immediate approval",
+      "publishDate": null
+    },
+    {
+      "articleId": 197,
+      "titleEn": "The people of Oyuthyaya Od, who have been under heavy water for more than 54 years, are extremely short-lived and ask, \"How can you keep the villagers alive by releasing water like this?\"",
+      "title": "Event #197: The people of Oyuthyaya Od, who have been under heavy water for more than 54 years, are extremely short-lived and ask, \"How can you keep the villagers alive by releasing water like this?\"",
+      "publishDate": null
+    },
+    {
+      "articleId": 196,
+      "titleEn": "The Office of the National Water Resources (ONWR) warned at 9 p.m. that accumulated rainfall exceeds 200 mm.",
+      "title": "Event #196: The Office of the National Water Resources (ONWR) warned at 9 p.m. that accumulated rainfall exceeds 200 mm.",
+      "publishDate": null
+    },
+    {
+      "articleId": 192,
+      "titleEn": "The deputy head of the Department of Water Resources descended to the flood monitoring area Ang Thong - Sing Buri X",
+      "title": "Event #192: The deputy head of the Department of Water Resources descended to the flood monitoring area Ang Thong - Sing Buri X",
+      "publishDate": null
+    },
+    {
+      "articleId": 191,
+      "titleEn": "Community people in Medtal Nunt Ood flooded for 2 months The water never receded having to row a boat to use the temple toilet Relief money is running out",
+      "title": "Event #191: Community people in Medtal Nunt Ood flooded for 2 months The water never receded having to row a boat to use the temple toilet Relief money is running out",
+      "publishDate": null
+    },
+    {
+      "articleId": 188,
+      "titleEn": "Hat Yai Jimbadal Municipality hoisting the yellow flag 12 area watch alert main line road heavily congested",
+      "title": "Event #188: Hat Yai Jimbadal Municipality hoisting the yellow flag 12 area watch alert main line road heavily congested",
+      "publishDate": null
+    },
+    {
+      "articleId": 185,
+      "titleEn": "The Prime Minister's Policy Board has landed on the spot to inspect the Perm North drainage station in Ooty, protecting the economic zone.",
+      "title": "Event #185: The Prime Minister's Policy Board has landed on the spot to inspect the Perm North drainage station in Ooty, protecting the economic zone.",
+      "publishDate": null
+    },
+    {
+      "articleId": 184,
+      "titleEn": "More than 10 schools closed this morning Department of Disaster Prevention and Mitigation (DDPM) issued a warning warning 5 areas at risk flash flood landslides",
+      "title": "Event #184: More than 10 schools closed this morning Department of Disaster Prevention and Mitigation (DDPM) issued a warning warning 5 areas at risk flash flood landslides",
+      "publishDate": null
+    },
+    {
+      "articleId": 183,
+      "titleEn": "Floodwaters flooded a house, and a man from the village of Taptum had to sleep on the foam before falling into the water in the middle of the night.",
+      "title": "Event #183: Floodwaters flooded a house, and a man from the village of Taptum had to sleep on the foam before falling into the water in the middle of the night.",
+      "publishDate": null
+    },
+    {
+      "articleId": 181,
+      "titleEn": "Radar sensors have detected torrential rain in the southern part of the country Warning of increased heavy rainfall Declaration No.14 Thailand weather forecast on cold weather",
+      "title": "Event #181: Radar sensors have detected torrential rain in the southern part of the country Warning of increased heavy rainfall Declaration No.14 Thailand weather forecast on cold weather",
+      "publishDate": null
+    },
+    {
+      "articleId": 180,
+      "titleEn": "Trang Heavy loads Closure of 14 schools Declared disaster zones 4 districts The trend of expansion continues to expand",
+      "title": "Event #180: Trang Heavy loads Closure of 14 schools Declared disaster zones 4 districts The trend of expansion continues to expand",
+      "publishDate": null
+    },
+    {
+      "articleId": 179,
+      "titleEn": "Phatthalung heavily flooded! found tin slide 3 dots warning the public to watch out for another flash flood download",
+      "title": "Event #179: Phatthalung heavily flooded! found tin slide 3 dots warning the public to watch out for another flash flood download",
+      "publishDate": null
+    },
+    {
+      "articleId": 177,
+      "titleEn": "Trang Swamp, lack of roads Denslide after a downpour Officials are speeding up bridge repair Department of Disaster Prevention and Mitigation (DDPM) warns 6 areas at risk of flooding",
+      "title": "Event #177: Trang Swamp, lack of roads Denslide after a downpour Officials are speeding up bridge repair Department of Disaster Prevention and Mitigation (DDPM) warns 6 areas at risk of flooding",
+      "publishDate": null
+    },
+    {
+      "articleId": 176,
+      "titleEn": "The crashed Pattani water mass penetrated into the Republic of Korea, rapidly evacuated the patients, reported the patients to the hospital.",
+      "title": "Event #176: The crashed Pattani water mass penetrated into the Republic of Korea, rapidly evacuated the patients, reported the patients to the hospital.",
+      "publishDate": null
+    },
+    {
+      "articleId": 174,
+      "titleEn": "Floodwaters Hat Yai Heavy firefighters alerted to 9 area blackouts Emergency medical services Municipal adjustment plan to serve patients",
+      "title": "Event #174: Floodwaters Hat Yai Heavy firefighters alerted to 9 area blackouts Emergency medical services Municipal adjustment plan to serve patients",
+      "publishDate": null
+    },
+    {
+      "articleId": 171,
+      "titleEn": "Piti in the capital, concerned about floods, decree 100 million to restore hospital Hat Yai",
+      "title": "Event #171: Piti in the capital, concerned about floods, decree 100 million to restore hospital Hat Yai",
+      "publishDate": null
+    },
+    {
+      "articleId": 170,
+      "titleEn": "Joint venture joint venture under pressure capital cost overruns impact of receiving raw materials failed deliveries point 7 days losses in excess of 1 billion",
+      "title": "Event #170: Joint venture joint venture under pressure capital cost overruns impact of receiving raw materials failed deliveries point 7 days losses in excess of 1 billion",
+      "publishDate": null
+    },
+    {
+      "articleId": 168,
+      "titleEn": "Thailand disaster flood water 20 jv. under the Baadal crisis 18 have drowned affecting 900,000 households",
+      "title": "Event #168: Thailand disaster flood water 20 jv. under the Baadal crisis 18 have drowned affecting 900,000 households",
+      "publishDate": null
+    },
+    {
+      "articleId": 166,
+      "titleEn": "Participating Phatthalung Beginning of relief Some areas are still high in flooding Declared 5 districts as disaster zones",
+      "title": "Event #166: Participating Phatthalung Beginning of relief Some areas are still high in flooding Declared 5 districts as disaster zones",
+      "publishDate": null
+    },
+    {
+      "articleId": 165,
+      "titleEn": "Hat Yai Hurry up all over the city! open the pshch coordinates. please help check the emergency telephone number contact until. help",
+      "title": "Event #165: Hat Yai Hurry up all over the city! open the pshch coordinates. please help check the emergency telephone number contact until. help",
+      "publishDate": null
+    },
+    {
+      "articleId": 163,
+      "titleEn": "Prime Minister Anupam Kher is staying at the shelter until it is safe to move quickly to approve the subsidy 9 thousand baht",
+      "title": "Event #163: Prime Minister Anupam Kher is staying at the shelter until it is safe to move quickly to approve the subsidy 9 thousand baht",
+      "publishDate": null
+    },
+    {
+      "articleId": 161,
+      "titleEn": "Dozens of lives, including small children, escaped the flood Hat Yai Trapped on the roof, beginning to weaken",
+      "title": "Event #161: Dozens of lives, including small children, escaped the flood Hat Yai Trapped on the roof, beginning to weaken",
+      "publishDate": null
+    },
+    {
+      "articleId": 160,
+      "titleEn": "Flood Hat Yai Crisis It's late in the night and people are waiting for help, food, clothing, clinging to a tree, children are uncomfortable, no electricity, no water.",
+      "title": "Event #160: Flood Hat Yai Crisis It's late in the night and people are waiting for help, food, clothing, clinging to a tree, children are uncomfortable, no electricity, no water.",
+      "publishDate": null
+    },
+    {
+      "articleId": 158,
+      "titleEn": "Q. Hotel Hat Yai The flooded reservoir generated income for the remainder of the 0 baht XENDX foreign exchange earned by thousands of foreigners trapped in a pool of distrust.",
+      "title": "Event #158: Q. Hotel Hat Yai The flooded reservoir generated income for the remainder of the 0 baht XENDX foreign exchange earned by thousands of foreigners trapped in a pool of distrust.",
+      "publishDate": null
+    },
+    {
+      "articleId": 157,
+      "titleEn": "The National Stadium Hat Yai is also open for service Prepare to set up the National Stadium 8 points to help flood survivors Hat Yai",
+      "title": "Event #157: The National Stadium Hat Yai is also open for service Prepare to set up the National Stadium 8 points to help flood survivors Hat Yai",
+      "publishDate": null
+    },
+    {
+      "articleId": 153,
+      "titleEn": "Hat Yai Big Cleaning 29 November 1000 people helping to rebuild after the flood pay a daily wage of 400",
+      "title": "Event #153: Hat Yai Big Cleaning 29 November 1000 people helping to rebuild after the flood pay a daily wage of 400",
+      "publishDate": null
+    },
+    {
+      "articleId": 151,
+      "titleEn": "The Tek Tung Foundation is leading a team to help the flood victims Hat Yai Distribute food-medicines-life jackets",
+      "title": "Event #151: The Tek Tung Foundation is leading a team to help the flood victims Hat Yai Distribute food-medicines-life jackets",
+      "publishDate": null
+    },
+    {
+      "articleId": 150,
+      "titleEn": "Jury points to flood crisis Hat Yai Reasons for non-systemic relief Assign a district command center",
+      "title": "Event #150: Jury points to flood crisis Hat Yai Reasons for non-systemic relief Assign a district command center",
+      "publishDate": null
+    },
+    {
+      "articleId": 149,
+      "titleEn": "Please help urgently! staying with a 2-month-old baby rainfall and increasingly heavy water market coordinates Hat Yai",
+      "title": "Event #149: Please help urgently! staying with a 2-month-old baby rainfall and increasingly heavy water market coordinates Hat Yai",
+      "publishDate": null
+    },
+    {
+      "articleId": 148,
+      "titleEn": "Dr. A. Sushashvir Laye Timeline of flood waters City Council Hat Yai miscalculated",
+      "title": "Event #148: Dr. A. Sushashvir Laye Timeline of flood waters City Council Hat Yai miscalculated",
+      "publishDate": null
+    },
+    {
+      "articleId": 146,
+      "titleEn": "Flooding Phatthalung 2 dead, 14 children missing The area of the city-ควนขุนุน-ปากพะยูน involved more than 5 thousand houses.",
+      "title": "Event #146: Flooding Phatthalung 2 dead, 14 children missing The area of the city-ควนขุนุน-ปากพะยูน involved more than 5 thousand houses.",
+      "publishDate": null
+    },
+    {
+      "articleId": 142,
+      "titleEn": "The Office of the National Water Resources (ONWR) announced the overall water situation throughout the week, warning 7 states of severe flood risk areas in 20 provinces and 147 municipalities.",
+      "title": "Event #142: The Office of the National Water Resources (ONWR) announced the overall water situation throughout the week, warning 7 states of severe flood risk areas in 20 provinces and 147 municipalities.",
+      "publishDate": null
+    },
+    {
+      "articleId": 139,
+      "titleEn": "The Songkhla plant overflowed water Losses 1.2 billion. ordered the power plant - 17 non-productive replacements could not be produced",
+      "title": "Event #139: The Songkhla plant overflowed water Losses 1.2 billion. ordered the power plant - 17 non-productive replacements could not be produced",
+      "publishDate": null
+    },
+    {
+      "articleId": 138,
+      "titleEn": "State of the Nationwide Flood Summary Southern Region 9°C Joint North-Central 11°C The situation is not clear",
+      "title": "Event #138: State of the Nationwide Flood Summary Southern Region 9°C Joint North-Central 11°C The situation is not clear",
+      "publishDate": null
+    },
+    {
+      "articleId": 137,
+      "titleEn": "2 elderly people caught in a flood did not flee 5 days the constitution ordered an emergency h.f. take an ambulance. shore jet ski high horsepower emigration people",
+      "title": "Event #137: 2 elderly people caught in a flood did not flee 5 days the constitution ordered an emergency h.f. take an ambulance. shore jet ski high horsepower emigration people",
+      "publishDate": null
+    },
+    {
+      "articleId": 132,
+      "titleEn": "Dr. Hat Yai reported 14 deaths from flooding, mostly elderly and critically ill people.",
+      "title": "Event #132: Dr. Hat Yai reported 14 deaths from flooding, mostly elderly and critically ill people.",
+      "publishDate": null
+    },
+    {
+      "articleId": 131,
+      "titleEn": "Heartbreaking! rescue the saddest post clip heartbreak comes too late grandma is dead after going in to help her mother trapped in the house",
+      "title": "Event #131: Heartbreaking! rescue the saddest post clip heartbreak comes too late grandma is dead after going in to help her mother trapped in the house",
+      "publishDate": null
+    },
+    {
+      "articleId": 130,
+      "titleEn": "F.S.C. sub-sugar farmers flood prepared 2 trillion. provide emergency loans 50,000. flowering period 6 months",
+      "title": "Event #130: F.S.C. sub-sugar farmers flood prepared 2 trillion. provide emergency loans 50,000. flowering period 6 months",
+      "publishDate": null
+    },
+    {
+      "articleId": 122,
+      "titleEn": "Narathiwat announcement announcing 8 communities as red flag areas to move the rice of",
+      "title": "Event #122: Narathiwat announcement announcing 8 communities as red flag areas to move the rice of",
+      "publishDate": null
+    },
+    {
+      "articleId": 116,
+      "titleEn": "Coordinates 30 lives stranded in floodwaters Hat Yai has not eaten for 4 days child 2 months of age hope a miracle helps",
+      "title": "Event #116: Coordinates 30 lives stranded in floodwaters Hat Yai has not eaten for 4 days child 2 months of age hope a miracle helps",
+      "publishDate": null
+    },
+    {
+      "articleId": 115,
+      "titleEn": "flash flood he ranks the flood down another flood Phatthalung hot throughout the province dead 4 rescue units",
+      "title": "Event #115: flash flood he ranks the flood down another flood Phatthalung hot throughout the province dead 4 rescue units",
+      "publishDate": null
+    },
+    {
+      "articleId": 103,
+      "titleEn": "Urban physician Nan Rotating experience narrates 27 steps Urban surface after floodwaters recede Beware of infectious diseases Stressing the need for communities to help each other",
+      "title": "Event #103: Urban physician Nan Rotating experience narrates 27 steps Urban surface after floodwaters recede Beware of infectious diseases Stressing the need for communities to help each other",
+      "publishDate": null
+    },
+    {
+      "articleId": 96,
+      "titleEn": "Dr. Hat Yai uploaded the latest image Swimming today Floodwater decreased to near-normal levels Accelerated damage recovery",
+      "title": "Event #96: Dr. Hat Yai uploaded the latest image Swimming today Floodwater decreased to near-normal levels Accelerated damage recovery",
+      "publishDate": null
+    },
+    {
+      "articleId": 95,
+      "titleEn": "It's like a city in the middle of a war Teacher doctor M.O. tells the ER patient that the ER is cracked, the patient repeatedly asks where to get a body.",
+      "title": "Event #95: It's like a city in the middle of a war Teacher doctor M.O. tells the ER patient that the ER is cracked, the patient repeatedly asks where to get a body.",
+      "publishDate": null
+    },
+    {
+      "articleId": 93,
+      "titleEn": "The death toll from the southern flood was 145 Songkhla 110 Bodies",
+      "title": "Event #93: The death toll from the southern flood was 145 Songkhla 110 Bodies",
+      "publishDate": null
+    },
+    {
+      "articleId": 90,
+      "titleEn": "Rashda Yan, the government along with the administration entered recovery mode but did not leave the rescue rushed 280 water pumps",
+      "title": "Event #90: Rashda Yan, the government along with the administration entered recovery mode but did not leave the rescue rushed 280 water pumps",
+      "publishDate": null
+    },
+    {
+      "articleId": 89,
+      "titleEn": "The survivors of Ho'oponopono's attack on the Prime Minister, Perutin, trembled in no different pain and had a long-term plan to deal with it.",
+      "title": "Event #89: The survivors of Ho'oponopono's attack on the Prime Minister, Perutin, trembled in no different pain and had a long-term plan to deal with it.",
+      "publishDate": null
+    },
+    {
+      "articleId": 88,
+      "titleEn": "Floodwaters Trang Riverside flooded rooftop 'white neighbourhood' decreased water of debris remains as a residue Some people passed out",
+      "title": "Event #88: Floodwaters Trang Riverside flooded rooftop 'white neighbourhood' decreased water of debris remains as a residue Some people passed out",
+      "publishDate": null
+    },
+    {
+      "articleId": 86,
+      "titleEn": "Nationwide population network Help urgently! worries 5.5 thousand workers tens of thousands of lives permits lost from floods",
+      "title": "Event #86: Nationwide population network Help urgently! worries 5.5 thousand workers tens of thousands of lives permits lost from floods",
+      "publishDate": null
+    },
+    {
+      "articleId": 85,
+      "titleEn": "Participate in Pattani heavy!! flooded hospital converted hostel into hospital stadium, patients in increasing crisis endlessly drowned 7 reports",
+      "title": "Event #85: Participate in Pattani heavy!! flooded hospital converted hostel into hospital stadium, patients in increasing crisis endlessly drowned 7 reports",
+      "publishDate": null
+    },
+    {
+      "articleId": 84,
+      "titleEn": "Hat Yai Floor 1 All damaged move to work at 'Council.Swans' temporarily",
+      "title": "Event #84: Hat Yai Floor 1 All damaged move to work at 'Council.Swans' temporarily",
+      "publishDate": null
+    },
+    {
+      "articleId": 82,
+      "titleEn": "2 inhabitants Phatthalung riding a bicycle on the way home from a flood relief project failing to reach home, hit by a truck, lying hurt in the middle of the road",
+      "title": "Event #82: 2 inhabitants Phatthalung riding a bicycle on the way home from a flood relief project failing to reach home, hit by a truck, lying hurt in the middle of the road",
+      "publishDate": null
+    },
+    {
+      "articleId": 77,
+      "titleEn": "Homeowner Hat Yai Ood has no tap water used to wash the house Starting to give off a foul odor Please 'permit' me to solve this urgent problem first",
+      "title": "Event #77: Homeowner Hat Yai Ood has no tap water used to wash the house Starting to give off a foul odor Please 'permit' me to solve this urgent problem first",
+      "publishDate": null
+    },
+    {
+      "articleId": 75,
+      "titleEn": "Solution to the flood water problem Don't look only at Hat Yai but at 3 points of recovery-healing shaking open council meets tap question for sure",
+      "title": "Event #75: Solution to the flood water problem Don't look only at Hat Yai but at 3 points of recovery-healing shaking open council meets tap question for sure",
+      "publishDate": null
+    },
+    {
+      "articleId": 73,
+      "titleEn": "Residents of Phichit experiencing severe heat and flooding in the middle of cold weather 12°C. Doctors advise to monitor and take better care of your health",
+      "title": "Event #73: Residents of Phichit experiencing severe heat and flooding in the middle of cold weather 12°C. Doctors advise to monitor and take better care of your health",
+      "publishDate": null
+    },
+    {
+      "articleId": 70,
+      "titleEn": "Police arrested a 30-year-old man who voluntarily fired a sawed-off shotgun after helping flood victims Hat Yai claiming to want to call for a stop",
+      "title": "Event #70: Police arrested a 30-year-old man who voluntarily fired a sawed-off shotgun after helping flood victims Hat Yai claiming to want to call for a stop",
+      "publishDate": null
+    },
+    {
+      "articleId": 69,
+      "titleEn": "PL.O.Nippatta The Little Gold: 5 ghost towns in the world... that actually exist",
+      "title": "Event #69: PL.O.Nippatta The Little Gold: 5 ghost towns in the world... that actually exist",
+      "publishDate": null
+    },
+    {
+      "articleId": 68,
+      "titleEn": "Bangkok wheels rotate downward to recover the floor Songkhla XENDX run the machinery together with a team shipment of deliveries totals 1.5 thousand pieces",
+      "title": "Event #68: Bangkok wheels rotate downward to recover the floor Songkhla XENDX run the machinery together with a team shipment of deliveries totals 1.5 thousand pieces",
+      "publishDate": null
+    },
+    {
+      "articleId": 65,
+      "titleEn": "The southern joint subsidy 9 thousand baht reached the first lot survivors of 26,000 households this afternoon.",
+      "title": "Event #65: The southern joint subsidy 9 thousand baht reached the first lot survivors of 26,000 households this afternoon.",
+      "publishDate": null
+    },
+    {
+      "articleId": 64,
+      "titleEn": "One Matichon is stranded on an island after a disaster Hat Yai The world has changed and everything will never be the same",
+      "title": "Event #64: One Matichon is stranded on an island after a disaster Hat Yai The world has changed and everything will never be the same",
+      "publishDate": null
+    },
+    {
+      "articleId": 63,
+      "titleEn": "Compared to the flood of 2568 Follow-up to the tsunami of 2547: quick help, not confusion",
+      "title": "Event #63: Compared to the flood of 2568 Follow-up to the tsunami of 2547: quick help, not confusion",
+      "publishDate": null
+    },
+    {
+      "articleId": 61,
+      "titleEn": "The bank led the executives of the Ministry of Industry on the ground Hat Yai laying out a rescue package for SME's citizens pioneering debt relief measures-adding capital to business recovery",
+      "title": "Event #61: The bank led the executives of the Ministry of Industry on the ground Hat Yai laying out a rescue package for SME's citizens pioneering debt relief measures-adding capital to business recovery",
+      "publishDate": null
+    },
+    {
+      "articleId": 60,
+      "titleEn": "The synagogue follows the progressive axis of the floodwaters flooding the right bank, providing a drainage channel for elephant water in the valley increases",
+      "title": "Event #60: The synagogue follows the progressive axis of the floodwaters flooding the right bank, providing a drainage channel for elephant water in the valley increases",
+      "publishDate": null
+    },
+    {
+      "articleId": 57,
+      "titleEn": "The City of Sri Lanka asks for healing 400,000 households Pak Phanang Causing a crisis where the underclass is co-incarcerated",
+      "title": "Event #57: The City of Sri Lanka asks for healing 400,000 households Pak Phanang Causing a crisis where the underclass is co-incarcerated",
+      "publishDate": null
+    },
+    {
+      "articleId": 54,
+      "titleEn": "People Hat Yai You are a total failure, please heal 9 thousand still using a copy of home-registration card",
+      "title": "Event #54: People Hat Yai You are a total failure, please heal 9 thousand still using a copy of home-registration card",
+      "publishDate": null
+    },
+    {
+      "articleId": 53,
+      "titleEn": "อยุธยา Water begins to recede Schools accelerated mud flushing after a four-month hiatus, hoping to reopen this fall.",
+      "title": "Event #53: อยุธยา Water begins to recede Schools accelerated mud flushing after a four-month hiatus, hoping to reopen this fall.",
+      "publishDate": null
+    },
+    {
+      "articleId": 51,
+      "titleEn": "Shipwrecked for more than 4 months 13 areas affected Sena Begins to clear river banks still flooded",
+      "title": "Event #51: Shipwrecked for more than 4 months 13 areas affected Sena Begins to clear river banks still flooded",
+      "publishDate": null
+    },
+    {
+      "articleId": 50,
+      "titleEn": "A look at Thailand's flood-management management system through the lens of a lesson learned from the Netherlands",
+      "title": "Event #50: A look at Thailand's flood-management management system through the lens of a lesson learned from the Netherlands",
+      "publishDate": null
+    },
+    {
+      "articleId": 48,
+      "titleEn": "This afternoon, the Department of Disaster Prevention and Mitigation (DDPM) transferred flood compensation 9 thousand baht to the account of the veteran of the Sept. Pattani Songkhla Yala Sing Buri",
+      "title": "Event #48: This afternoon, the Department of Disaster Prevention and Mitigation (DDPM) transferred flood compensation 9 thousand baht to the account of the veteran of the Sept. Pattani Songkhla Yala Sing Buri",
+      "publishDate": null
+    },
+    {
+      "articleId": 46,
+      "titleEn": "3 southern states also flooded Affected more than 4.8 thousand households Department of Disaster Prevention and Mitigation (DDPM) warns 11-16 December watch out for repeated rain-floods",
+      "title": "Event #46: 3 southern states also flooded Affected more than 4.8 thousand households Department of Disaster Prevention and Mitigation (DDPM) warns 11-16 December watch out for repeated rain-floods",
+      "publishDate": null
+    },
+    {
+      "articleId": 45,
+      "titleEn": "Hua Sai ordered a curfew for the homeowner to break the head of Queue residents 2 thousand baht Flood compensation",
+      "title": "Event #45: Hua Sai ordered a curfew for the homeowner to break the head of Queue residents 2 thousand baht Flood compensation",
+      "publishDate": null
+    },
+    {
+      "articleId": 43,
+      "titleEn": "P.S. Send Cell Broadcast Warning Traffic light-suspicion Songkhla Province Heavy rain warning of flooding Hat Yai up the green flag",
+      "title": "Event #43: P.S. Send Cell Broadcast Warning Traffic light-suspicion Songkhla Province Heavy rain warning of flooding Hat Yai up the green flag",
+      "publishDate": null
+    },
+    {
+      "articleId": 42,
+      "titleEn": "The combined aid will cover more than 1.56 million households in 9 South 15 districts, adding an additional 93 families in 11 regions.",
+      "title": "Event #42: The combined aid will cover more than 1.56 million households in 9 South 15 districts, adding an additional 93 families in 11 regions.",
+      "publishDate": null
+    },
+    {
+      "articleId": 41,
+      "titleEn": "Trinoush pushes for measures to help employers-insurers to reduce their assets Articles 33 and 39 in 9 provinces affected by floods",
+      "title": "Event #41: Trinoush pushes for measures to help employers-insurers to reduce their assets Articles 33 and 39 in 9 provinces affected by floods",
+      "publishDate": null
+    },
+    {
+      "articleId": 40,
+      "titleEn": "Songkhla expedited the payment of the flood relief and then completed it in 24 February once requested 2.5 billion disaster relief funds",
+      "title": "Event #40: Songkhla expedited the payment of the flood relief and then completed it in 24 February once requested 2.5 billion disaster relief funds",
+      "publishDate": null
+    },
+    {
+      "articleId": 39,
+      "titleEn": "Citizens Pudding Project 'Read Puddings' handed out books and saved libraries all over Thailand from disaster worth $1 million",
+      "title": "Event #39: Citizens Pudding Project 'Read Puddings' handed out books and saved libraries all over Thailand from disaster worth $1 million",
+      "publishDate": null
+    },
+    {
+      "articleId": 36,
+      "titleEn": "Billion for flood relief and then 4.9 billion baht who suffered 500 thousand households",
+      "title": "Event #36: Billion for flood relief and then 4.9 billion baht who suffered 500 thousand households",
+      "publishDate": null
+    },
+    {
+      "articleId": 35,
+      "titleEn": "Secretary Sp. z o.o. landed on site Songkhla Leading the way in rescue measures for facilities, insured persons affected by disasters",
+      "title": "Event #35: Secretary Sp. z o.o. landed on site Songkhla Leading the way in rescue measures for facilities, insured persons affected by disasters",
+      "publishDate": null
+    },
+    {
+      "articleId": 34,
+      "titleEn": "Beware! sea water high tide flooded shopping-community Trat Province Multiple areas Catch eye for 2-3 days",
+      "title": "Event #34: Beware! sea water high tide flooded shopping-community Trat Province Multiple areas Catch eye for 2-3 days",
+      "publishDate": null
+    },
+    {
+      "articleId": 31,
+      "titleEn": "Excluding electricity bills Month of fiscal year Flooded area Songkhla Which houses are not in use Maintenance Installation of Power Kit Temporary",
+      "title": "Event #31: Excluding electricity bills Month of fiscal year Flooded area Songkhla Which houses are not in use Maintenance Installation of Power Kit Temporary",
+      "publishDate": null
+    },
+    {
+      "articleId": 28,
+      "titleEn": "Trat flooded 4 villages, hundreds of greenhouse roofs were cut off",
+      "title": "Event #28: Trat flooded 4 villages, hundreds of greenhouse roofs were cut off",
+      "publishDate": null
+    },
+    {
+      "articleId": 27,
+      "titleEn": "Helping out 7 days a week after 'shadow glass' washing flooded houses 2 weeks still almost a hundred cases of elderly-sick people left",
+      "title": "Event #27: Helping out 7 days a week after 'shadow glass' washing flooded houses 2 weeks still almost a hundred cases of elderly-sick people left",
+      "publishDate": null
+    },
+    {
+      "articleId": 26,
+      "titleEn": "Bangkok Alert! 11 communities outside the barricade level are being watched by seawater officials.",
+      "title": "Event #26: Bangkok Alert! 11 communities outside the barricade level are being watched by seawater officials.",
+      "publishDate": null
+    },
+    {
+      "articleId": 22,
+      "titleEn": "Hat Yai residents filed a claim for $70,000 in damages for repairing a flooded house and the municipality paid 240 baht questions about what can be repaired",
+      "title": "Event #22: Hat Yai residents filed a claim for $70,000 in damages for repairing a flooded house and the municipality paid 240 baht questions about what can be repaired",
+      "publishDate": null
+    },
+    {
+      "articleId": 18,
+      "titleEn": "Provincial model of flood control. divided into 6 risk zones, managing the entire water system instead of a point solution.",
+      "title": "Event #18: Provincial model of flood control. divided into 6 risk zones, managing the entire water system instead of a point solution.",
+      "publishDate": null
+    },
+    {
+      "articleId": 17,
+      "titleEn": "Deepen the infrastructure! the governor checks progress, lays new pipelines, collects waste again and again",
+      "title": "Event #17: Deepen the infrastructure! the governor checks progress, lays new pipelines, collects waste again and again",
+      "publishDate": null
+    },
+    {
+      "articleId": 15,
+      "titleEn": "S.G.J. asks - The Deputy Governor expresses his concern and asks for an extension of time building a roof inside the sewer floodproofing Bangkok floor inside",
+      "title": "Event #15: S.G.J. asks - The Deputy Governor expresses his concern and asks for an extension of time building a roof inside the sewer floodproofing Bangkok floor inside",
+      "publishDate": null
+    },
+    {
+      "articleId": 13,
+      "titleEn": "Phetchabun Combined! 4 villages hit by flash flood Sudden flood flood infestation. landed on the ground to investigate damage and save lives.",
+      "title": "Event #13: Phetchabun Combined! 4 villages hit by flash flood Sudden flood flood infestation. landed on the ground to investigate damage and save lives.",
+      "publishDate": null
+    },
+    {
+      "articleId": 12,
+      "titleEn": "Rainstorms Krabi Floodwaters inundate several areas in the middle of the night.",
+      "title": "Event #12: Rainstorms Krabi Floodwaters inundate several areas in the middle of the night.",
+      "publishDate": null
+    },
+    {
+      "articleId": 11,
+      "titleEn": "People Songkhla OD Electrical appliances damaged by flooding Reimbursement 350 baht XENDX Some houses miss the right to fence Village tell you not to write a complaint",
+      "title": "Event #11: People Songkhla OD Electrical appliances damaged by flooding Reimbursement 350 baht XENDX Some houses miss the right to fence Village tell you not to write a complaint",
+      "publishDate": null
+    },
+    {
+      "articleId": 9,
+      "titleEn": "Shopping mall Songkhla Worry about moving square meters.Traffic budget almost 35 million Use flood protection Delay until it rains heavily",
+      "title": "Event #9: Shopping mall Songkhla Worry about moving square meters.Traffic budget almost 35 million Use flood protection Delay until it rains heavily",
+      "publishDate": null
+    },
+    {
+      "articleId": 6,
+      "titleEn": "A lightning storm has struck central and southern China, engulfing 15 people and injuring nearly 300.",
+      "title": "Event #6: A lightning storm has struck central and southern China, engulfing 15 people and injuring nearly 300.",
+      "publishDate": null
+    },
+    {
+      "articleId": 5,
+      "titleEn": "Trat Heavy rainfall Heavy flooded villages 4 submerged villages Hurry to rescue villagers",
+      "title": "Event #5: Trat Heavy rainfall Heavy flooded villages 4 submerged villages Hurry to rescue villagers",
+      "publishDate": null
+    },
+    {
+      "articleId": 4,
+      "titleEn": "China's earthquake has left 21 dead bodies Authorities have called off the search as storms hit several provinces totaling more than 38 bodies.",
+      "title": "Event #4: China's earthquake has left 21 dead bodies Authorities have called off the search as storms hit several provinces totaling more than 38 bodies.",
+      "publishDate": null
+    },
+    {
+      "articleId": 2,
+      "titleEn": "The group #flood2567 24 September 2024 The Active",
+      "title": "Event #2: The group #flood2567 24 September 2024 The Active",
+      "publishDate": null
+    }
+  ]
+}
