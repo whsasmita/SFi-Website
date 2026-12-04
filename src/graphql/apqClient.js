@@ -38,10 +38,11 @@ async function executePost(query, variables, operationName, signal, extensions) 
     body: JSON.stringify(bodyObj),
   });
 
-  if (!res.ok) {
+  const json = await res.json().catch(() => null);
+  if (!res.ok && !json?.errors?.length) {
     throw new Error(`HTTP Error ${res.status}: ${res.statusText}`);
   }
-  return res.json();
+  return json || {};
 }
 
 /**
