@@ -1,39 +1,81 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useMemo,
+  lazy,
+  Suspense,
+  useCallback,
+  startTransition,
+} from 'react';
 import taLogo from '../../assets/TA.png';
+import provincesSeoIndex from '../../data/provincesSeoIndex.json';
 import { THEME_CONFIG, MAP_CONFIG } from '../../config/constants.js';
 import {
-  fetchSpatialStatistics,
-  fetchProvinces,
   fetchProvinceDrilldown,
+  fetchProvinceEventsPage,
+  fetchFloodEventById,
 } from '../../services/api.js';
-import { useBreakpoint } from '../../hooks/useBreakpoint.js';
+import { useDeviceCapabilities } from '../../hooks/useDeviceCapabilities.js';
+import { useMapData } from '../../hooks/useMapData.js';
+import { useSifiRouter, replaceMapStateInUrl } from '../../router/sifiRouter.js';
+import {
+  SITE_URL,
+  slugifyProvince,
+  buildProvincePath,
+  buildEventPath,
+} from '../../seo/seoUtils.js';
+import {
+  buildHomeJsonLd,
+  buildProvinceJsonLd,
+  buildEventJsonLd,
+} from '../../seo/jsonLdTemplates.js';
 
-// Decomposed SIFI Map-First Components
+// Core Above-the-Fold Shell & SEO Components
+import SEO from '../seo/SEO.jsx';
+import CrawlableSeoSummary from '../seo/CrawlableSeoSummary.jsx';
 import MapShell from '../templates/MapShell.jsx';
 import HeaderBrand from '../molecules/HeaderBrand.jsx';
 import SearchBox from '../molecules/SearchBox.jsx';
 import MapControls from '../organisms/MapControls.jsx';
-import LayerPanel from '../organisms/LayerPanel.jsx';
-import BasemapSwitcher from '../organisms/BasemapSwitcher.jsx';
-import Legend from '../organisms/Legend.jsx';
-import InspectorSheet from '../organisms/InspectorSheet.jsx';
-import KGDetailPanel from '../organisms/KGDetailPanel.jsx';
 import LeafletMap from '../organisms/LeafletMap.jsx';
-import SparqlInspectorModal from '../organisms/SparqlInspectorModal.jsx';
-import DataExportModal from '../organisms/DataExportModal.jsx';
+import NotFoundPage from './NotFoundPage.jsx';
 
-/**
- * FloodObservatoryPage Component (Page Level)
- * Orchestrates SIFI Map-First responsive UI while strictly preserving all
- * existing GraphQL & SPARQL data fetching, spatial filtering, and drilldown state.
- */
+// Code-Split Heavy Floating Panels & Modals (Core Web Vitals < 200KB gzip)
+const InspectorSheet = lazy(() => import('../organisms/InspectorSheet.jsx'));
+const LayerPanel = lazy(() => import('../organisms/LayerPanel.jsx'));
+const BasemapSwitcher = lazy(() => import('../organisms/BasemapSwitcher.jsx'));
+const Legend = lazy(() => import('../organisms/Legend.jsx'));
+const KGDetailPanel = lazy(() => import('../organisms/KGDetailPanel.jsx'));
+const SparqlInspectorModal = lazy(() =>
+  import('../organisms/SparqlInspectorModal.jsx')
+);
+const DataExportModal = lazy(() => import('../organisms/DataExportModal.jsx'));
+
 export default function FloodObservatoryPage() {
-  const { isMobile } = useBreakpoint();
+  const {
+    isMobile,
+    isLiteMode,
+    maxMarkers,
+    clusterRadius,
+    disableMapAnimations,
+  } = useDeviceCapabilities();
+  const { route, navigate } = useSifiRouter();
+
   const shellRef = useRef(null);
   const mapRef = useRef(null);
   const searchInputRef = useRef(null);
+  const telemetryBusRef = useRef(null);
+  const drilldownAbortRef = useRef(null);
 
-  // Theme State: Default 'light' with localStorage persistence
+  const [viewport, setViewport] = useState(() => ({
+    lat: route.mapQuery?.lat ?? MAP_CONFIG.DEFAULT_CENTER[0],
+    lng: route.mapQuery?.lng ?? MAP_CONFIG.DEFAULT_CENTER[1],
+    zoom: route.mapQuery?.z ?? MAP_CONFIG.DEFAULT_ZOOM,
+    bbox: null,
+  }));
+
+  // Theme State
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem(THEME_CONFIG.STORAGE_KEY);
@@ -43,23 +85,37 @@ export default function FloodObservatoryPage() {
     }
   });
 
-  // Non-Esri Basemap State ('osm' | 'dark'), synced automatically with Light/Dark theme
-  const [basemap, setBasemap] = useState(() => (theme === 'dark' ? 'dark' : 'osm'));
+  const [basemap, setBasemap] = useState(() =>
+    theme === 'dark' ? 'dark' : 'osm'
+  );
 
-  // Spatial Data States (100% preserved)
-  const [stats, setStats] = useState(null);
-  const [provinces, setProvinces] = useState([]);
+  // Layer Visibility (initialized from URL ?layers=flood,evac if present)
+  const [showFloods, setShowFloods] = useState(() =>
+    route.mapQuery?.layers ? route.mapQuery.layers.includes('flood') : true
+  );
+  const [showEvacuations, setShowEvacuations] = useState(() =>
+    route.mapQuery?.layers ? route.mapQuery.layers.includes('evac') : true
+  );
+
+  // Spatial Selection State
   const [selectedProvince, setSelectedProvince] = useState(null);
   const [selectedDistrict, setSelectedDistrict] = useState(null);
   const [focusedEntity, setFocusedEntity] = useState(null);
   const [drilldownData, setDrilldownData] = useState({
     events: [],
     evacuations: [],
+    pageInfo: null,
   });
+  const [drilldownLoading, setDrilldownLoading] = useState(false);
+  const [loadingMoreEvents, setLoadingMoreEvents] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState(
+    'Fetching SIFI Knowledge Graph Spatial Index...'
+  );
+  const [drilldownError, setDrilldownError] = useState(null);
 
-  // Floating Panels State — ALL closed by default for 100% unobstructed Map-First view
+  // Floating Panels State (Strictly Isolated from LeafletMap Re-renders)
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
-  const [utilityPanel, setUtilityPanel] = useState(null); // 'layers' | 'basemap' | 'legend' | null
+  const [utilityPanel, setUtilityPanel] = useState(null);
   const [isMobileSearchExpanded, setIsMobileSearchExpanded] = useState(false);
 
   // Research Modals & Knowledge Graph Detail State
@@ -68,54 +124,175 @@ export default function FloodObservatoryPage() {
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [selectedEventForKg, setSelectedEventForKg] = useState(null);
   const [selectedSiteForKg, setSelectedSiteForKg] = useState(null);
-
-  // Map Telemetry & Fullscreen States
-  const [coordinates, setCoordinates] = useState({
-    lat: MAP_CONFIG.DEFAULT_CENTER[0],
-    lng: MAP_CONFIG.DEFAULT_CENTER[1],
-    zoom: MAP_CONFIG.DEFAULT_ZOOM,
-    mode: 'center',
-  });
+  const [routeNotFound, setRouteNotFound] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // UI & Loading States
-  const [loading, setLoading] = useState(true);
-  const [loadingMessage, setLoadingMessage] = useState(
-    'Fetching SIFI Knowledge Graph Spatial Index...'
-  );
-  const [error, setError] = useState(null);
+  // 1. Viewport-Driven Spatial Pipeline (`useMapData`: 300ms debounce + AbortController + IndexedDB cache)
+  const {
+    stats,
+    provinces,
+    isInitialLoading,
+    error: mapDataError,
+  } = useMapData({
+    viewport,
+    selectedProvinceName: selectedProvince?.nameEn || null,
+    showFloods,
+    showEvacuations,
+    maxMarkers,
+    isLiteMode,
+  });
 
-  // Layer Visibility
-  const [showFloods, setShowFloods] = useState(true);
-  const [showEvacuations, setShowEvacuations] = useState(true);
+  const loading = isInitialLoading || drilldownLoading;
+  const error =
+    drilldownError ||
+    (mapDataError
+      ? `Failed to connect to GraphQL Gateway: ${mapDataError.message}`
+      : null);
 
-  // 1. Initial Data Fetching (unchanged)
-  useEffect(() => {
-    async function loadData() {
-      try {
-        setLoading(true);
-        setLoadingMessage('Connecting to Knowledge Graph Gateway...');
-        setError(null);
+  // 2. Load Province Drilldown (Paginated first 25 events + shelters, AbortController + IndexedDB cached)
+  const loadProvinceData = useCallback(async (prov) => {
+    drilldownAbortRef.current?.abort();
+    const abortCtrl = new AbortController();
+    drilldownAbortRef.current = abortCtrl;
 
-        const [spatialStats, provList] = await Promise.all([
-          fetchSpatialStatistics(),
-          fetchProvinces(),
-        ]);
+    setSelectedProvince(prov);
+    setSelectedDistrict(null);
+    setFocusedEntity(null);
+    setDrilldownLoading(true);
+    setLoadingMessage(`Loading disaster records for ${prov.nameEn}...`);
+    setDrilldownError(null);
 
-        setStats(spatialStats);
-        setProvinces(provList);
-      } catch (err) {
-        console.error('Initial load error:', err);
-        setError(`Failed to connect to GraphQL Gateway: ${err.message}`);
-      } finally {
-        setLoading(false);
+    try {
+      const result = await fetchProvinceDrilldown(prov.nameEn, {
+        first: 25,
+        signal: abortCtrl.signal,
+      });
+      if (!abortCtrl.signal.aborted) {
+        startTransition(() => {
+          setDrilldownData(result);
+        });
+      }
+    } catch (err) {
+      if (err?.name !== 'AbortError') {
+        console.error('Drilldown fetch error:', err);
+        setDrilldownError(
+          `Failed to load drilldown data for ${prov.nameEn}: ${err.message}`
+        );
+      }
+    } finally {
+      if (!abortCtrl.signal.aborted) {
+        setDrilldownLoading(false);
       }
     }
-
-    loadData();
   }, []);
 
-  // Track Fullscreen changes
+  const handleLoadMoreEvents = useCallback(async () => {
+    if (
+      !selectedProvince ||
+      !drilldownData?.pageInfo?.hasNextPage ||
+      loadingMoreEvents
+    ) {
+      return;
+    }
+    setLoadingMoreEvents(true);
+    try {
+      const nextPage = await fetchProvinceEventsPage({
+        province: selectedProvince.nameEn,
+        first: 25,
+        after: drilldownData.pageInfo.endCursor,
+      });
+      startTransition(() => {
+        setDrilldownData((prev) => ({
+          ...prev,
+          events: [...(prev.events || []), ...(nextPage.events || [])],
+          pageInfo: nextPage.pageInfo,
+        }));
+      });
+    } catch (err) {
+      console.warn('Load more events failed:', err);
+    } finally {
+      setLoadingMoreEvents(false);
+    }
+  }, [selectedProvince, drilldownData?.pageInfo, loadingMoreEvents]);
+
+  // 3. Hydrate Deep-Linked SEO Routes (/provinsi/[slug] & /event/[id]-[slug])
+  useEffect(() => {
+    if (route.type === 'not-found') {
+      setRouteNotFound(true);
+      return;
+    }
+    setRouteNotFound(false);
+
+    if (route.type === 'home') {
+      return;
+    }
+
+    if (route.type === 'province' && route.slug) {
+      const seoProv = provincesSeoIndex.find((p) => p.slug === route.slug);
+      const apiProv = provinces.find(
+        (p) => slugifyProvince(p.nameEn) === route.slug
+      );
+
+      if (!seoProv && provinces.length > 0 && !apiProv) {
+        setRouteNotFound(true);
+        return;
+      }
+
+      const targetProv = apiProv || seoProv;
+      if (
+        targetProv &&
+        (!selectedProvince ||
+          slugifyProvince(selectedProvince.nameEn) !== route.slug)
+      ) {
+        loadProvinceData(targetProv);
+      }
+    } else if (route.type === 'event' && route.eventId) {
+      if (
+        !selectedEventForKg ||
+        Number(selectedEventForKg.articleId) !== route.eventId
+      ) {
+        fetchFloodEventById(route.eventId)
+          .then((ev) => {
+            if (!ev) {
+              setRouteNotFound(true);
+              return;
+            }
+            setSelectedEventForKg(ev);
+          })
+          .catch(() => {
+            setRouteNotFound(true);
+          });
+      }
+    }
+  }, [route.type, route.slug, route.eventId, provinces, loadProvinceData]);
+
+  // Sync layer toggles to query params (?layers=)
+  useEffect(() => {
+    if (route.type === 'not-found') return;
+    replaceMapStateInUrl({
+      lat: viewport.lat,
+      lng: viewport.lng,
+      zoom: viewport.zoom,
+      showFloods,
+      showEvacuations,
+    });
+  }, [showFloods, showEvacuations, route.type]);
+
+  const handleViewportSettled = useCallback(
+    ({ lat, lng, zoom, bbox }) => {
+      setViewport({ lat, lng, zoom, bbox });
+      if (route.type === 'not-found') return;
+      replaceMapStateInUrl({
+        lat,
+        lng,
+        zoom,
+        showFloods,
+        showEvacuations,
+      });
+    },
+    [showFloods, showEvacuations, route.type]
+  );
+
   useEffect(() => {
     function onFsChange() {
       setIsFullscreen(Boolean(document.fullscreenElement));
@@ -125,139 +302,151 @@ export default function FloodObservatoryPage() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // 2. Theme Toggle Handler (Always selects matching non-Esri basemap)
-  function handleThemeToggle() {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    setBasemap(nextTheme === 'dark' ? 'dark' : 'osm');
-    try {
-      localStorage.setItem(THEME_CONFIG.STORAGE_KEY, nextTheme);
-    } catch (e) {
-      console.warn('Could not save theme preference:', e);
-    }
-  }
+  const handleThemeToggle = useCallback(() => {
+    setTheme((prev) => {
+      const nextTheme = prev === 'light' ? 'dark' : 'light';
+      setBasemap(nextTheme === 'dark' ? 'dark' : 'osm');
+      try {
+        localStorage.setItem(THEME_CONFIG.STORAGE_KEY, nextTheme);
+      } catch {
+        // ignore
+      }
+      return nextTheme;
+    });
+  }, []);
 
-  function handleSelectBasemap(bmId) {
+  const handleSelectBasemap = useCallback((bmId) => {
     if (bmId === 'osm' || bmId === 'dark') {
       setBasemap(bmId);
     }
-  }
+  }, []);
 
-  // Panel Toggles (mutually exclusive bottom sheets on mobile)
-  function toggleInspector() {
+  const toggleInspector = useCallback(() => {
     setIsInspectorOpen((prev) => {
       const next = !prev;
       if (next && isMobile) setUtilityPanel(null);
       return next;
     });
-  }
+  }, [isMobile]);
 
-  function toggleUtilityPanel(panelName) {
-    setUtilityPanel((prev) => {
-      const next = prev === panelName ? null : panelName;
-      if (next && isMobile) setIsInspectorOpen(false);
-      return next;
-    });
-  }
+  const toggleUtilityPanel = useCallback(
+    (panelName) => {
+      setUtilityPanel((prev) => {
+        const next = prev === panelName ? null : panelName;
+        if (next && isMobile) setIsInspectorOpen(false);
+        return next;
+      });
+    },
+    [isMobile]
+  );
 
-  function handleOpenEventKg(event, location = null) {
-    setSelectedEventForKg(event);
-    setSelectedSiteForKg(location);
-  }
+  const handleProvinceSelect = useCallback(
+    async (prov) => {
+      navigate(buildProvincePath(prov.nameEn));
+      await loadProvinceData(prov);
+    },
+    [navigate, loadProvinceData]
+  );
 
-  // 3. Province Drilldown Handler (unchanged data logic)
-  async function handleProvinceSelect(prov) {
-    setSelectedProvince(prov);
-    setSelectedDistrict(null);
-    setFocusedEntity(null);
-    setLoading(true);
-    setLoadingMessage(`Loading disaster records for ${prov.nameEn}...`);
-    setError(null);
-
-    try {
-      const result = await fetchProvinceDrilldown(prov.nameEn);
-      setDrilldownData(result);
-    } catch (err) {
-      console.error('Drilldown fetch error:', err);
-      setError(`Failed to load drilldown data for ${prov.nameEn}: ${err.message}`);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // 3b. District Drilldown Handler (Level 3 Transition)
-  function handleDistrictSelect(district) {
+  const handleDistrictSelect = useCallback((district) => {
     setSelectedDistrict(district);
-  }
+  }, []);
 
-  // 4. Entity Selected from Semantic Search Box (unchanged data logic)
-  async function handleSelectEntity(item) {
-    if (!item) return;
+  const handleOpenEventKg = useCallback(
+    (event, location = null) => {
+      setSelectedEventForKg(event);
+      setSelectedSiteForKg(location);
+      if (event?.articleId) {
+        navigate(buildEventPath(event));
+      }
+    },
+    [navigate]
+  );
 
-    if (item.type === 'Province') {
-      const match =
-        provinces.find(
-          (p) => p.nameEn.toLowerCase() === item.nameEn.toLowerCase()
-        ) || {
-          id: item.id,
-          nameEn: item.nameEn,
-          nameTh: item.nameTh,
-          lat: item.lat,
-          lng: item.lng,
-          eventCount: 0,
-        };
-      setFocusedEntity(null);
-      await handleProvinceSelect(match);
-    } else {
-      setFocusedEntity({ ...item, openInDetail: false });
+  const handleCloseEventKg = useCallback(() => {
+    setSelectedEventForKg(null);
+    setSelectedSiteForKg(null);
+    if (selectedProvince) {
+      navigate(buildProvincePath(selectedProvince.nameEn));
+    } else if (route.type === 'event') {
+      navigate('/');
+    }
+  }, [selectedProvince, route.type, navigate]);
 
-      if (item.provinceName) {
-        const parentProv = provinces.find((p) =>
-          item.provinceName.toLowerCase().includes(p.nameEn.toLowerCase())
-        );
-        if (
-          parentProv &&
-          (!selectedProvince || selectedProvince.nameEn !== parentProv.nameEn)
-        ) {
-          await handleProvinceSelect(parentProv);
+  const handleSelectEntity = useCallback(
+    async (item) => {
+      if (!item) return;
+
+      if (item.type === 'Province') {
+        const match =
+          provinces.find(
+            (p) => p.nameEn.toLowerCase() === item.nameEn.toLowerCase()
+          ) || {
+            id: item.id,
+            nameEn: item.nameEn,
+            nameTh: item.nameTh,
+            lat: item.lat,
+            lng: item.lng,
+            eventCount: 0,
+          };
+        setFocusedEntity(null);
+        await handleProvinceSelect(match);
+      } else {
+        setFocusedEntity({ ...item, openInDetail: false });
+
+        if (item.provinceName) {
+          const parentProv = provinces.find((p) =>
+            item.provinceName.toLowerCase().includes(p.nameEn.toLowerCase())
+          );
+          if (
+            parentProv &&
+            (!selectedProvince || selectedProvince.nameEn !== parentProv.nameEn)
+          ) {
+            await handleProvinceSelect(parentProv);
+          }
         }
       }
-    }
-  }
+    },
+    [provinces, selectedProvince, handleProvinceSelect]
+  );
 
-  // 5. Focus child location from Inspector Panel -> opens Detail popup/bottom-sheet
-  function handleFocusLocation(loc) {
-    if (!loc || !loc.lat || !loc.lng) return;
-    if (isMobile) {
-      setIsInspectorOpen(false);
-    }
-    setFocusedEntity({
-      id: loc.id,
-      uri: loc.uri,
-      nameEn: loc.nameEn,
-      nameTh: loc.nameTh,
-      adminLevel: loc.adminLevel,
-      category: loc.category,
-      lat: loc.lat,
-      lng: loc.lng,
-      formattedAddress: loc.formattedAddress,
-      provinceName: selectedProvince?.nameEn || '',
-      type: loc.type === 'evac' ? 'EvacuationHub' : 'FloodSite',
-      openInDetail: true,
-    });
-  }
+  const handleFocusLocation = useCallback(
+    (loc) => {
+      if (!loc || !loc.lat || !loc.lng) return;
+      if (isMobile) {
+        setIsInspectorOpen(false);
+      }
+      setFocusedEntity({
+        id: loc.id,
+        uri: loc.uri,
+        nameEn: loc.nameEn,
+        nameTh: loc.nameTh,
+        adminLevel: loc.adminLevel,
+        category: loc.category,
+        lat: loc.lat,
+        lng: loc.lng,
+        formattedAddress: loc.formattedAddress,
+        provinceName: selectedProvince?.nameEn || '',
+        type: loc.type === 'evac' ? 'EvacuationHub' : 'FloodSite',
+        openInDetail: true,
+      });
+    },
+    [isMobile, selectedProvince?.nameEn]
+  );
 
-  // 6. Reset View / Home Extent Handler
-  function handleResetView() {
+  const handleResetView = useCallback(() => {
+    drilldownAbortRef.current?.abort();
     setSelectedProvince(null);
     setSelectedDistrict(null);
     setFocusedEntity(null);
-    setDrilldownData({ events: [], evacuations: [] });
+    setSelectedEventForKg(null);
+    setSelectedSiteForKg(null);
+    setDrilldownData({ events: [], evacuations: [], pageInfo: null });
+    navigate('/');
     mapRef.current?.resetToThailand();
-  }
+  }, [navigate]);
 
-  // 7. Fullscreen Toggle
-  async function handleToggleFullscreen() {
+  const handleToggleFullscreen = useCallback(async () => {
     try {
       if (!document.fullscreenElement) {
         const target = shellRef.current || document.documentElement;
@@ -268,157 +457,300 @@ export default function FloodObservatoryPage() {
     } catch (err) {
       console.warn('Fullscreen toggle failed:', err);
     }
-  }
+  }, []);
 
-  // 8. Trigger Search from MapControls FAB
-  function handleTriggerSearch() {
+  const handleTriggerSearch = useCallback(() => {
     if (isMobile) {
       setIsMobileSearchExpanded(true);
     } else {
       searchInputRef.current?.focus();
     }
+  }, [isMobile]);
+
+  // Compute Dynamic SEO Metadata & JSON-LD per Route
+  const seoMetadata = useMemo(() => {
+    const lang = route.mapQuery?.lang || 'id';
+    const themeColor = theme === 'dark' ? '#0f172a' : '#0284c7';
+
+    if (selectedEventForKg) {
+      const evTitle =
+        selectedEventForKg.titleEn ||
+        selectedEventForKg.title ||
+        `Kejadian Banjir #${selectedEventForKg.articleId}`;
+      const provClean = selectedProvince
+        ? selectedProvince.nameEn.replace(/\s+Province/i, '')
+        : '';
+      const fCount = (selectedEventForKg.floodLocations || []).length;
+      const iCount = (selectedEventForKg.impacts || []).length;
+      const canonicalPath = buildEventPath(selectedEventForKg);
+      const provSlug = provClean ? slugifyProvince(provClean) : null;
+
+      return {
+        title: `${evTitle} | SIFI`,
+        description: `Detail kejadian banjir #${selectedEventForKg.articleId}${
+          provClean ? ` di ${provClean}` : ''
+        } pada SIFI: memetakan ${fCount} lokasi terdampak, ${iCount} data dampak bencana, waktu kejadian, dan grafik RDF.`,
+        canonicalPath,
+        ogType: 'article',
+        ogImage: provSlug
+          ? `${SITE_URL}/og/provinsi/${provSlug}.svg`
+          : `${SITE_URL}/og/og-default.svg`,
+        ogImageAlt: `Peta Kejadian Banjir ${evTitle} — SIFI`,
+        lang,
+        themeColor,
+        jsonLd: buildEventJsonLd({
+          event: selectedEventForKg,
+          provinceName: provClean,
+        }),
+      };
+    }
+
+    if (selectedProvince) {
+      const cleanName = selectedProvince.nameEn
+        .replace(/\s+Province/i, '')
+        .trim();
+      const slug = slugifyProvince(cleanName);
+      const seoEntry = provincesSeoIndex.find((p) => p.slug === slug);
+      const evCount =
+        drilldownData.pageInfo?.totalCount ||
+        drilldownData.events?.length ||
+        selectedProvince.eventCount ||
+        0;
+      const evacCount = drilldownData.evacuations?.length || 0;
+      const floodSet = new Set();
+      (drilldownData.events || []).forEach((ev) =>
+        (ev.floodLocations || []).forEach(
+          (l) => l.nameEn && floodSet.add(l.nameEn)
+        )
+      );
+
+      return {
+        title: `Peta Banjir ${cleanName} — Data & Lokasi | SIFI`,
+        description: `Pantau peta banjir interaktif Provinsi ${cleanName} di SIFI: mencakup ${evCount} laporan kejadian banjir, ${floodSet.size} titik genangan, posko evakuasi, dan Knowledge Graph RDF.`,
+        canonicalPath: `/provinsi/${slug}`,
+        ogType: 'place',
+        ogImage: `${SITE_URL}/og/provinsi/${slug}.svg`,
+        ogImageAlt: `Peta Banjir Interaktif Provinsi ${cleanName} — SIFI`,
+        lang,
+        themeColor,
+        jsonLd: buildProvinceJsonLd({
+          province: selectedProvince,
+          seoEntry,
+          eventsCount: evCount,
+          floodSitesCount: floodSet.size,
+          evacCount,
+        }),
+      };
+    }
+
+    const totalEvents = stats?.totalEvents ?? 345;
+    const totalSites = stats?.totalFloodLocations ?? 680;
+    return {
+      title: 'SIFI — Sistem Inventory of Flood Information | Peta Banjir',
+      description: `SIFI (Sistem Inventory of Flood Information) menyajikan peta banjir interaktif Web GIS & Knowledge Graph RDF: ${totalEvents} kejadian banjir dan ${totalSites} titik terdampak.`,
+      canonicalPath: '/',
+      ogType: 'website',
+      ogImage: `${SITE_URL}/og/og-default.svg`,
+      ogImageAlt:
+        'SIFI — Sistem Inventory of Flood Information | Peta Banjir Interaktif',
+      lang,
+      themeColor,
+      jsonLd: buildHomeJsonLd({ stats }),
+    };
+  }, [
+    selectedEventForKg,
+    selectedProvince,
+    drilldownData,
+    stats,
+    route.mapQuery?.lang,
+    theme,
+  ]);
+
+  if (routeNotFound) {
+    return (
+      <NotFoundPage
+        pathname={route.canonicalPath}
+        onNavigate={(path) => {
+          setRouteNotFound(false);
+          navigate(path);
+        }}
+      />
+    );
   }
 
   return (
-    <MapShell
-      shellRef={shellRef}
-      theme={theme}
-      isMobileSearchExpanded={isMobileSearchExpanded}
-      headerBrand={<HeaderBrand logoSrc={taLogo} onClick={handleResetView} />}
-      searchBox={
-        <SearchBox
-          inputRef={searchInputRef}
-          onSelectEntity={handleSelectEntity}
-          externalExpanded={isMobileSearchExpanded}
-          onExpandedChange={setIsMobileSearchExpanded}
-        />
-      }
-      selectedProvince={selectedProvince}
-      selectedDistrict={selectedDistrict}
-      onResetNational={handleResetView}
-      onResetDistrict={() => setSelectedDistrict(null)}
-      onViewAllProvinceSites={() =>
-        selectedProvince &&
-        handleDistrictSelect({
-          name: 'All Districts',
-          isAll: true,
-          lat: selectedProvince.lat,
-          lng: selectedProvince.lng,
-        })
-      }
-      coordinates={coordinates}
-      loading={loading}
-      loadingMessage={loadingMessage}
-      error={error}
-      map={
-        <LeafletMap
-          ref={mapRef}
-          theme={theme}
-          basemap={basemap}
-          provinces={provinces}
-          selectedProvince={selectedProvince}
-          selectedDistrict={selectedDistrict}
-          focusedEntity={focusedEntity}
-          drilldownData={drilldownData}
-          showFloods={showFloods}
-          showEvacuations={showEvacuations}
-          onProvinceSelect={handleProvinceSelect}
-          onDistrictSelect={handleDistrictSelect}
-          onOpenEventKg={handleOpenEventKg}
-          onCoordinatesChange={setCoordinates}
-        />
-      }
-      controls={
-        <MapControls
-          theme={theme}
-          onThemeToggle={handleThemeToggle}
-          onZoomIn={() => mapRef.current?.zoomIn()}
-          onZoomOut={() => mapRef.current?.zoomOut()}
-          onResetHome={handleResetView}
-          isFullscreen={isFullscreen}
-          onToggleFullscreen={handleToggleFullscreen}
-          onTriggerSearch={handleTriggerSearch}
-          isInspectorOpen={isInspectorOpen}
-          onToggleInspector={toggleInspector}
-          hasActiveSelection={Boolean(selectedProvince)}
-          isLayersOpen={utilityPanel === 'layers'}
-          onToggleLayers={() => toggleUtilityPanel('layers')}
-          isBasemapOpen={utilityPanel === 'basemap'}
-          onToggleBasemap={() => toggleUtilityPanel('basemap')}
-          isLegendOpen={utilityPanel === 'legend'}
-          onToggleLegend={() => toggleUtilityPanel('legend')}
-          onOpenExport={() => setIsExportOpen(true)}
-          onOpenSparql={() => setIsSparqlOpen(true)}
-        />
-      }
-      panels={
-        <>
-          <InspectorSheet
-            isOpen={isInspectorOpen}
-            onClose={() => setIsInspectorOpen(false)}
-            stats={stats}
+    <>
+      <SEO {...seoMetadata} />
+
+      <MapShell
+        shellRef={shellRef}
+        theme={theme}
+        isMobileSearchExpanded={isMobileSearchExpanded}
+        headerBrand={
+          <HeaderBrand logoSrc={taLogo} href="/" onClick={handleResetView} />
+        }
+        searchBox={
+          <SearchBox
+            inputRef={searchInputRef}
+            initialKeyword={route.mapQuery?.q || ''}
+            onSelectEntity={handleSelectEntity}
+            externalExpanded={isMobileSearchExpanded}
+            onExpandedChange={setIsMobileSearchExpanded}
+          />
+        }
+        selectedProvince={selectedProvince}
+        selectedDistrict={selectedDistrict}
+        onResetNational={handleResetView}
+        onResetDistrict={() => setSelectedDistrict(null)}
+        onViewAllProvinceSites={() =>
+          selectedProvince &&
+          handleDistrictSelect({
+            name: 'All Districts',
+            isAll: true,
+            lat: selectedProvince.lat,
+            lng: selectedProvince.lng,
+          })
+        }
+        telemetryBusRef={telemetryBusRef}
+        loading={loading}
+        loadingMessage={loadingMessage}
+        error={error}
+        map={
+          <LeafletMap
+            ref={mapRef}
+            theme={theme}
+            basemap={basemap}
+            isMobile={isMobile}
+            isLiteMode={isLiteMode}
+            maxMarkers={maxMarkers}
+            clusterRadius={clusterRadius}
+            disableMapAnimations={disableMapAnimations}
+            initialViewport={route.mapQuery}
             provinces={provinces}
             selectedProvince={selectedProvince}
             selectedDistrict={selectedDistrict}
-            onProvinceSelect={handleProvinceSelect}
-            onDistrictSelect={handleDistrictSelect}
+            focusedEntity={focusedEntity}
             drilldownData={drilldownData}
-            onResetView={handleResetView}
-            onOpenEventKg={handleOpenEventKg}
-            onFocusLocation={handleFocusLocation}
-          />
-
-          <LayerPanel
-            isOpen={utilityPanel === 'layers'}
-            onClose={() => setUtilityPanel(null)}
             showFloods={showFloods}
             showEvacuations={showEvacuations}
-            onToggleFloods={() => setShowFloods((v) => !v)}
-            onToggleEvacuations={() => setShowEvacuations((v) => !v)}
-            floodCount={stats?.totalFloodLocations}
-            evacCount={stats?.totalEvacuationLocations}
+            onProvinceSelect={handleProvinceSelect}
+            onDistrictSelect={handleDistrictSelect}
+            onOpenEventKg={handleOpenEventKg}
+            telemetryBusRef={telemetryBusRef}
+            onViewportSettled={handleViewportSettled}
           />
+        }
+        controls={
+          <MapControls
+            theme={theme}
+            onThemeToggle={handleThemeToggle}
+            onZoomIn={() => mapRef.current?.zoomIn()}
+            onZoomOut={() => mapRef.current?.zoomOut()}
+            onResetHome={handleResetView}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={handleToggleFullscreen}
+            onTriggerSearch={handleTriggerSearch}
+            isInspectorOpen={isInspectorOpen}
+            onToggleInspector={toggleInspector}
+            hasActiveSelection={Boolean(selectedProvince)}
+            isLayersOpen={utilityPanel === 'layers'}
+            onToggleLayers={() => toggleUtilityPanel('layers')}
+            isBasemapOpen={utilityPanel === 'basemap'}
+            onToggleBasemap={() => toggleUtilityPanel('basemap')}
+            isLegendOpen={utilityPanel === 'legend'}
+            onToggleLegend={() => toggleUtilityPanel('legend')}
+            onOpenExport={() => setIsExportOpen(true)}
+            onOpenSparql={() => setIsSparqlOpen(true)}
+          />
+        }
+        panels={
+          <Suspense fallback={null}>
+            {isInspectorOpen && (
+              <InspectorSheet
+                isOpen={isInspectorOpen}
+                onClose={() => setIsInspectorOpen(false)}
+                stats={stats}
+                provinces={provinces}
+                selectedProvince={selectedProvince}
+                selectedDistrict={selectedDistrict}
+                onProvinceSelect={handleProvinceSelect}
+                onDistrictSelect={handleDistrictSelect}
+                drilldownData={drilldownData}
+                onResetView={handleResetView}
+                onOpenEventKg={handleOpenEventKg}
+                onFocusLocation={handleFocusLocation}
+                onLoadMoreEvents={handleLoadMoreEvents}
+                loadingMoreEvents={loadingMoreEvents}
+              />
+            )}
 
-          <BasemapSwitcher
-            isOpen={utilityPanel === 'basemap'}
-            onClose={() => setUtilityPanel(null)}
-            activeBasemap={basemap}
-            onSelectBasemap={handleSelectBasemap}
-          />
+            {utilityPanel === 'layers' && (
+              <LayerPanel
+                isOpen={true}
+                onClose={() => setUtilityPanel(null)}
+                showFloods={showFloods}
+                showEvacuations={showEvacuations}
+                onToggleFloods={() => setShowFloods((v) => !v)}
+                onToggleEvacuations={() => setShowEvacuations((v) => !v)}
+                floodCount={stats?.totalFloodLocations}
+                evacCount={stats?.totalEvacuationLocations}
+              />
+            )}
 
-          <Legend
-            isOpen={utilityPanel === 'legend'}
-            onClose={() => setUtilityPanel(null)}
-          />
+            {utilityPanel === 'basemap' && (
+              <BasemapSwitcher
+                isOpen={true}
+                onClose={() => setUtilityPanel(null)}
+                activeBasemap={basemap}
+                onSelectBasemap={handleSelectBasemap}
+              />
+            )}
 
-          <KGDetailPanel
-            isOpen={Boolean(selectedEventForKg)}
-            onClose={() => {
-              setSelectedEventForKg(null);
-              setSelectedSiteForKg(null);
-            }}
-            event={selectedEventForKg}
-            activeSite={selectedSiteForKg}
-            provinceName={selectedProvince?.nameEn}
-          />
-        </>
-      }
-      modals={
-        <>
-          <SparqlInspectorModal
-            isOpen={isSparqlOpen}
-            onClose={() => setIsSparqlOpen(false)}
-            initialQuery={activeSparqlQuery}
-          />
+            {utilityPanel === 'legend' && (
+              <Legend isOpen={true} onClose={() => setUtilityPanel(null)} />
+            )}
 
-          <DataExportModal
-            isOpen={isExportOpen}
-            onClose={() => setIsExportOpen(false)}
+            {selectedEventForKg && (
+              <KGDetailPanel
+                isOpen={true}
+                onClose={handleCloseEventKg}
+                event={selectedEventForKg}
+                activeSite={selectedSiteForKg}
+                provinceName={selectedProvince?.nameEn}
+              />
+            )}
+          </Suspense>
+        }
+        footer={
+          <CrawlableSeoSummary
+            stats={stats}
             provinces={provinces}
-            defaultProvince={selectedProvince?.nameEn || ''}
+            selectedProvince={selectedProvince}
+            events={drilldownData.events}
+            onNavigate={navigate}
           />
-        </>
-      }
-    />
+        }
+        modals={
+          <Suspense fallback={null}>
+            {isSparqlOpen && (
+              <SparqlInspectorModal
+                isOpen={isSparqlOpen}
+                onClose={() => setIsSparqlOpen(false)}
+                initialQuery={activeSparqlQuery}
+              />
+            )}
+
+            {isExportOpen && (
+              <DataExportModal
+                isOpen={isExportOpen}
+                onClose={() => setIsExportOpen(false)}
+                provinces={provinces}
+                defaultProvince={selectedProvince?.nameEn || ''}
+              />
+            )}
+          </Suspense>
+        }
+      />
+    </>
   );
 }
