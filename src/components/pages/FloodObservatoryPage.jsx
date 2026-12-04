@@ -412,8 +412,6 @@ export default function FloodObservatoryPage() {
         setFocusedEntity(null);
         await handleProvinceSelect(match);
       } else {
-        setFocusedEntity({ ...item, openInDetail: false });
-
         if (item.provinceName) {
           const parentProv = provinces.find((p) =>
             item.provinceName.toLowerCase().includes(p.nameEn.toLowerCase())
@@ -425,6 +423,8 @@ export default function FloodObservatoryPage() {
             await handleProvinceSelect(parentProv);
           }
         }
+
+        setFocusedEntity({ ...item, openInDetail: false });
       }
     },
     [provinces, selectedProvince, handleProvinceSelect]
