@@ -636,37 +636,33 @@ export default function FloodObservatoryPage() {
         loadingMessage={loadingMessage}
         error={error}
         map={
-          shellPainted ? (
-            <Suspense
-              fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}
-            >
-              <LeafletMap
-                ref={mapRef}
-                theme={theme}
-                basemap={basemap}
-                isMobile={isMobile}
-                isLiteMode={isLiteMode}
-                maxMarkers={maxMarkers}
-                clusterRadius={clusterRadius}
-                disableMapAnimations={disableMapAnimations}
-                initialViewport={route.mapQuery}
-                provinces={provinces}
-                selectedProvince={selectedProvince}
-                selectedDistrict={selectedDistrict}
-                focusedEntity={focusedEntity}
-                drilldownData={drilldownData}
-                showFloods={showFloods}
-                showEvacuations={showEvacuations}
-                onProvinceSelect={handleProvinceSelect}
-                onDistrictSelect={handleDistrictSelect}
-                onOpenEventKg={handleOpenEventKg}
-                telemetryBusRef={telemetryBusRef}
-                onViewportSettled={handleViewportSettled}
-              />
-            </Suspense>
-          ) : (
-            <div className="sifi-map-skeleton" aria-hidden="true" />
-          )
+          <Suspense
+            fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}
+          >
+            <LeafletMap
+              ref={mapRef}
+              theme={theme}
+              basemap={basemap}
+              isMobile={isMobile}
+              isLiteMode={isLiteMode}
+              maxMarkers={maxMarkers}
+              clusterRadius={clusterRadius}
+              disableMapAnimations={disableMapAnimations}
+              initialViewport={route.mapQuery}
+              provinces={provinces}
+              selectedProvince={selectedProvince}
+              selectedDistrict={selectedDistrict}
+              focusedEntity={focusedEntity}
+              drilldownData={drilldownData}
+              showFloods={showFloods}
+              showEvacuations={showEvacuations}
+              onProvinceSelect={handleProvinceSelect}
+              onDistrictSelect={handleDistrictSelect}
+              onOpenEventKg={handleOpenEventKg}
+              telemetryBusRef={telemetryBusRef}
+              onViewportSettled={handleViewportSettled}
+            />
+          </Suspense>
         }
         controls={
           <MapControls
