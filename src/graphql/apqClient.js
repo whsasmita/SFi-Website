@@ -143,10 +143,11 @@ export async function executeApqGraphQL(
           signal,
           headers: { 'x-apollo-operation-name': operationName },
         });
-        if (!regRes.ok) {
+        const regJson = await regRes.json().catch(() => null);
+        if (!regRes.ok && !regJson?.errors?.length) {
           throw new Error(`HTTP Error ${regRes.status}: ${regRes.statusText}`);
         }
-        json = await regRes.json();
+        json = regJson || {};
       } else {
         json = await executePost(
           trimmedQuery,
