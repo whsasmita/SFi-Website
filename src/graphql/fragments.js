@@ -80,6 +80,11 @@ export const LOCATION_POPUP_FRAGMENT = /* GraphQL */ `
       articleId
       titleEn
       publishDate
+      times {
+        id
+        timeExpression
+        calendarSystem
+      }
       primaryImpact {
         impactType
         rawExpression

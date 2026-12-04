@@ -320,6 +320,7 @@ const LeafletMapInner = forwardRef(function LeafletMap(
           articleId: popupSummary.latestReport.articleId,
           titleEn: popupSummary.latestReport.titleEn,
           publishDate: popupSummary.latestReport.publishDate,
+          times: popupSummary.latestReport.times || [],
           impacts: popupSummary.latestReport.primaryImpact
             ? [popupSummary.latestReport.primaryImpact]
             : [],

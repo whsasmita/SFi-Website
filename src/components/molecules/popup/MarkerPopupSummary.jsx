@@ -79,7 +79,9 @@ export default function MarkerPopupSummary({
   const reportDateLabel = primaryEvent
     ? isNonEmpty(primaryEvent.publishDate)
       ? primaryEvent.publishDate
-      : 'Recorded Date'
+      : isNonEmpty(primaryEvent.times?.[0]?.timeExpression)
+        ? primaryEvent.times[0].timeExpression
+        : 'Recorded Date'
     : '';
 
   return (
