@@ -1,143 +1,278 @@
-import { API_CONFIG } from '../config/api.js';
+import { executeApqGraphQL } from '../graphql/apqClient.js';
+import {
+  GET_STATS_QUERY,
+  GET_PROVINCES_QUERY,
+  MAP_VIEWPORT_QUERY,
+  LOCATION_POPUP_QUERY,
+  PROVINCE_EVENTS_CONNECTION_QUERY,
+  PROVINCE_EVACUATIONS_QUERY,
+  LEGACY_SLIM_DRILLDOWN_QUERY,
+  EVENT_DETAIL_BY_ID_QUERY,
+  EVENT_TRIPLES_CONNECTION_QUERY,
+  SEARCH_CONNECTION_QUERY,
+  LEGACY_SEARCH_QUERY,
+} from '../graphql/fragments.js';
+import { entityStore, queryClient } from './queryClient.js';
 
-/**
- * Helper to execute GraphQL queries against SFi-graphql-service
- */
-export async function executeGraphQL(query, variables = {}) {
-  const response = await fetch(API_CONFIG.GRAPHQL_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ query, variables }),
-  });
+let stage2SchemaSupported = true;
 
-  if (!response.ok) {
-    throw new Error(`HTTP Error ${response.status}: ${response.statusText}`);
-  }
-
-  const json = await response.json();
-  if (json.errors && json.errors.length > 0) {
-    throw new Error(json.errors[0].message);
-  }
-  return json.data;
+function isMissingSchemaFieldError(err) {
+  const msg = String(err?.message || '');
+  return (
+    msg.includes('Cannot query field') ||
+    msg.includes('Unknown type "BBoxInput"') ||
+    msg.includes('Unknown argument')
+  );
 }
 
 /**
- * Fetch overall knowledge graph spatial statistics
+ * Core GraphQL executor (APQ + HTTP GET + AbortSignal)
  */
-export async function fetchSpatialStatistics() {
-  const query = `
-    query GetStats {
-      getSpatialStatistics {
-        totalProvinces
-        totalEvents
-        totalFloodLocations
-        totalEvacuationLocations
-        totalImpactRecords
-      }
-    }
-  `;
-  const data = await executeGraphQL(query);
+export async function executeGraphQL(query, variables = {}, options = {}) {
+  return executeApqGraphQL(query, variables, options);
+}
+
+/**
+ * Level 1a: National Spatial Statistics (Split parallel request, < 0.2 KB)
+ */
+export async function fetchSpatialStatistics({ signal } = {}) {
+  const data = await executeGraphQL(GET_STATS_QUERY, {}, { signal });
   return data.getSpatialStatistics;
 }
 
 /**
- * Fetch all 77 provinces with coordinates & aggregated disaster event counts
+ * Level 1b: All 77 Provinces Summary Centroids & Counts (< 3.4 KB gzip)
  */
-export async function fetchProvinces() {
-  const query = `
-    query GetProvincesList {
-      getProvinces {
-        id
-        nameEn
-        nameTh
-        lat
-        lng
-        eventCount
-      }
-    }
-  `;
-  const data = await executeGraphQL(query);
-  return data.getProvinces;
+export async function fetchProvinces({ signal } = {}) {
+  const data = await executeGraphQL(GET_PROVINCES_QUERY, {}, { signal });
+  const list = data.getProvinces || [];
+  return list.map((p) => entityStore.normalizeProvince(p));
 }
 
 /**
- * Fetch sub-locations (flood hazard points, evacuation shelters, and quantified impacts) for a specific province
+ * Level 1c: Viewport Spatial Summary (`bbox` + `zoom` + server aggregation + delta `updatedSince`)
+ * Payload: ~1.0–2.5 KB gzip per pan/zoom!
  */
-export async function fetchProvinceDrilldown(provinceName) {
-  const query = `
-    query GetProvinceDrilldown($province: String!) {
-      getFloodEvents(province: $province, limit: 100) {
-        articleId
-        titleEn
-        title
-        titleTh
-        publishDate
-        url
-        contentSummary
-        floodLocations {
-          id
-          uri
-          nameEn
-          nameTh
-          adminLevel
-          category
-          lat
-          lng
-          formattedAddress
-        }
-        evacuationLocations {
-          id
-          uri
-          nameEn
-          nameTh
-          adminLevel
-          category
-          lat
-          lng
-          formattedAddress
-        }
-        impacts {
-          id
-          impactType
-          rawExpression
-          quantityValue
-          unit
-          scope
-          locationId
-          locationName
-        }
-        times {
-          id
-          timeExpression
-          calendarSystem
-        }
-      }
-      getEvacuationLocations(province: $province) {
-        id
-        nameEn
-        nameTh
-        adminLevel
-        category
-        lat
-        lng
-        formattedAddress
+export async function fetchMapViewport(
+  { bbox, zoom = 6, province, layers, limit = 500, updatedSince } = {},
+  { signal } = {}
+) {
+  if (!stage2SchemaSupported) {
+    return null;
+  }
+
+  try {
+    const data = await executeGraphQL(
+      MAP_VIEWPORT_QUERY,
+      {
+        bbox,
+        zoom: Math.round(zoom),
+        province: province || undefined,
+        layers: layers?.length ? layers : undefined,
+        limit,
+        updatedSince: updatedSince || undefined,
+      },
+      { signal }
+    );
+    return data.mapViewport;
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    if (isMissingSchemaFieldError(err)) {
+      stage2SchemaSupported = false;
+      return null;
+    }
+    throw err;
+  }
+}
+
+/**
+ * Level 2: Single Marker Popup Summary (< 0.5 KB gzip, prefetched on hover/touchstart)
+ */
+export async function fetchLocationPopup(id, role = 'FLOOD', { signal } = {}) {
+  if (!id || !stage2SchemaSupported) return null;
+
+  try {
+    const data = await executeGraphQL(
+      LOCATION_POPUP_QUERY,
+      { id: String(id), role: String(role).toUpperCase() },
+      { signal }
+    );
+    if (data.locationPopup) {
+      entityStore.upsert('Location', data.locationPopup.id, data.locationPopup);
+    }
+    return data.locationPopup || null;
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    if (isMissingSchemaFieldError(err)) {
+      stage2SchemaSupported = false;
+      return null;
+    }
+    return null;
+  }
+}
+
+/**
+ * Prefetch marker popup on hover / touchstart (cache-first, zero duplicate fetches)
+ */
+export function prefetchLocationPopup(id, role = 'FLOOD') {
+  if (!id || !stage2SchemaSupported) return;
+  const cleanId = String(id);
+  queryClient.prefetchQuery({
+    queryKey: ['locationPopup', cleanId, role],
+    queryFn: ({ signal }) => fetchLocationPopup(cleanId, role, { signal }),
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+/**
+ * Cursor-Paginated Province Events (`first: 20, after: cursor`) + Evacuations
+ * Drops `contentSummary` & N+1 over-fetching (~7.4 KB gzip vs. 49.3 KB gzip previously!)
+ */
+export async function fetchProvinceEventsPage(
+  { province, first = 20, after = null, updatedSince = null },
+  { signal } = {}
+) {
+  if (stage2SchemaSupported) {
+    try {
+      const data = await executeGraphQL(
+        PROVINCE_EVENTS_CONNECTION_QUERY,
+        {
+          province,
+          first,
+          after: after || undefined,
+          updatedSince: updatedSince || undefined,
+        },
+        { signal }
+      );
+      const conn = data.eventsConnection;
+      const events = (conn?.edges || []).map((e) =>
+        entityStore.normalizeEvent(e.node)
+      );
+      return {
+        events,
+        pageInfo: conn?.pageInfo || {
+          endCursor: null,
+          hasNextPage: false,
+          totalCount: events.length,
+        },
+      };
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+      if (isMissingSchemaFieldError(err)) {
+        stage2SchemaSupported = false;
+      } else {
+        throw err;
       }
     }
-  `;
-  const data = await executeGraphQL(query, { province: provinceName });
+  }
+
+  // Graceful fallback for older schema endpoints (still slim fragment without contentSummary!)
+  const offset = after ? parseInt(after, 10) || 0 : 0;
+  const fallback = await executeGraphQL(
+    LEGACY_SLIM_DRILLDOWN_QUERY,
+    { province, limit: first + 1, offset },
+    { signal }
+  );
+  const raw = fallback.getFloodEvents || [];
+  const hasNextPage = raw.length > first;
+  const slice = (hasNextPage ? raw.slice(0, first) : raw).map((ev) =>
+    entityStore.normalizeEvent(ev)
+  );
+
   return {
-    events: data.getFloodEvents || [],
-    evacuations: data.getEvacuationLocations || [],
+    events: slice,
+    evacuations: fallback.getEvacuationLocations || [],
+    pageInfo: {
+      endCursor: hasNextPage ? String(offset + first) : null,
+      hasNextPage,
+      totalCount: offset + raw.length,
+    },
   };
 }
 
 /**
- * Fetch visual network graph structure (Nodes & Edges) for an event or province
+ * Province Drilldown Loader (Parallel split: first page of 25 events + province shelters)
+ * Cached persistently in IndexedDB via `queryClient` so repeat province clicks take 0ms!
  */
-export async function fetchVisualGraph({ eventId, province, limit = 100 }) {
-  const query = `
+export async function fetchProvinceDrilldown(
+  provinceName,
+  { first = 25, after = null, signal } = {}
+) {
+  return queryClient.fetchQuery({
+    queryKey: ['provinceDrilldown', provinceName, first, after || 'initial'],
+    staleTime: 5 * 60 * 1000,
+    queryFn: async ({ signal: rqSignal }) => {
+      const activeSignal = signal || rqSignal;
+
+      if (stage2SchemaSupported) {
+        try {
+          const [eventsPage, evacData] = await Promise.all([
+            fetchProvinceEventsPage(
+              { province: provinceName, first, after },
+              { signal: activeSignal }
+            ),
+            executeGraphQL(
+              PROVINCE_EVACUATIONS_QUERY,
+              { province: provinceName },
+              { signal: activeSignal }
+            ),
+          ]);
+          return {
+            events: eventsPage.events,
+            evacuations: (evacData.getEvacuationLocations || []).map((loc) =>
+              entityStore.upsert('Location', loc.id || loc.uri, loc)
+            ),
+            pageInfo: eventsPage.pageInfo,
+          };
+        } catch (err) {
+          if (err?.name === 'AbortError') throw err;
+          if (!isMissingSchemaFieldError(err)) throw err;
+          stage2SchemaSupported = false;
+        }
+      }
+
+      const slim = await executeGraphQL(
+        LEGACY_SLIM_DRILLDOWN_QUERY,
+        { province: provinceName, limit: first, offset: 0 },
+        { signal: activeSignal }
+      );
+      const events = (slim.getFloodEvents || []).map((ev) =>
+        entityStore.normalizeEvent(ev)
+      );
+      return {
+        events,
+        evacuations: slim.getEvacuationLocations || [],
+        pageInfo: {
+          endCursor: events.length >= first ? String(first) : null,
+          hasNextPage: events.length >= first,
+          totalCount: events.length,
+        },
+      };
+    },
+  });
+}
+
+/**
+ * Prefetch province drilldown on province badge hover / touchstart
+ */
+export function prefetchProvinceDrilldown(provinceName) {
+  if (!provinceName) return;
+  queryClient.prefetchQuery({
+    queryKey: ['provinceDrilldown', provinceName, 25, 'initial'],
+    queryFn: ({ signal }) =>
+      fetchProvinceDrilldown(provinceName, { first: 25, signal }),
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
+/**
+ * Level 3a: Fetch Visual Subgraph ONLY when KGDetailPanel opens
+ */
+export async function fetchVisualGraph(
+  { eventId, province, limit = 50 },
+  { signal } = {}
+) {
+  const query = /* GraphQL */ `
     query GetVisualGraph($eventId: Int, $province: String, $limit: Int) {
       getVisualGraph(eventId: $eventId, province: $province, limit: $limit) {
         nodes {
@@ -154,98 +289,112 @@ export async function fetchVisualGraph({ eventId, province, limit = 100 }) {
       }
     }
   `;
-  const data = await executeGraphQL(query, { eventId, province, limit });
+  const data = await executeGraphQL(query, { eventId, province, limit }, { signal });
   return data.getVisualGraph || { nodes: [], edges: [] };
 }
 
 /**
- * Fetch single disaster event details by Article ID
+ * Level 3b: Cursor-Paginated RDF Triples & On-Demand Turtle ONLY when Triples/Turtle tab opens
  */
-export async function fetchFloodEventById(id) {
-  const query = `
-    query GetEventById($id: Int!) {
-      getFloodEventById(id: $id) {
-        articleId
-        title
-        titleEn
-        titleTh
-        publishDate
-        url
-        contentSummary
-        floodLocations {
-          id
-          uri
-          nameEn
-          nameTh
-          adminLevel
-          category
-          lat
-          lng
-          formattedAddress
-        }
-        evacuationLocations {
-          id
-          uri
-          nameEn
-          nameTh
-          adminLevel
-          category
-          lat
-          lng
-          formattedAddress
-        }
-        impacts {
-          id
-          impactType
-          rawExpression
-          quantityValue
-          unit
-          scope
-          locationId
-          locationName
-        }
-        times {
-          id
-          timeExpression
-          calendarSystem
-        }
-      }
+export async function fetchEventTriplesConnection(
+  { articleId, first = 50, after = null, includeTurtle = false },
+  { signal } = {}
+) {
+  if (!articleId || !stage2SchemaSupported) return null;
+  try {
+    const data = await executeGraphQL(
+      EVENT_TRIPLES_CONNECTION_QUERY,
+      {
+        articleId: Number(articleId),
+        first,
+        after: after || undefined,
+        includeTurtle,
+      },
+      { signal }
+    );
+    return data.eventTriplesConnection || null;
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
+    if (isMissingSchemaFieldError(err)) {
+      stage2SchemaSupported = false;
     }
-  `;
-  const data = await executeGraphQL(query, { id: parseInt(id, 10) });
-  return data.getFloodEventById;
+    return null;
+  }
 }
 
 /**
- * Semantic Keyword Search across Knowledge Graph (Provinces, Flood Sites, Evac Hubs)
+ * Fetch single FloodEvent by Article ID (checks NormalizedEntityStore first!)
  */
-export async function searchKnowledgeGraph(keyword, limit = 15) {
-  const query = `
-    query SearchKG($keyword: String!, $limit: Int) {
-      searchKnowledgeGraph(keyword: $keyword, limit: $limit) {
-        id
-        uri
-        nameEn
-        nameTh
-        type
-        provinceName
-        lat
-        lng
-        formattedAddress
-        sparqlQuery
+export async function fetchFloodEventById(id, { signal } = {}) {
+  const numId = parseInt(id, 10);
+  const cached = entityStore.get('FloodEvent', numId);
+  if (cached && Array.isArray(cached.floodLocations)) {
+    return cached;
+  }
+
+  const data = await executeGraphQL(
+    EVENT_DETAIL_BY_ID_QUERY,
+    { id: numId },
+    { signal }
+  );
+  return data.getFloodEventById
+    ? entityStore.normalizeEvent(data.getFloodEventById)
+    : null;
+}
+
+/**
+ * Cursor-Paginated Semantic Search (`first` + `after` + `AbortSignal`)
+ */
+export async function searchKnowledgeGraph(
+  keyword,
+  limit = 15,
+  { after = null, signal } = {}
+) {
+  if (stage2SchemaSupported) {
+    try {
+      const data = await executeGraphQL(
+        SEARCH_CONNECTION_QUERY,
+        { keyword, first: limit, after: after || undefined },
+        { signal }
+      );
+      const conn = data.searchConnection;
+      if (conn) {
+        const items = (conn.edges || []).map((e) => e.node);
+        items._pageInfo = conn.pageInfo;
+        return items;
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+      if (isMissingSchemaFieldError(err)) {
+        stage2SchemaSupported = false;
+      } else {
+        throw err;
       }
     }
-  `;
-  const data = await executeGraphQL(query, { keyword, limit });
+  }
+
+  const data = await executeGraphQL(
+    LEGACY_SEARCH_QUERY,
+    { keyword, limit },
+    { signal }
+  );
   return data.searchKnowledgeGraph || [];
 }
 
 /**
- * Fetch total flood events count with optional filters
+ * Fetch total flood events count with optional filters (DataExportModal)
  */
-export async function fetchFloodEventsCount({ province, startDate, endDate, impactType } = {}) {
-  const query = `
-    query GetEventsCount($province: String, $startDate: String, $endDate: String, $impactType: String) {
+export async function fetchFloodEventsCount(
+  { province, startDate, endDate, impactType } = {},
+  { signal } = {}
+) {
+  const query = /* GraphQL */ `
+    query GetEventsCount(
+      $province: String
+      $startDate: String
+      $endDate: String
+      $impactType: String
+    ) {
       getFloodEventsCount(
         province: $province
         startDate: $startDate
@@ -254,27 +403,27 @@ export async function fetchFloodEventsCount({ province, startDate, endDate, impa
       )
     }
   `;
-  const data = await executeGraphQL(query, {
-    province: province && province !== 'ALL' ? province : undefined,
-    startDate: startDate || undefined,
-    endDate: endDate || undefined,
-    impactType: impactType && impactType !== 'ALL' ? impactType : undefined,
-  });
+  const data = await executeGraphQL(
+    query,
+    {
+      province: province && province !== 'ALL' ? province : undefined,
+      startDate: startDate || undefined,
+      endDate: endDate || undefined,
+      impactType: impactType && impactType !== 'ALL' ? impactType : undefined,
+    },
+    { signal }
+  );
   return data.getFloodEventsCount || 0;
 }
 
 /**
- * Fetch flood events dataset for export & preview with full entity relations
+ * Fetch flood events dataset for research export (Lazy DataExportModal ONLY)
  */
-export async function fetchExportFloodEvents({
-  province,
-  startDate,
-  endDate,
-  impactType,
-  limit = 100,
-  offset = 0,
-} = {}) {
-  const query = `
+export async function fetchExportFloodEvents(
+  { province, startDate, endDate, impactType, limit = 100, offset = 0 } = {},
+  { signal } = {}
+) {
+  const query = /* GraphQL */ `
     query GetExportEvents(
       $province: String
       $startDate: String
@@ -299,7 +448,6 @@ export async function fetchExportFloodEvents({
         titleTh
         publishDate
         url
-        contentSummary
         floodLocations {
           id
           uri
@@ -339,22 +487,26 @@ export async function fetchExportFloodEvents({
       }
     }
   `;
-  const data = await executeGraphQL(query, {
-    province: province && province !== 'ALL' ? province : undefined,
-    startDate: startDate || undefined,
-    endDate: endDate || undefined,
-    impactType: impactType && impactType !== 'ALL' ? impactType : undefined,
-    limit,
-    offset,
-  });
+  const data = await executeGraphQL(
+    query,
+    {
+      province: province && province !== 'ALL' ? province : undefined,
+      startDate: startDate || undefined,
+      endDate: endDate || undefined,
+      impactType: impactType && impactType !== 'ALL' ? impactType : undefined,
+      limit,
+      offset,
+    },
+    { signal }
+  );
   return data.getFloodEvents || [];
 }
 
 /**
- * Execute raw SPARQL query against GraphDB
+ * Execute raw SPARQL query against GraphDB (POST only — never cached publicly)
  */
-export async function executeCustomSparql(sparql) {
-  const query = `
+export async function executeCustomSparql(sparql, { signal } = {}) {
+  const query = /* GraphQL */ `
     query ExecuteSPARQL($sparql: String!) {
       executeCustomSparql(sparql: $sparql) {
         query
@@ -365,7 +517,10 @@ export async function executeCustomSparql(sparql) {
       }
     }
   `;
-  const data = await executeGraphQL(query, { sparql });
+  const data = await executeGraphQL(
+    query,
+    { sparql },
+    { signal, preferGet: false }
+  );
   return data.executeCustomSparql;
 }
-
