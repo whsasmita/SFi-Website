@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useDeferredValue } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { FiSearch, FiX, FiArrowLeft, FiLoader } from 'react-icons/fi';
 import Badge from '../atoms/Badge.jsx';
 import { searchKnowledgeGraph } from '../../services/api.js';
@@ -13,28 +14,119 @@ const SUGGESTED_ENTITIES = [
   'Nan',
 ];
 
+function VirtualizedSearchList({
+  results,
+  activeIndex,
+  onSelect,
+  getEntityBadge,
+  hasNextPage,
+  loadingMore,
+  onLoadMore,
+}) {
+  const scrollRef = useRef(null);
+
+  const virtualizer = useVirtualizer({
+    count: results.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => 58,
+    overscan: 5,
+  });
+
+  return (
+    <div
+      ref={scrollRef}
+      className="dropdown-items-list"
+      style={{ maxHeight: '300px', overflowY: 'auto' }}
+    >
+      <div
+        style={{
+          height: `${virtualizer.getTotalSize()}px`,
+          width: '100%',
+          position: 'relative',
+        }}
+      >
+        {virtualizer.getVirtualItems().map((vRow) => {
+          const item = results[vRow.index];
+          return (
+            <div
+              key={`${item.id}-${vRow.index}`}
+              data-index={vRow.index}
+              ref={virtualizer.measureElement}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                transform: `translate3d(0, ${vRow.start}px, 0)`,
+              }}
+            >
+              <button
+                type="button"
+                role="option"
+                aria-selected={activeIndex === vRow.index}
+                className={`sifi-search-result-btn ${
+                  activeIndex === vRow.index ? 'is-focused' : ''
+                }`}
+                onClick={() => onSelect(item)}
+              >
+                <div className="result-main-info">
+                  <div className="result-title-row">
+                    <span className="result-name-en">{item.nameEn}</span>
+                    {item.nameTh && (
+                      <span className="result-name-th">{item.nameTh}</span>
+                    )}
+                  </div>
+                  <div className="result-sub-info">
+                    {item.provinceName && <span>in {item.provinceName}</span>}
+                    {item.lat != null && item.lng != null && (
+                      <span className="result-coords">
+                        [{item.lat.toFixed(3)}, {item.lng.toFixed(3)}]
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="result-badge-col">
+                  {getEntityBadge(item.type)}
+                </div>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {hasNextPage && onLoadMore && (
+        <button
+          type="button"
+          className="sifi-search-result-btn"
+          style={{ justifyContent: 'center', fontWeight: 600 }}
+          onClick={onLoadMore}
+          disabled={loadingMore}
+        >
+          {loadingMore ? 'Loading more...' : 'Load more matches'}
+        </button>
+      )}
+    </div>
+  );
+}
+
 /**
  * SearchBox Component
- * Connects directly to SPARQL Semantic Search on GraphDB without altering query logic.
- * - Desktop / Tablet: Inline glass search input in the floating header.
- * - Mobile (< 640px): Compact 44x44px icon button that expands into a full-width search bar.
- *
- * @param {Object} props
- * @param {Function} props.onSelectEntity
- * @param {boolean} [props.externalExpanded]
- * @param {Function} [props.onExpandedChange]
- * @param {React.RefObject} [props.inputRef]
+ * Uses `useDeferredValue`, `AbortController`, Relay cursor pagination, and `@tanstack/react-virtual`.
  */
 export default function SearchBox({
   onSelectEntity,
+  initialKeyword = '',
   externalExpanded,
   onExpandedChange,
   inputRef: externalInputRef,
 }) {
   const { isMobile } = useBreakpoint();
-  const [keyword, setKeyword] = useState('');
+  const [keyword, setKeyword] = useState(initialKeyword || '');
+  const deferredKeyword = useDeferredValue(keyword);
   const [results, setResults] = useState([]);
+  const [pageInfo, setPageInfo] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [internalMobileExpanded, setInternalMobileExpanded] = useState(false);
@@ -51,7 +143,6 @@ export default function SearchBox({
   const localInputRef = useRef(null);
   const mergedInputRef = externalInputRef || localInputRef;
 
-  // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -65,7 +156,6 @@ export default function SearchBox({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isMobile, keyword]);
 
-  // Auto-focus input when mobile search expands
   useEffect(() => {
     if (isMobile && isMobileExpanded) {
       requestAnimationFrame(() => {
@@ -75,35 +165,68 @@ export default function SearchBox({
     }
   }, [isMobile, isMobileExpanded]);
 
-  // Debounced SPARQL Search (unchanged query logic)
+  // Debounced SPARQL Search with AbortController cancellation
   useEffect(() => {
-    if (!keyword.trim() || keyword.trim().length < 2) {
+    const trimmed = deferredKeyword.trim();
+    if (!trimmed || trimmed.length < 2) {
       setResults([]);
+      setPageInfo(null);
       setActiveIndex(-1);
       setLoading(false);
       return undefined;
     }
 
+    const abortCtrl = new AbortController();
     setLoading(true);
     const handler = setTimeout(async () => {
       try {
-        const data = await searchKnowledgeGraph(keyword.trim(), 10);
-        setResults(data);
-        setActiveIndex(-1);
-        setIsOpen(true);
+        const data = await searchKnowledgeGraph(trimmed, 15, {
+          signal: abortCtrl.signal,
+        });
+        if (!abortCtrl.signal.aborted) {
+          setResults(data);
+          setPageInfo(data._pageInfo || null);
+          setActiveIndex(-1);
+          setIsOpen(true);
+        }
       } catch (err) {
-        console.error('SPARQL Search Error:', err);
+        if (err?.name !== 'AbortError') {
+          console.error('SPARQL Search Error:', err);
+        }
       } finally {
-        setLoading(false);
+        if (!abortCtrl.signal.aborted) {
+          setLoading(false);
+        }
       }
     }, 280);
 
-    return () => clearTimeout(handler);
-  }, [keyword]);
+    return () => {
+      clearTimeout(handler);
+      abortCtrl.abort();
+    };
+  }, [deferredKeyword]);
+
+  const handleLoadMore = async () => {
+    const trimmed = deferredKeyword.trim();
+    if (!trimmed || !pageInfo?.hasNextPage || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const more = await searchKnowledgeGraph(trimmed, 15, {
+        after: pageInfo.endCursor,
+      });
+      setResults((prev) => [...prev, ...more]);
+      setPageInfo(more._pageInfo || null);
+    } catch (err) {
+      console.warn('Load more search failed:', err);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const handleClear = () => {
     setKeyword('');
     setResults([]);
+    setPageInfo(null);
     setActiveIndex(-1);
     mergedInputRef.current?.focus();
   };
@@ -147,7 +270,6 @@ export default function SearchBox({
     }
   };
 
-  // Mobile collapsed icon button
   if (isMobile && !isMobileExpanded) {
     return (
       <button
@@ -163,8 +285,10 @@ export default function SearchBox({
   }
 
   return (
-    <div
-      className={`sifi-search-box ${isMobile && isMobileExpanded ? 'mobile-expanded' : ''}`}
+    <search
+      className={`sifi-search-box ${
+        isMobile && isMobileExpanded ? 'mobile-expanded' : ''
+      }`}
       ref={containerRef}
     >
       <div className="sifi-search-input-wrap">
@@ -181,7 +305,11 @@ export default function SearchBox({
             <FiArrowLeft size={18} />
           </button>
         ) : (
-          <FiSearch className="sifi-search-leading-icon" size={16} aria-hidden="true" />
+          <FiSearch
+            className="sifi-search-leading-icon"
+            size={16}
+            aria-hidden="true"
+          />
         )}
 
         <input
@@ -228,37 +356,20 @@ export default function SearchBox({
           {results.length > 0 ? (
             <>
               <div className="dropdown-header">
-                <span>Knowledge Graph Matches ({results.length})</span>
+                <span>
+                  Knowledge Graph Matches ({pageInfo?.totalCount || results.length})
+                </span>
                 <span className="dropdown-meta">SPARQL Index</span>
               </div>
-              <div className="dropdown-items-list">
-                {results.map((item, idx) => (
-                  <button
-                    key={`${item.id}-${idx}`}
-                    type="button"
-                    role="option"
-                    aria-selected={activeIndex === idx}
-                    className={`sifi-search-result-btn ${activeIndex === idx ? 'is-focused' : ''}`}
-                    onClick={() => handleSelect(item)}
-                  >
-                    <div className="result-main-info">
-                      <div className="result-title-row">
-                        <span className="result-name-en">{item.nameEn}</span>
-                        {item.nameTh && <span className="result-name-th">{item.nameTh}</span>}
-                      </div>
-                      <div className="result-sub-info">
-                        {item.provinceName && <span>in {item.provinceName}</span>}
-                        {item.lat != null && item.lng != null && (
-                          <span className="result-coords">
-                            [{item.lat.toFixed(3)}, {item.lng.toFixed(3)}]
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <div className="result-badge-col">{getEntityBadge(item.type)}</div>
-                  </button>
-                ))}
-              </div>
+              <VirtualizedSearchList
+                results={results}
+                activeIndex={activeIndex}
+                onSelect={handleSelect}
+                getEntityBadge={getEntityBadge}
+                hasNextPage={Boolean(pageInfo?.hasNextPage)}
+                loadingMore={loadingMore}
+                onLoadMore={handleLoadMore}
+              />
             </>
           ) : (
             <div className="dropdown-presets-box">
@@ -281,6 +392,6 @@ export default function SearchBox({
           )}
         </div>
       )}
-    </div>
+    </search>
   );
 }

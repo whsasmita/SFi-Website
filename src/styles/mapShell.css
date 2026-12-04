@@ -640,7 +640,7 @@
   overscroll-behavior: contain;
 }
 
-/* Mobile (< 640px): Draggable 3-Snap Bottom Sheet (15% / 50% / 90%) */
+/* Mobile (< 640px): Draggable 3-Snap Bottom Sheet (GPU translate3d composited) */
 .sifi-bottom-sheet {
   position: fixed;
   left: 0;
@@ -649,15 +649,14 @@
   z-index: 960;
   display: flex;
   flex-direction: column;
-  background: var(--sifi-glass-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: var(--sifi-surface);
   border-top: 1px solid var(--sifi-glass-border);
   border-top-left-radius: 18px;
   border-top-right-radius: 18px;
-  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.16);
   padding-bottom: var(--safe-bottom);
   overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .sifi-sheet-drag-zone {
@@ -1688,4 +1687,352 @@
   .export-filters-grid {
     grid-template-columns: 1fr !important;
   }
+}
+
+
+/* ==========================================================================
+   13. Semantic HTML Resets, Crawlable SEO Index Footer, & 404 Page
+   ========================================================================== */
+.sifi-header-brand {
+  text-decoration: none;
+}
+
+.sifi-brand-title {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.sifi-crumb-chip {
+  text-decoration: none;
+}
+
+.sifi-mp-report-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sifi-mp-report-title-link:hover {
+  text-decoration: underline;
+  color: var(--mp-accent, #0284c7);
+}
+
+.sifi-kg-prov-link {
+  text-decoration: none;
+  color: var(--sifi-accent) !important;
+  border-color: var(--sifi-accent) !important;
+}
+
+/* Collapsible Semantic Index Footer (Visible, Accessible, Non-Cloaked) */
+.sifi-seo-footer {
+  position: absolute;
+  left: calc(8px + var(--safe-left));
+  bottom: calc(36px + var(--safe-bottom));
+  z-index: 830;
+  max-width: min(92vw, 540px);
+}
+
+.sifi-seo-details {
+  background: var(--sifi-glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--sifi-glass-border);
+  border-radius: 10px;
+  box-shadow: var(--sifi-shadow-sm);
+  color: var(--sifi-text);
+  overflow: hidden;
+}
+
+.sifi-seo-summary-btn {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sifi-text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sifi-seo-details[open] {
+  background: var(--sifi-glass-strong);
+  box-shadow: var(--sifi-shadow-lg);
+}
+
+.sifi-seo-drawer-body {
+  padding: 12px 14px;
+  border-top: 1px solid var(--sifi-glass-border);
+  max-height: min(55dvh, 380px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sifi-seo-intro h2,
+.sifi-seo-events-links h3,
+.sifi-seo-prov-nav h3 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sifi-text);
+}
+
+.sifi-seo-intro p {
+  margin: 0 0 8px;
+  color: var(--sifi-text-secondary);
+}
+
+.sifi-seo-stats-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+.sifi-seo-stats-dl > div {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--sifi-surface-subtle);
+  border: 1px solid var(--sifi-glass-border);
+}
+
+.sifi-seo-stats-dl dt {
+  font-size: 11px;
+  color: var(--sifi-text-muted);
+}
+
+.sifi-seo-stats-dl dd {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sifi-accent);
+}
+
+.sifi-seo-prov-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 4px 10px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+.sifi-seo-prov-grid a,
+.sifi-seo-link-list a {
+  color: var(--sifi-accent);
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.sifi-seo-prov-grid a:hover,
+.sifi-seo-link-list a:hover {
+  text-decoration: underline;
+}
+
+.sifi-seo-link-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 639px) {
+  .sifi-seo-footer {
+    bottom: calc(58px + var(--safe-bottom));
+  }
+  .sifi-seo-summary-btn {
+    max-width: 195px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* 404 Not Found Page */
+.sifi-notfound-shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+}
+
+.sifi-notfound-card {
+  width: 100%;
+  max-width: 580px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.sifi-notfound-code {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sifi-notfound-card h1 {
+  margin: 14px 0 10px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.sifi-notfound-card p {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.sifi-notfound-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.sifi-notfound-primary-btn:hover {
+  background: #0369a1;
+}
+
+.sifi-notfound-links {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid #334155;
+}
+
+.sifi-notfound-links h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sifi-notfound-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.sifi-notfound-links a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   14. Mobile & Lite-Mode GPU Optimization (No Heavy Blur/Shadows over Map)
+   ========================================================================== */
+@media (max-width: 639px) {
+  .sifi-glass-header,
+  .sifi-search-dropdown,
+  .sifi-crumb-chip,
+  .sifi-crumb-action-chip,
+  .sifi-fab-group,
+  .sifi-floating-panel,
+  .sifi-bottom-sheet,
+  .sifi-kg-panel,
+  .sifi-kg-backdrop,
+  .sifi-coord-bar,
+  .sifi-seo-details,
+  .sifi-map-shell .leaflet-control-scale-line,
+  .sifi-map-shell .leaflet-control-attribution {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .sifi-glass-header,
+  .sifi-fab-group,
+  .sifi-crumb-chip,
+  .sifi-crumb-action-chip,
+  .sifi-coord-bar,
+  .sifi-seo-details {
+    background: var(--sifi-glass-strong);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  }
+
+  .sifi-search-dropdown,
+  .sifi-kg-panel,
+  .sifi-bottom-sheet {
+    background: var(--sifi-surface);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  }
+
+  .sifi-crumb-sep {
+    filter: none;
+  }
+}
+
+.is-lite-mode .sifi-glass-header,
+.is-lite-mode .sifi-search-dropdown,
+.is-lite-mode .sifi-crumb-chip,
+.is-lite-mode .sifi-fab-group,
+.is-lite-mode .sifi-floating-panel,
+.is-lite-mode .sifi-bottom-sheet,
+.is-lite-mode .sifi-kg-panel,
+.is-lite-mode .sifi-coord-bar,
+.is-lite-mode .sifi-seo-details {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--sifi-surface);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.prov-event-card,
+.child-loc-item,
+.district-group-card,
+.sifi-prov-dir-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sifi-bottom-sheet,
+  .sifi-fab-btn,
+  .sifi-header-icon-btn,
+  .sifi-layer-switch-card,
+  .sifi-toggle-track,
+  .sifi-toggle-thumb,
+  .spin-icon {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+.sifi-notfound-links a:hover {
+  text-decoration: underline;
+}
+
+.sifi-notfound-meta {
+  margin-top: 14px !important;
+  font-size: 12.5px !important;
+  color: #94a3b8 !important;
 }

@@ -1,33 +1,22 @@
 import React, { useState, useEffect, useRef, useId } from 'react';
-import { FiX, FiChevronDown, FiChevronUp, FiMinus } from 'react-icons/fi';
+import { FiX, FiChevronDown, FiMinus } from 'react-icons/fi';
 import { useBreakpoint } from '../../hooks/useBreakpoint.js';
 
-const SNAP_HEIGHTS = {
-  peek: 18, // ~15-18% header + quick peek
-  half: 52, // ~50% viewport
-  full: 90, // 90% viewport
+const SNAP_VISIBLE_VH = {
+  peek: 18, // 18% visible
+  half: 52, // 52% visible
+  full: 90, // 90% visible (max sheet height)
 };
 
+const SHEET_MAX_VH = 90;
 const SNAP_ORDER = ['peek', 'half', 'full'];
 
 /**
- * ResponsivePanel Component
- * - Mobile (< 640px): Draggable Bottom Sheet with 3 snap points (peek 15% / half 50% / full 90%)
- * - Tablet (640–1024px): Floating side card (340px width), collapsible
- * - Desktop (> 1024px): Floating side card (configurable width), collapsible
- *
- * @param {Object} props
- * @param {string} props.id - DOM id for aria-controls binding
- * @param {boolean} props.isOpen
- * @param {Function} props.onClose
- * @param {string} props.title
- * @param {string} [props.subtitle]
- * @param {React.ReactNode} [props.icon]
- * @param {'left' | 'right'} [props.anchor='left'] - Desktop/tablet horizontal anchor
- * @param {'default' | 'compact'} [props.size='default'] - Desktop width preset
- * @param {'peek' | 'half' | 'full'} [props.initialSnap='half'] - Initial mobile snap point
- * @param {React.ReactNode} [props.headerActions]
- * @param {React.ReactNode} props.children
+ * ResponsivePanel Component (GPU `translate3d` Composited on Mobile)
+ * - Mobile (< 640px): Fixed `90dvh` Bottom Sheet positioned exclusively via
+ *   `transform: translate3d(0, y, 0)` (zero `height` layout thrashing during drag;
+ *   `will-change: transform` applied ONLY while dragging).
+ * - Tablet / Desktop: Collapsible floating card.
  */
 export default function ResponsivePanel({
   id,
@@ -45,23 +34,24 @@ export default function ResponsivePanel({
   const { isMobile } = useBreakpoint();
   const titleId = useId();
   const [snap, setSnap] = useState(initialSnap);
-  const [dragOffsetPx, setDragOffsetPx] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
 
-  const dragStartYRef = useRef(0);
   const sheetRef = useRef(null);
+  const dragStateRef = useRef({
+    active: false,
+    startY: 0,
+    baseOffsetPx: 0,
+    latestDeltaY: 0,
+    rafId: null,
+  });
 
-  // Reset snap & collapsed state when reopened
   useEffect(() => {
     if (isOpen) {
       setSnap(initialSnap);
       setIsCollapsed(false);
-      setDragOffsetPx(0);
     }
   }, [isOpen, initialSnap]);
 
-  // Escape key dismissal
   useEffect(() => {
     if (!isOpen) return undefined;
     function handleKeyDown(e) {
@@ -75,49 +65,88 @@ export default function ResponsivePanel({
 
   if (!isOpen) return null;
 
-  // --- Mobile Draggable Bottom Sheet ---
+  // --- Mobile GPU-Composited Draggable Bottom Sheet ---
   if (isMobile) {
-    const baseVh = SNAP_HEIGHTS[snap] || 52;
+    const visibleVh = SNAP_VISIBLE_VH[snap] || 52;
+    const restingOffsetVh = SHEET_MAX_VH - visibleVh; // 0dvh at 'full', 38dvh at 'half', 72dvh at 'peek'
 
     const handlePointerDown = (e) => {
       if (e.target.closest('button, a, input, select, textarea')) return;
-      setIsDragging(true);
-      dragStartYRef.current = e.clientY;
+      const sheetEl = sheetRef.current;
+      if (!sheetEl) return;
+
+      const vhPx = window.innerHeight || 700;
+      const baseOffsetPx = (restingOffsetVh / 100) * vhPx;
+
+      dragStateRef.current = {
+        active: true,
+        startY: e.clientY,
+        baseOffsetPx,
+        latestDeltaY: 0,
+        rafId: null,
+      };
+
+      sheetEl.style.willChange = 'transform';
+      sheetEl.style.transition = 'none';
       e.currentTarget.setPointerCapture?.(e.pointerId);
     };
 
     const handlePointerMove = (e) => {
-      if (!isDragging) return;
-      const deltaY = e.clientY - dragStartYRef.current;
-      setDragOffsetPx(deltaY);
+      const st = dragStateRef.current;
+      if (!st.active) return;
+      st.latestDeltaY = e.clientY - st.startY;
+
+      if (st.rafId === null) {
+        st.rafId = requestAnimationFrame(() => {
+          st.rafId = null;
+          const sheetEl = sheetRef.current;
+          if (!sheetEl || !st.active) return;
+          const nextY = Math.max(0, st.baseOffsetPx + st.latestDeltaY);
+          sheetEl.style.transform = `translate3d(0, ${nextY.toFixed(1)}px, 0)`;
+        });
+      }
     };
 
     const handlePointerUp = (e) => {
-      if (!isDragging) return;
-      setIsDragging(false);
+      const st = dragStateRef.current;
+      if (!st.active) return;
+      st.active = false;
+      if (st.rafId !== null) {
+        cancelAnimationFrame(st.rafId);
+        st.rafId = null;
+      }
       e.currentTarget.releasePointerCapture?.(e.pointerId);
 
-      const vhPx = window.innerHeight || 700;
-      const currentHeightPct = baseVh - (dragOffsetPx / vhPx) * 100;
-      setDragOffsetPx(0);
+      const sheetEl = sheetRef.current;
+      if (sheetEl) {
+        sheetEl.style.willChange = 'auto';
+        sheetEl.style.transition = '';
+      }
 
-      // Dismiss if dragged way down below 10%
-      if (currentHeightPct < 10) {
+      const vhPx = window.innerHeight || 700;
+      const finalOffsetPx = Math.max(0, st.baseOffsetPx + st.latestDeltaY);
+      const currentVisibleVh = SHEET_MAX_VH - (finalOffsetPx / vhPx) * 100;
+
+      if (currentVisibleVh < 10) {
         onClose?.();
         return;
       }
 
-      // Snap to nearest point (15%, 50%, 90%)
       let closest = 'half';
       let minDiff = Infinity;
       SNAP_ORDER.forEach((sp) => {
-        const diff = Math.abs(currentHeightPct - SNAP_HEIGHTS[sp]);
+        const diff = Math.abs(currentVisibleVh - SNAP_VISIBLE_VH[sp]);
         if (diff < minDiff) {
           minDiff = diff;
           closest = sp;
         }
       });
-      setSnap(closest);
+
+      if (closest === snap && sheetEl) {
+        sheetEl.style.transform = `translate3d(0, ${restingOffsetVh}dvh, 0)`;
+      } else {
+        setSnap(closest);
+      }
     };
 
     const cycleSnap = () => {
@@ -125,11 +154,9 @@ export default function ResponsivePanel({
       setSnap(SNAP_ORDER[nextIdx]);
     };
 
-    const dynamicStyle = {
-      height: isDragging
-        ? `clamp(12dvh, calc(${baseVh}dvh - ${dragOffsetPx}px), 94dvh)`
-        : `${baseVh}dvh`,
-      transition: isDragging ? 'none' : 'height 0.24s cubic-bezier(0.2, 0.9, 0.3, 1)',
+    const sheetStyle = {
+      height: `${SHEET_MAX_VH}dvh`,
+      transform: `translate3d(0, ${restingOffsetVh}dvh, 0)`,
     };
 
     return (
@@ -137,11 +164,10 @@ export default function ResponsivePanel({
         id={id}
         ref={sheetRef}
         className={`sifi-bottom-sheet snap-${snap}`}
-        style={dynamicStyle}
+        style={sheetStyle}
         role="region"
         aria-labelledby={titleId}
       >
-        {/* Drag Handle Area */}
         <div
           className="sifi-sheet-drag-zone"
           onPointerDown={handlePointerDown}
@@ -170,7 +196,6 @@ export default function ResponsivePanel({
             </div>
 
             <div className="sifi-panel-header-btns">
-              {/* Quick Snap Pills */}
               <div className="sifi-snap-pills" role="group" aria-label="Sheet height">
                 {SNAP_ORDER.map((sp) => (
                   <button
@@ -199,17 +224,24 @@ export default function ResponsivePanel({
         </div>
 
         {snap !== 'peek' && (
-          <div className="sifi-sheet-content">{children}</div>
+          <div
+            className="sifi-sheet-content"
+            style={{ maxHeight: `calc(${visibleVh}dvh - 76px)` }}
+          >
+            {children}
+          </div>
         )}
       </section>
     );
   }
 
-  // --- Tablet (640–1024px) & Desktop (> 1024px) Floating Card ---
+  // --- Tablet & Desktop Floating Card ---
   return (
     <aside
       id={id}
-      className={`sifi-floating-panel anchor-${anchor} size-${size} ${isCollapsed ? 'is-collapsed' : ''}`}
+      className={`sifi-floating-panel anchor-${anchor} size-${size} ${
+        isCollapsed ? 'is-collapsed' : ''
+      }`}
       role="region"
       aria-labelledby={titleId}
     >
@@ -250,9 +282,7 @@ export default function ResponsivePanel({
         </div>
       </div>
 
-      {!isCollapsed && (
-        <div className="sifi-floating-panel-body">{children}</div>
-      )}
+      {!isCollapsed && <div className="sifi-floating-panel-body">{children}</div>}
     </aside>
   );
 }

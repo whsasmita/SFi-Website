@@ -1,15 +1,76 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef, useDeferredValue } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import { FiBarChart2, FiMapPin, FiChevronRight } from 'react-icons/fi';
+import '../../styles/lazyPanels.css';
 import ResponsivePanel from '../molecules/ResponsivePanel.jsx';
 import MetricCard from '../molecules/MetricCard.jsx';
 import ProvinceDetailCard from '../molecules/ProvinceDetailCard.jsx';
 import { isLocationInProvince } from '../../utils/spatialFilter.js';
 
+function VirtualizedProvinceDirectory({ provinces, onProvinceSelect }) {
+  const parentRef = useRef(null);
+
+  const virtualizer = useVirtualizer({
+    count: provinces.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 52,
+    overscan: 6,
+  });
+
+  return (
+    <div
+      ref={parentRef}
+      className="sifi-prov-directory-list"
+      style={{ maxHeight: '320px', overflowY: 'auto' }}
+    >
+      <div
+        style={{
+          height: `${virtualizer.getTotalSize()}px`,
+          width: '100%',
+          position: 'relative',
+        }}
+      >
+        {virtualizer.getVirtualItems().map((vRow) => {
+          const prov = provinces[vRow.index];
+          return (
+            <div
+              key={prov.id || prov.nameEn}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                transform: `translate3d(0, ${vRow.start}px, 0)`,
+                paddingBottom: '6px',
+              }}
+            >
+              <button
+                type="button"
+                className="sifi-prov-dir-item"
+                onClick={() => onProvinceSelect?.(prov)}
+              >
+                <div className="sifi-prov-dir-names">
+                  <strong>{prov.nameEn.replace(/\s+Province/i, '')}</strong>
+                  {prov.nameTh && <span>{prov.nameTh}</span>}
+                </div>
+                <div className="sifi-prov-dir-meta">
+                  <span className="sifi-prov-dir-count">
+                    {prov.eventCount || 0} events
+                  </span>
+                  <FiChevronRight size={15} />
+                </div>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /**
  * InspectorSheet Component
- * Floating / Draggable Bottom-Sheet Inspector for National & Province Knowledge Graph
- * metrics, hierarchical district breakdown, and disaster event list.
- * Preserves 100% of existing spatial metrics & drilldown logic.
+ * Code-split CSS (`lazyPanels.css`) + virtualized province directory + cursor pagination forwarding.
  */
 export default function InspectorSheet({
   isOpen,
@@ -24,12 +85,14 @@ export default function InspectorSheet({
   onResetView,
   onOpenEventKg,
   onFocusLocation,
+  onLoadMoreEvents,
+  loadingMoreEvents = false,
 }) {
   const [provQuery, setProvQuery] = useState('');
+  const deferredProvQuery = useDeferredValue(provQuery);
   const events = drilldownData?.events || [];
   const evacuations = drilldownData?.evacuations || [];
 
-  // Dynamic calculations for selected province (Strict in-province spatial filter)
   const provMetrics = useMemo(() => {
     if (!selectedProvince) return null;
 
@@ -52,15 +115,15 @@ export default function InspectorSheet({
     );
 
     return {
-      eventsCount: events.length,
+      eventsCount: drilldownData?.pageInfo?.totalCount || events.length,
       floodSitesCount: floodLocSet.size,
       evacHubsCount: inProvEvacs.length,
       impactsCount: totalImpacts,
     };
-  }, [selectedProvince, events, evacuations]);
+  }, [selectedProvince, events, evacuations, drilldownData?.pageInfo?.totalCount]);
 
   const sortedProvinces = useMemo(() => {
-    const q = provQuery.trim().toLowerCase();
+    const q = deferredProvQuery.trim().toLowerCase();
     return [...provinces]
       .filter((p) => {
         if (!q) return true;
@@ -70,7 +133,7 @@ export default function InspectorSheet({
         );
       })
       .sort((a, b) => (b.eventCount || 0) - (a.eventCount || 0));
-  }, [provinces, provQuery]);
+  }, [provinces, deferredProvQuery]);
 
   const panelTitle = selectedProvince
     ? `${selectedProvince.nameEn.replace(/\s+Province/i, '')} Inspector`
@@ -93,7 +156,6 @@ export default function InspectorSheet({
       initialSnap="half"
     >
       <div className="sifi-inspector-content">
-        {/* 1. Dynamic Knowledge Graph Metrics Section */}
         <div className="sidebar-section">
           <div className="section-title">
             <span>
@@ -141,12 +203,12 @@ export default function InspectorSheet({
                 variant="prov"
               />
               <MetricCard
-                value={stats?.totalEvents ?? 695}
+                value={stats?.totalEvents ?? 345}
                 label="Disaster Events"
                 variant="default"
               />
               <MetricCard
-                value={stats?.totalFloodLocations ?? '2,108'}
+                value={stats?.totalFloodLocations ?? 680}
                 label="Inundated Sites"
                 variant="hazard"
               />
@@ -159,7 +221,6 @@ export default function InspectorSheet({
           )}
         </div>
 
-        {/* 2. Province Drilldown Card OR Quick Province Selector */}
         <div className="sidebar-section inspector-panel">
           {selectedProvince ? (
             <ProvinceDetailCard
@@ -170,6 +231,8 @@ export default function InspectorSheet({
               onReset={onResetView}
               onOpenEventKg={onOpenEventKg}
               onFocusLocation={onFocusLocation}
+              onLoadMoreEvents={onLoadMoreEvents}
+              loadingMoreEvents={loadingMoreEvents}
             />
           ) : (
             <div className="sifi-national-directory">
@@ -191,25 +254,10 @@ export default function InspectorSheet({
                     onChange={(e) => setProvQuery(e.target.value)}
                     aria-label="Filter provinces"
                   />
-                  <div className="sifi-prov-directory-list">
-                    {sortedProvinces.slice(0, 30).map((prov) => (
-                      <button
-                        key={prov.id || prov.nameEn}
-                        type="button"
-                        className="sifi-prov-dir-item"
-                        onClick={() => onProvinceSelect?.(prov)}
-                      >
-                        <div className="sifi-prov-dir-names">
-                          <strong>{prov.nameEn.replace(/\s+Province/i, '')}</strong>
-                          {prov.nameTh && <span>{prov.nameTh}</span>}
-                        </div>
-                        <div className="sifi-prov-dir-meta">
-                          <span className="sifi-prov-dir-count">{prov.eventCount || 0} events</span>
-                          <FiChevronRight size={15} />
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                  <VirtualizedProvinceDirectory
+                    provinces={sortedProvinces}
+                    onProvinceSelect={onProvinceSelect}
+                  />
                 </div>
               )}
             </div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import '../../styles/lazyPanels.css';
 import Button from '../atoms/Button.jsx';
 import Icon from '../atoms/Icon.jsx';
 import { PRESET_SPARQL_QUERIES } from '../../config/constants.js';

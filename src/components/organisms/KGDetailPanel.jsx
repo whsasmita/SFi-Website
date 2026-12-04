@@ -1,4 +1,13 @@
-import React, { useState, useEffect, useMemo, useRef, useId } from 'react';
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useId,
+  lazy,
+  Suspense,
+} from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
 import {
   FiX,
   FiMaximize2,
@@ -9,17 +18,128 @@ import {
   FiCheck,
   FiMove,
 } from 'react-icons/fi';
-import { fetchVisualGraph } from '../../services/api.js';
+import '../../styles/lazyPanels.css';
+import {
+  fetchVisualGraph,
+  fetchEventTriplesConnection,
+} from '../../services/api.js';
 import { formatImpactContext } from '../../utils/impactFormatter.js';
 import { useBreakpoint } from '../../hooks/useBreakpoint.js';
+import { buildProvincePath } from '../../seo/seoUtils.js';
+
+// Lazy-load syntax highlighter ONLY when Turtle or SPARQL tab is clicked
+const CodeSyntaxBlock = lazy(() =>
+  import('../molecules/CodeSyntaxBlock.jsx')
+);
+
+/**
+ * Virtualized RDF Triples Sub-Component (Mounted ONLY when `activeTab === 'triples'`)
+ */
+function VirtualizedTriplesTab({
+  triples,
+  totalCount,
+  hasNextPage,
+  loadingMore,
+  onLoadMore,
+}) {
+  const scrollRef = useRef(null);
+
+  const rowVirtualizer = useVirtualizer({
+    count: triples.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => 34,
+    overscan: 8,
+  });
+
+  const virtualRows = rowVirtualizer.getVirtualItems();
+  const totalHeight = rowVirtualizer.getTotalSize();
+  const paddingTop = virtualRows.length > 0 ? virtualRows[0].start : 0;
+  const paddingBottom =
+    virtualRows.length > 0
+      ? totalHeight - virtualRows[virtualRows.length - 1].end
+      : 0;
+
+  return (
+    <div className="kg-triples-container">
+      <div className="kg-triples-header">
+        <span className="kg-code-label">
+          RDF Triples Matrix ({totalCount || triples.length} Statements)
+        </span>
+        <span className="kg-triples-hint">Swipe horizontally to inspect full URIs</span>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="sifi-table-scroll-x"
+        style={{ maxHeight: '360px', overflowY: 'auto' }}
+      >
+        <table className="kg-triples-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Predicate</th>
+              <th>Object / Literal</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paddingTop > 0 && (
+              <tr>
+                <td colSpan={4} style={{ height: `${paddingTop}px`, padding: 0 }} />
+              </tr>
+            )}
+            {virtualRows.map((vRow) => {
+              const t = triples[vRow.index];
+              const sub = t.s || t.subject;
+              const pred = t.p || t.predicate;
+              const obj = t.o || t.object;
+              const cat = t.category || 'Statement';
+              return (
+                <tr key={`triple-${vRow.index}`}>
+                  <td>
+                    <code className="kg-t-sub">{sub}</code>
+                  </td>
+                  <td>
+                    <code className="kg-t-pred">{pred}</code>
+                  </td>
+                  <td>
+                    <span className="kg-t-obj">{obj}</span>
+                  </td>
+                  <td>
+                    <span className={`kg-t-cat ${cat.toLowerCase()}`}>{cat}</span>
+                  </td>
+                </tr>
+              );
+            })}
+            {paddingBottom > 0 && (
+              <tr>
+                <td colSpan={4} style={{ height: `${paddingBottom}px`, padding: 0 }} />
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {hasNextPage && (
+        <button
+          type="button"
+          className="btn-district-drilldown"
+          onClick={onLoadMore}
+          disabled={loadingMore}
+        >
+          {loadingMore
+            ? 'Loading RDF Triples...'
+            : `Load More Statements (${triples.length} of ${totalCount})`}
+        </button>
+      )}
+    </div>
+  );
+}
 
 /**
  * KGDetailPanel Component
- * Responsive Knowledge Graph Semantic Flow, Triples Matrix, RDF Turtle, and SPARQL viewer.
- * - Mobile (< 640px): Full-screen modal with prominent 44x44px close button & horizontal tab scroll.
- * - Tablet / Desktop (>= 640px): Draggable & Resizable Picture-in-Picture (PiP) floating panel
- *   with Minimize-to-pill and Maximize modes.
- * Preserves 100% of existing RDF/SPARQL generation & fetchVisualGraph logic.
+ * - Level 3 On-Demand RDF Triples & Turtle fetching + `@tanstack/react-virtual` row virtualization.
+ * - Lazy-mounts tabs (`Triples`, `Turtle`, `SPARQL`) and lazy-loads `CodeSyntaxBlock`.
  */
 export default function KGDetailPanel({
   isOpen,
@@ -31,13 +151,20 @@ export default function KGDetailPanel({
   const { isMobile } = useBreakpoint();
   const titleId = useId();
 
-  const [windowMode, setWindowMode] = useState('pip'); // 'pip' | 'maximized' | 'minimized'
-  const [activeTab, setActiveTab] = useState('flow'); // 'flow' | 'triples' | 'turtle' | 'sparql'
+  const [windowMode, setWindowMode] = useState('pip');
+  const [activeTab, setActiveTab] = useState('flow');
   const [graphData, setGraphData] = useState({ nodes: [], edges: [] });
+  const [serverTriplesState, setServerTriplesState] = useState({
+    items: null,
+    endCursor: null,
+    hasNextPage: false,
+    totalCount: 0,
+    turtle: null,
+    loadingMore: false,
+  });
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Draggable & Resizable PiP state (Desktop/Tablet)
   const [pipRect, setPipRect] = useState({
     x: null,
     y: null,
@@ -48,15 +175,92 @@ export default function KGDetailPanel({
   const resizeRef = useRef(null);
   const panelRef = useRef(null);
 
-  // Reset mode when a new event is opened
   useEffect(() => {
-    if (isOpen && event?.articleId) {
-      setWindowMode('pip');
-      loadGraphData();
-    }
-  }, [isOpen, event?.articleId]);
+    if (!isOpen || !event?.articleId) return undefined;
+    setWindowMode('pip');
+    setServerTriplesState({
+      items: null,
+      endCursor: null,
+      hasNextPage: false,
+      totalCount: 0,
+      turtle: null,
+      loadingMore: false,
+    });
 
-  // Escape key closes full-screen / maximized or panel
+    const abortCtrl = new AbortController();
+    setLoading(true);
+    fetchVisualGraph(
+      { eventId: event.articleId, province: provinceName, limit: 50 },
+      { signal: abortCtrl.signal }
+    )
+      .then((data) => setGraphData(data))
+      .catch(() => {})
+      .finally(() => setLoading(false));
+
+    return () => abortCtrl.abort();
+  }, [isOpen, event?.articleId, provinceName]);
+
+  // Level 3: Fetch paginated server RDF triples / Turtle ONLY when Triples or Turtle tab opens!
+  useEffect(() => {
+    if (!isOpen || !event?.articleId) return undefined;
+    if (activeTab !== 'triples' && activeTab !== 'turtle') return undefined;
+    if (
+      activeTab === 'triples' &&
+      Array.isArray(serverTriplesState.items)
+    ) {
+      return undefined;
+    }
+    if (activeTab === 'turtle' && serverTriplesState.turtle) {
+      return undefined;
+    }
+
+    const abortCtrl = new AbortController();
+    fetchEventTriplesConnection(
+      {
+        articleId: event.articleId,
+        first: 60,
+        includeTurtle: activeTab === 'turtle',
+      },
+      { signal: abortCtrl.signal }
+    ).then((conn) => {
+      if (!conn) return;
+      setServerTriplesState((prev) => ({
+        items: prev.items || (conn.edges || []).map((e) => e.node),
+        endCursor: prev.endCursor || conn.pageInfo?.endCursor || null,
+        hasNextPage:
+          prev.items != null ? prev.hasNextPage : Boolean(conn.pageInfo?.hasNextPage),
+        totalCount: conn.pageInfo?.totalCount || 0,
+        turtle: conn.turtle || prev.turtle,
+        loadingMore: false,
+      }));
+    });
+
+    return () => abortCtrl.abort();
+  }, [isOpen, event?.articleId, activeTab]);
+
+  async function handleLoadMoreTriples() {
+    if (!event?.articleId || !serverTriplesState.hasNextPage) return;
+    setServerTriplesState((prev) => ({ ...prev, loadingMore: true }));
+    const conn = await fetchEventTriplesConnection({
+      articleId: event.articleId,
+      first: 60,
+      after: serverTriplesState.endCursor,
+    });
+    if (conn) {
+      const nextNodes = (conn.edges || []).map((e) => e.node);
+      setServerTriplesState((prev) => ({
+        ...prev,
+        items: [...(prev.items || []), ...nextNodes],
+        endCursor: conn.pageInfo?.endCursor || null,
+        hasNextPage: Boolean(conn.pageInfo?.hasNextPage),
+        totalCount: conn.pageInfo?.totalCount || prev.totalCount,
+        loadingMore: false,
+      }));
+    } else {
+      setServerTriplesState((prev) => ({ ...prev, loadingMore: false }));
+    }
+  }
+
   useEffect(() => {
     if (!isOpen) return undefined;
     function onKeyDown(e) {
@@ -72,25 +276,8 @@ export default function KGDetailPanel({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, isMobile, windowMode, onClose]);
 
-  async function loadGraphData() {
-    if (!event?.articleId) return;
-    try {
-      setLoading(true);
-      const data = await fetchVisualGraph({
-        eventId: event.articleId,
-        province: provinceName,
-        limit: 50,
-      });
-      setGraphData(data);
-    } catch (err) {
-      console.warn('Could not fetch visual graph data:', err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  // Generate structured RDF Triplets list (unchanged logic)
-  const structuredTriples = useMemo(() => {
+  // Fallback local triples synthesis (computed lazily ONLY when needed)
+  const localStructuredTriples = useMemo(() => {
     if (!event) return [];
     const list = [];
     const eventSubject = `res:event_${event.articleId}`;
@@ -251,8 +438,14 @@ export default function KGDetailPanel({
   const evacLocs = event.evacuationLocations || [];
   const impacts = event.impacts || [];
 
-  // RDF Turtle serialization (unchanged logic)
-  const turtleTriples = `@prefix flood: <http://example.org/ontology/flood#> .
+  const activeTriples = serverTriplesState.items || localStructuredTriples;
+  const totalTriplesCount =
+    serverTriplesState.totalCount || localStructuredTriples.length;
+
+  const turtleTriples =
+    serverTriplesState.turtle ||
+    (activeTab === 'turtle'
+      ? `@prefix flood: <http://example.org/ontology/flood#> .
 @prefix res:   <http://example.org/resource/> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
@@ -262,26 +455,19 @@ export default function KGDetailPanel({
 res:event_${event.articleId} a flood:FloodEvent ;
     flood:articleId ${event.articleId} ;
     rdfs:label "${(event.titleEn || event.title || '').replace(/"/g, '\\"')}"@en ;
-${event.titleTh ? `    flood:titleTh "${event.titleTh.replace(/"/g, '\\"')}"@th ;\n` : ''}${event.publishDate ? `    flood:publishDate "${event.publishDate}"^^xsd:string ;\n` : ''}${event.url ? `    flood:url "${event.url}"^^xsd:anyURI ;\n` : ''}${floodLocs.map((loc, idx) => `    flood:hasLocation_Flood res:${loc.id || `loc_flood_${idx}`} ;`).join('\n')}${evacLocs.length ? '\n' + evacLocs.map((loc, idx) => `    flood:hasLocation_Evacuation res:${loc.id || `loc_evac_${idx}`} ;`).join('\n') : ''}${impacts.length ? '\n' + impacts.map((imp, idx) => `    flood:hasImpact res:impact_${event.articleId}_${idx} ;`).join('\n') : ''}
+${event.titleTh ? `    flood:titleTh "${event.titleTh.replace(/"/g, '\\"')}"@th ;\n` : ''}${event.publishDate ? `    flood:publishDate "${event.publishDate}"^^xsd:string ;\n` : ''}${event.url ? `    flood:url "${event.url}"^^xsd:anyURI ;\n` : ''}${floodLocs.map((loc, idx) => `    flood:hasLocation_Flood res:${loc.id || `loc_flood_${idx}`} ;`).join('\n')}${evacLocs.length ? '\n' + evacLocs.map((loc, idx) => `    flood:hasLocation_Evacuation res:${loc.id || `loc_evac_${idx}`} ;`).join('\n') : ''}${impacts.length ? '\n' + impacts.map((_, idx) => `    flood:hasImpact res:impact_${event.articleId}_${idx} ;`).join('\n') : ''}
     .
 
 # 2. Inundated Flood Locations (flood:hasLocation_Flood)
 ${floodLocs.map((loc, idx) => `res:${loc.id || `loc_flood_${idx}`} a flood:Location, flood:InundatedArea ;
     rdfs:label "${(loc.nameEn || 'Inundated Site').replace(/"/g, '\\"')}" ;
 ${loc.nameTh ? `    flood:nameTh "${loc.nameTh.replace(/"/g, '\\"')}" ;\n` : ''}${loc.adminLevel ? `    flood:adminLevel ${loc.adminLevel} ;\n` : ''}${loc.lat ? `    geo:lat ${loc.lat} ;\n` : ''}${loc.lng ? `    geo:long ${loc.lng} ;\n` : ''}    flood:hasParentLocation res:loc_${(provinceName || 'province').toLowerCase().replace(/\W+/g, '_')} .`).join('\n\n')}
+`
+      : '');
 
-${evacLocs.length ? `# 3. Evacuation Shelter Hubs (flood:hasLocation_Evacuation)\n` + evacLocs.map((loc, idx) => `res:${loc.id || `loc_evac_${idx}`} a flood:Location, flood:EvacuationCenter ;
-    rdfs:label "${(loc.nameEn || 'Evacuation Center').replace(/"/g, '\\"')}" ;
-${loc.nameTh ? `    flood:nameTh "${loc.nameTh.replace(/"/g, '\\"')}" ;\n` : ''}${loc.adminLevel ? `    flood:adminLevel ${loc.adminLevel} ;\n` : ''}${loc.lat ? `    geo:lat ${loc.lat} ;\n` : ''}${loc.lng ? `    geo:long ${loc.lng} ;\n` : ''}    flood:hasParentLocation res:loc_${(provinceName || 'province').toLowerCase().replace(/\W+/g, '_')} .`).join('\n\n') : ''}
-
-${impacts.length ? `# 4. Quantified Disaster Impacts (flood:hasImpact)\n` + impacts.map((imp, idx) => `res:impact_${event.articleId}_${idx + 1} a flood:${imp.impactType || 'ImpactEntity'} ;
-    rdfs:label "${(imp.impactType || 'Impact')}: ${(imp.rawExpression || '').replace(/"/g, '\\"')}" ;
-    flood:rawImpactExpression "${(imp.rawExpression || '').replace(/"/g, '\\"')}" ;
-    flood:impactType "${imp.impactType || 'GeneralImpact'}" ;${imp.quantityValue !== undefined && imp.quantityValue !== null ? `\n    flood:quantityValue ${imp.quantityValue} ;` : ''}
-    flood:isImpactOf res:event_${event.articleId} .`).join('\n\n') : ''}
-`;
-
-  const sparqlQuery = `PREFIX flood: <http://example.org/ontology/flood#>
+  const sparqlQuery =
+    activeTab === 'sparql'
+      ? `PREFIX flood: <http://example.org/ontology/flood#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 
@@ -309,7 +495,8 @@ WHERE {
             flood:rawImpactExpression ?impactExpr .
     BIND("DISASTER_IMPACT" AS ?rel)
   }
-}`;
+}`
+      : '';
 
   function handleCopy(text) {
     navigator.clipboard.writeText(text);
@@ -317,7 +504,6 @@ WHERE {
     setTimeout(() => setCopied(false), 2000);
   }
 
-  // --- Desktop Pointer Drag Handler ---
   const handleHeaderPointerDown = (e) => {
     if (isMobile || windowMode !== 'pip') return;
     if (e.target.closest('button, a')) return;
@@ -356,7 +542,6 @@ WHERE {
     window.addEventListener('pointerup', onUp);
   };
 
-  // --- Desktop Pointer Resize Handler ---
   const handleResizePointerDown = (e) => {
     if (isMobile || windowMode !== 'pip') return;
     e.preventDefault();
@@ -405,10 +590,13 @@ WHERE {
     window.addEventListener('pointerup', onUp);
   };
 
-  // Minimized pill (desktop/tablet only)
   if (!isMobile && windowMode === 'minimized') {
     return (
-      <div className="sifi-kg-minimized-pill" role="region" aria-label="Minimized Knowledge Graph panel">
+      <div
+        className="sifi-kg-minimized-pill"
+        role="region"
+        aria-label="Minimized Knowledge Graph panel"
+      >
         <button
           type="button"
           className="sifi-kg-pill-restore"
@@ -431,16 +619,20 @@ WHERE {
 
   const isFullModal = isMobile || windowMode === 'maximized';
 
-  const pipStyle =
-    !isFullModal
-      ? {
-          width: `${pipRect.width}px`,
-          height: `${pipRect.height}px`,
-          ...(pipRect.x !== null && pipRect.y !== null
-            ? { left: `${pipRect.x}px`, top: `${pipRect.y}px`, right: 'auto', bottom: 'auto' }
-            : {}),
-        }
-      : undefined;
+  const pipStyle = !isFullModal
+    ? {
+        width: `${pipRect.width}px`,
+        height: `${pipRect.height}px`,
+        ...(pipRect.x !== null && pipRect.y !== null
+          ? {
+              left: `${pipRect.x}px`,
+              top: `${pipRect.y}px`,
+              right: 'auto',
+              bottom: 'auto',
+            }
+          : {}),
+      }
+    : undefined;
 
   return (
     <>
@@ -454,17 +646,15 @@ WHERE {
 
       <section
         ref={panelRef}
-        className={`sifi-kg-panel ${isMobile ? 'is-mobile-fullscreen' : isFullModal ? 'is-maximized' : 'is-pip'}`}
+        className={`sifi-kg-panel ${
+          isMobile ? 'is-mobile-fullscreen' : isFullModal ? 'is-maximized' : 'is-pip'
+        }`}
         style={pipStyle}
         role="dialog"
         aria-modal={isFullModal ? 'true' : 'false'}
         aria-labelledby={titleId}
       >
-        {/* Top Window Header (Draggable on Desktop PiP) */}
-        <div
-          className="sifi-kg-window-bar"
-          onPointerDown={handleHeaderPointerDown}
-        >
+        <div className="sifi-kg-window-bar" onPointerDown={handleHeaderPointerDown}>
           <div className="sifi-kg-window-title-wrap">
             {!isFullModal && (
               <FiMove
@@ -527,7 +717,6 @@ WHERE {
           </div>
         </div>
 
-        {/* Event Metadata Summary */}
         <div className="kg-event-header-box">
           <div className="kg-event-meta-left" style={{ flex: 1, minWidth: 0 }}>
             <div className="sifi-kg-article-title">{event.titleEn || event.title}</div>
@@ -542,6 +731,14 @@ WHERE {
               {graphData?.nodes?.length > 0 && (
                 <span className="kg-meta-tag">{graphData.nodes.length} Graph Nodes</span>
               )}
+              {provinceName && (
+                <a
+                  href={buildProvincePath(provinceName)}
+                  className="kg-meta-tag sifi-kg-prov-link"
+                >
+                  Provinsi: {provinceName.replace(/\s+Province/i, '')}
+                </a>
+              )}
             </div>
           </div>
 
@@ -550,7 +747,7 @@ WHERE {
               <a
                 href={event.url}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="btn-read-source-primary sifi-source-btn"
                 title="Open official news source article in new tab"
               >
@@ -561,7 +758,6 @@ WHERE {
           )}
         </div>
 
-        {/* Active Hazard Site Focus Target */}
         {activeSite && (
           <div className="kg-active-site-banner">
             <div className="kg-active-site-top-row">
@@ -586,7 +782,6 @@ WHERE {
           </div>
         )}
 
-        {/* Horizontally Scrollable Tab Switcher */}
         <div className="sifi-kg-tabs-bar" role="tablist" aria-label="Knowledge Graph views">
           <button
             type="button"
@@ -604,7 +799,7 @@ WHERE {
             className={`sifi-kg-tab ${activeTab === 'triples' ? 'active' : ''}`}
             onClick={() => setActiveTab('triples')}
           >
-            Triples ({structuredTriples.length})
+            Triples ({totalTriplesCount})
           </button>
           <button
             type="button"
@@ -626,11 +821,9 @@ WHERE {
           </button>
         </div>
 
-        {/* Scrollable Content Body */}
         <div className="sifi-kg-body" role="tabpanel">
           {activeTab === 'flow' && (
             <div className="kg-flow-container">
-              {/* Central Root Event Entity */}
               <div className="kg-flow-step">
                 <div className="kg-node-label">Central RDF Subject (Event Entity Node)</div>
                 <div className="kg-node-box root-event">
@@ -653,7 +846,6 @@ WHERE {
                 </div>
               </div>
 
-              {/* Semantic Predicate Routing Hub */}
               <div className="kg-predicate-routing-hub">
                 <div className="kg-predicate-hub-title">
                   Semantic Predicates (Outbound Object Properties):
@@ -677,13 +869,11 @@ WHERE {
                 </div>
               </div>
 
-              {/* Branches */}
               <div
                 className={`kg-flow-branches-grid ${
                   !isMobile && windowMode === 'maximized' ? 'cols-3' : 'cols-1'
                 }`}
               >
-                {/* 1. Inundation Locations */}
                 <div className="kg-flow-branch-col">
                   <div className="kg-branch-header hazard">
                     <div className="kg-branch-predicate-label">
@@ -752,7 +942,6 @@ WHERE {
                   </div>
                 </div>
 
-                {/* 2. Evacuation Centers */}
                 <div className="kg-flow-branch-col">
                   <div className="kg-branch-header shelter">
                     <div className="kg-branch-predicate-label">
@@ -797,7 +986,6 @@ WHERE {
                   </div>
                 </div>
 
-                {/* 3. Quantified Impacts */}
                 <div className="kg-flow-branch-col">
                   <div className="kg-branch-header impact">
                     <div className="kg-branch-predicate-label">
@@ -851,46 +1039,13 @@ WHERE {
           )}
 
           {activeTab === 'triples' && (
-            <div className="kg-triples-container">
-              <div className="kg-triples-header">
-                <span className="kg-code-label">
-                  RDF Triples Matrix ({structuredTriples.length} Statements)
-                </span>
-                <span className="kg-triples-hint">Swipe horizontally to inspect full URIs</span>
-              </div>
-              <div className="sifi-table-scroll-x">
-                <table className="kg-triples-table">
-                  <thead>
-                    <tr>
-                      <th>Subject</th>
-                      <th>Predicate</th>
-                      <th>Object / Literal</th>
-                      <th>Type</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {structuredTriples.map((t, idx) => (
-                      <tr key={`triple-${idx}`}>
-                        <td>
-                          <code className="kg-t-sub">{t.s}</code>
-                        </td>
-                        <td>
-                          <code className="kg-t-pred">{t.p}</code>
-                        </td>
-                        <td>
-                          <span className="kg-t-obj">{t.o}</span>
-                        </td>
-                        <td>
-                          <span className={`kg-t-cat ${t.category.toLowerCase()}`}>
-                            {t.category}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <VirtualizedTriplesTab
+              triples={activeTriples}
+              totalCount={totalTriplesCount}
+              hasNextPage={serverTriplesState.hasNextPage}
+              loadingMore={serverTriplesState.loadingMore}
+              onLoadMore={handleLoadMoreTriples}
+            />
           )}
 
           {activeTab === 'turtle' && (
@@ -906,9 +1061,15 @@ WHERE {
                   <span>{copied ? 'Copied' : 'Copy Turtle'}</span>
                 </button>
               </div>
-              <pre className="sifi-pre-scroll-x">
-                <code>{turtleTriples}</code>
-              </pre>
+              <Suspense
+                fallback={
+                  <pre className="sifi-pre-scroll-x">
+                    <code>{turtleTriples}</code>
+                  </pre>
+                }
+              >
+                <CodeSyntaxBlock code={turtleTriples} />
+              </Suspense>
             </div>
           )}
 
@@ -925,14 +1086,19 @@ WHERE {
                   <span>{copied ? 'Copied' : 'Copy SPARQL'}</span>
                 </button>
               </div>
-              <pre className="sifi-pre-scroll-x">
-                <code>{sparqlQuery}</code>
-              </pre>
+              <Suspense
+                fallback={
+                  <pre className="sifi-pre-scroll-x">
+                    <code>{sparqlQuery}</code>
+                  </pre>
+                }
+              >
+                <CodeSyntaxBlock code={sparqlQuery} />
+              </Suspense>
             </div>
           )}
         </div>
 
-        {/* Desktop Resize Grip */}
         {!isFullModal && (
           <div
             className="sifi-kg-resize-grip"

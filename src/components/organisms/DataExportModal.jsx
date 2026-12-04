@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import '../../styles/lazyPanels.css';
 import Icon from '../atoms/Icon.jsx';
 import Button from '../atoms/Button.jsx';
 import { fetchFloodEventsCount, fetchExportFloodEvents } from '../../services/api.js';
