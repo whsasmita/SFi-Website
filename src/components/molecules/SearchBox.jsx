@@ -1,9 +1,19 @@
-import React, { useState, useEffect, useRef, useDeferredValue } from 'react';
-import { useVirtualizer } from '@tanstack/react-virtual';
+import {
+  useState,
+  useEffect,
+  useRef,
+  useDeferredValue,
+  lazy,
+  Suspense,
+} from 'react';
 import { FiSearch, FiX, FiArrowLeft, FiLoader } from 'react-icons/fi';
 import Badge from '../atoms/Badge.jsx';
 import { searchKnowledgeGraph } from '../../services/api.js';
 import { useBreakpoint } from '../../hooks/useBreakpoint.js';
+
+const SearchDropdownVirtual = lazy(() =>
+  import('./SearchDropdownVirtual.jsx')
+);
 
 const SUGGESTED_ENTITIES = [
   'Chiang Rai',
@@ -13,101 +23,6 @@ const SUGGESTED_ENTITIES = [
   'Ubon Ratchathani',
   'Nan',
 ];
-
-function VirtualizedSearchList({
-  results,
-  activeIndex,
-  onSelect,
-  getEntityBadge,
-  hasNextPage,
-  loadingMore,
-  onLoadMore,
-}) {
-  const scrollRef = useRef(null);
-
-  const virtualizer = useVirtualizer({
-    count: results.length,
-    getScrollElement: () => scrollRef.current,
-    estimateSize: () => 58,
-    overscan: 5,
-  });
-
-  return (
-    <div
-      ref={scrollRef}
-      className="dropdown-items-list"
-      style={{ maxHeight: '300px', overflowY: 'auto' }}
-    >
-      <div
-        style={{
-          height: `${virtualizer.getTotalSize()}px`,
-          width: '100%',
-          position: 'relative',
-        }}
-      >
-        {virtualizer.getVirtualItems().map((vRow) => {
-          const item = results[vRow.index];
-          return (
-            <div
-              key={`${item.id}-${vRow.index}`}
-              data-index={vRow.index}
-              ref={virtualizer.measureElement}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                transform: `translate3d(0, ${vRow.start}px, 0)`,
-              }}
-            >
-              <button
-                type="button"
-                role="option"
-                aria-selected={activeIndex === vRow.index}
-                className={`sifi-search-result-btn ${
-                  activeIndex === vRow.index ? 'is-focused' : ''
-                }`}
-                onClick={() => onSelect(item)}
-              >
-                <div className="result-main-info">
-                  <div className="result-title-row">
-                    <span className="result-name-en">{item.nameEn}</span>
-                    {item.nameTh && (
-                      <span className="result-name-th">{item.nameTh}</span>
-                    )}
-                  </div>
-                  <div className="result-sub-info">
-                    {item.provinceName && <span>in {item.provinceName}</span>}
-                    {item.lat != null && item.lng != null && (
-                      <span className="result-coords">
-                        [{item.lat.toFixed(3)}, {item.lng.toFixed(3)}]
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="result-badge-col">
-                  {getEntityBadge(item.type)}
-                </div>
-              </button>
-            </div>
-          );
-        })}
-      </div>
-
-      {hasNextPage && onLoadMore && (
-        <button
-          type="button"
-          className="sifi-search-result-btn"
-          style={{ justifyContent: 'center', fontWeight: 600 }}
-          onClick={onLoadMore}
-          disabled={loadingMore}
-        >
-          {loadingMore ? 'Loading more...' : 'Load more matches'}
-        </button>
-      )}
-    </div>
-  );
-}
 
 /**
  * SearchBox Component
@@ -361,15 +276,17 @@ export default function SearchBox({
                 </span>
                 <span className="dropdown-meta">SPARQL Index</span>
               </div>
-              <VirtualizedSearchList
-                results={results}
-                activeIndex={activeIndex}
-                onSelect={handleSelect}
-                getEntityBadge={getEntityBadge}
-                hasNextPage={Boolean(pageInfo?.hasNextPage)}
-                loadingMore={loadingMore}
-                onLoadMore={handleLoadMore}
-              />
+              <Suspense fallback={null}>
+                <SearchDropdownVirtual
+                  results={results}
+                  activeIndex={activeIndex}
+                  onSelect={handleSelect}
+                  getEntityBadge={getEntityBadge}
+                  hasNextPage={Boolean(pageInfo?.hasNextPage)}
+                  loadingMore={loadingMore}
+                  onLoadMore={handleLoadMore}
+                />
+              </Suspense>
             </>
           ) : (
             <div className="dropdown-presets-box">
