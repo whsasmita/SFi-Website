@@ -131,5 +131,31 @@ self.onmessage = (event) => {
       lng: msg.lng,
       expansionZoom,
     });
+    return;
+  }
+
+  // Off-main-thread GeoJSON fetch & JSON.parse (eliminates main-thread parse Long Task)
+  if (msg.type === 'FETCH_GEOJSON' && msg.url) {
+    fetch(msg.url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((geoJson) => {
+        self.postMessage({
+          type: 'GEOJSON_READY',
+          requestId: msg.requestId ?? 0,
+          url: msg.url,
+          geoJson,
+        });
+      })
+      .catch((err) => {
+        self.postMessage({
+          type: 'GEOJSON_ERROR',
+          requestId: msg.requestId ?? 0,
+          url: msg.url,
+          error: err.message,
+        });
+      });
   }
 };

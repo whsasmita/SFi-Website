@@ -18,11 +18,21 @@ export default defineConfig(({ mode }) => ({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
+    modulePreload: { polyfill: false },
     rolldownOptions: {
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/leaflet')) {
             return 'leaflet-vendor';
+          }
+          if (
+            id.includes('node_modules/@tanstack/react-query') ||
+            id.includes('node_modules/idb-keyval')
+          ) {
+            return 'query-vendor';
+          }
+          if (id.includes('node_modules/@tanstack/react-virtual')) {
+            return 'virtual-vendor';
           }
           if (
             id.includes('node_modules/react/') ||

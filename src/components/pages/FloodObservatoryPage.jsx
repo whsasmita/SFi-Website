@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useState,
   useRef,
@@ -33,15 +33,17 @@ import {
 
 // Core Above-the-Fold Shell & SEO Components
 import SEO from '../seo/SEO.jsx';
-import CrawlableSeoSummary from '../seo/CrawlableSeoSummary.jsx';
 import MapShell from '../templates/MapShell.jsx';
 import HeaderBrand from '../molecules/HeaderBrand.jsx';
 import SearchBox from '../molecules/SearchBox.jsx';
 import MapControls from '../organisms/MapControls.jsx';
-import LeafletMap from '../organisms/LeafletMap.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 
-// Code-Split Heavy Floating Panels & Modals (Core Web Vitals < 200KB gzip)
+// Deferred Heavy Map & Non-Critical Panels (Removed from Critical First-Paint Path)
+const LeafletMap = lazy(() => import('../organisms/LeafletMap.jsx'));
+const CrawlableSeoSummary = lazy(() =>
+  import('../seo/CrawlableSeoSummary.jsx')
+);
 const InspectorSheet = lazy(() => import('../organisms/InspectorSheet.jsx'));
 const LayerPanel = lazy(() => import('../organisms/LayerPanel.jsx'));
 const BasemapSwitcher = lazy(() => import('../organisms/BasemapSwitcher.jsx'));
@@ -127,7 +129,24 @@ export default function FloodObservatoryPage() {
   const [routeNotFound, setRouteNotFound] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
-  // 1. Viewport-Driven Spatial Pipeline (`useMapData`: 300ms debounce + AbortController + IndexedDB cache)
+  // Defer LeafletMap & GraphQL Data Fetches until AFTER First Paint (Shell-First)
+  const [shellPainted, setShellPainted] = useState(false);
+  useEffect(() => {
+    let timerId = null;
+    const rafId = requestAnimationFrame(() => {
+      timerId = setTimeout(() => {
+        startTransition(() => {
+          setShellPainted(true);
+        });
+      }, 0);
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timerId);
+    };
+  }, []);
+
+  // 1. Viewport-Driven Spatial Pipeline (`useMapData`: gated on `shellPainted` so 0 fetches block first paint)
   const {
     stats,
     provinces,
@@ -140,6 +159,7 @@ export default function FloodObservatoryPage() {
     showEvacuations,
     maxMarkers,
     isLiteMode,
+    enabled: shellPainted,
   });
 
   const loading = isInitialLoading || drilldownLoading;
@@ -616,29 +636,37 @@ export default function FloodObservatoryPage() {
         loadingMessage={loadingMessage}
         error={error}
         map={
-          <LeafletMap
-            ref={mapRef}
-            theme={theme}
-            basemap={basemap}
-            isMobile={isMobile}
-            isLiteMode={isLiteMode}
-            maxMarkers={maxMarkers}
-            clusterRadius={clusterRadius}
-            disableMapAnimations={disableMapAnimations}
-            initialViewport={route.mapQuery}
-            provinces={provinces}
-            selectedProvince={selectedProvince}
-            selectedDistrict={selectedDistrict}
-            focusedEntity={focusedEntity}
-            drilldownData={drilldownData}
-            showFloods={showFloods}
-            showEvacuations={showEvacuations}
-            onProvinceSelect={handleProvinceSelect}
-            onDistrictSelect={handleDistrictSelect}
-            onOpenEventKg={handleOpenEventKg}
-            telemetryBusRef={telemetryBusRef}
-            onViewportSettled={handleViewportSettled}
-          />
+          shellPainted ? (
+            <Suspense
+              fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}
+            >
+              <LeafletMap
+                ref={mapRef}
+                theme={theme}
+                basemap={basemap}
+                isMobile={isMobile}
+                isLiteMode={isLiteMode}
+                maxMarkers={maxMarkers}
+                clusterRadius={clusterRadius}
+                disableMapAnimations={disableMapAnimations}
+                initialViewport={route.mapQuery}
+                provinces={provinces}
+                selectedProvince={selectedProvince}
+                selectedDistrict={selectedDistrict}
+                focusedEntity={focusedEntity}
+                drilldownData={drilldownData}
+                showFloods={showFloods}
+                showEvacuations={showEvacuations}
+                onProvinceSelect={handleProvinceSelect}
+                onDistrictSelect={handleDistrictSelect}
+                onOpenEventKg={handleOpenEventKg}
+                telemetryBusRef={telemetryBusRef}
+                onViewportSettled={handleViewportSettled}
+              />
+            </Suspense>
+          ) : (
+            <div className="sifi-map-skeleton" aria-hidden="true" />
+          )
         }
         controls={
           <MapControls
@@ -722,13 +750,17 @@ export default function FloodObservatoryPage() {
           </Suspense>
         }
         footer={
-          <CrawlableSeoSummary
-            stats={stats}
-            provinces={provinces}
-            selectedProvince={selectedProvince}
-            events={drilldownData.events}
-            onNavigate={navigate}
-          />
+          shellPainted ? (
+            <Suspense fallback={null}>
+              <CrawlableSeoSummary
+                stats={stats}
+                provinces={provinces}
+                selectedProvince={selectedProvince}
+                events={drilldownData.events}
+                onNavigate={navigate}
+              />
+            </Suspense>
+          ) : null
         }
         modals={
           <Suspense fallback={null}>

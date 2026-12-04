@@ -19,11 +19,28 @@
     <link rel="apple-touch-icon" href="/TA.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Early TLS / DNS Resource Hints for API & Map Tiles -->
+    <!-- Early TLS / DNS Resource Hints for API & Map Tile Origins -->
     <link rel="preconnect" href="https://sfigraphql.wefgis.com" crossorigin />
     <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://b.tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://c.tile.openstreetmap.org" crossorigin />
     <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
-    <!-- Non-Render-Blocking Font Load (Eliminates 873ms FCP/LCP Blocking on Slow 4G) -->
+
+    <!-- Preload Initial Center Thailand OSM Tiles (Starts Before JS Executes, Eliminates LCP Load Delay) -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://a.tile.openstreetmap.org/6/49/29.png"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="https://b.tile.openstreetmap.org/6/50/29.png"
+      fetchpriority="high"
+    />
+
+    <!-- Non-Render-Blocking Font Load (font-display: swap, Zero FCP/LCP Blocking) -->
     <link
       rel="preload"
       as="style"

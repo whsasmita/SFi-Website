@@ -73,12 +73,21 @@
 
 .sifi-map-stage,
 .sifi-leaflet-wrapper,
-.sifi-leaflet-wrapper #leaflet-map {
+.sifi-leaflet-wrapper #leaflet-map,
+.sifi-map-skeleton {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
+}
+
+.sifi-map-skeleton {
+  background: radial-gradient(circle at 50% 45%, #f1f5f9 0%, #e2e8f0 70%, #cbd5e1 100%);
+}
+
+.theme-dark .sifi-map-skeleton {
+  background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 75%, #070a10 100%);
 }
 
 /* Accessible keyboard focus ring across all SIFI controls */

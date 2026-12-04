@@ -39,6 +39,7 @@ export function useMapData({
   showEvacuations = true,
   maxMarkers = 500,
   isLiteMode = false,
+  enabled = true,
 } = {}) {
   const [debouncedViewport, setDebouncedViewport] = useState(() => ({
     bbox: quantizeBbox(viewport?.bbox),
@@ -78,15 +79,17 @@ export function useMapData({
       document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
 
-  // 3. Parallel Split Initial Queries (`cache-first` + IndexedDB persisted)
+  // 3. Parallel Split Initial Queries (`cache-first` + IndexedDB persisted, deferred until after first paint)
   const statsQuery = useQuery({
     queryKey: ['spatialStatistics'],
+    enabled,
     queryFn: ({ signal }) => fetchSpatialStatistics({ signal }),
     staleTime: 10 * 60 * 1000,
   });
 
   const provincesQuery = useQuery({
     queryKey: ['provincesSummary'],
+    enabled,
     queryFn: ({ signal }) => fetchProvinces({ signal }),
     staleTime: 10 * 60 * 1000,
   });
@@ -106,7 +109,7 @@ export function useMapData({
       activeLayers.join(','),
       maxMarkers,
     ],
-    enabled: activeLayers.length > 0,
+    enabled: enabled && activeLayers.length > 0,
     staleTime: 60 * 1000,
     refetchInterval: isPageVisible && !isLiteMode ? 60 * 1000 : false,
     refetchIntervalInBackground: false,

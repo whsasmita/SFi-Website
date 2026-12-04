@@ -1,4 +1,4 @@
-import React, {
+import {
   useEffect,
   useRef,
   useMemo,
@@ -413,6 +413,40 @@ const LeafletMapInner = forwardRef(function LeafletMap(
         if (msg.requestId === clusterReqSeqRef.current) {
           setWorkerClusterItems(msg.items || []);
         }
+      } else if (msg.type === 'GEOJSON_READY' && msg.geoJson) {
+        cachedNationalLowGeo = msg.geoJson;
+        registerGeoJsonFeatures(msg.geoJson);
+        const map = mapInstanceRef.current;
+        if (map && !boundaryLayerRef.current) {
+          const isDarkVisual = basemap === 'dark' || theme === 'dark';
+          const style = isDarkVisual
+            ? MAP_CONFIG.BOUNDARY_STYLES.DARK
+            : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
+          boundaryLayerRef.current = L.geoJSON(msg.geoJson, {
+            renderer: canvasRendererRef.current,
+            interactive: false,
+            style: () => style,
+          }).addTo(map);
+        }
+      } else if (msg.type === 'GEOJSON_ERROR') {
+        loadNationalLowGeoJson(new AbortController().signal)
+          .then((geoJson) => {
+            const map = mapInstanceRef.current;
+            const renderer = canvasRendererRef.current;
+            if (!map || !renderer || boundaryLayerRef.current) return;
+            const isDarkVisual = basemap === 'dark' || theme === 'dark';
+            const style = isDarkVisual
+              ? MAP_CONFIG.BOUNDARY_STYLES.DARK
+              : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
+            boundaryLayerRef.current = L.geoJSON(geoJson, {
+              renderer,
+              interactive: false,
+              style: () => style,
+            }).addTo(map);
+          })
+          .catch((error) => {
+            console.warn('National GeoJSON load skipped:', error.message);
+          });
       } else if (msg.type === 'EXPANSION_ZOOM') {
         const map = mapInstanceRef.current;
         if (map && msg.lat != null && msg.lng != null) {
@@ -504,9 +538,32 @@ const LeafletMapInner = forwardRef(function LeafletMap(
 
     mapInstanceRef.current = map;
 
-    // Defer National GeoJSON boundary parsing until idle after first paint so tiles win LCP!
+    // Defer National GeoJSON fetch & JSON.parse into Web Worker during browser idle time (0ms main-thread parse!)
     const geoAbort = new AbortController();
     const loadBoundariesWhenIdle = () => {
+      if (cachedNationalLowGeo) {
+        if (!mapInstanceRef.current || boundaryLayerRef.current) return;
+        const isDarkVisual = basemap === 'dark' || theme === 'dark';
+        const style = isDarkVisual
+          ? MAP_CONFIG.BOUNDARY_STYLES.DARK
+          : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
+        boundaryLayerRef.current = L.geoJSON(cachedNationalLowGeo, {
+          renderer: canvasRenderer,
+          interactive: false,
+          style: () => style,
+        }).addTo(map);
+        return;
+      }
+
+      if (clusterWorkerRef.current) {
+        clusterWorkerRef.current.postMessage({
+          type: 'FETCH_GEOJSON',
+          requestId: Date.now(),
+          url: '/geo/thailand_provinces_low.json',
+        });
+        return;
+      }
+
       loadNationalLowGeoJson(geoAbort.signal)
         .then((geoData) => {
           if (!mapInstanceRef.current) return;
@@ -530,8 +587,8 @@ const LeafletMapInner = forwardRef(function LeafletMap(
 
     const idleHandle =
       typeof window.requestIdleCallback === 'function'
-        ? window.requestIdleCallback(loadBoundariesWhenIdle, { timeout: 900 })
-        : setTimeout(loadBoundariesWhenIdle, 220);
+        ? window.requestIdleCallback(loadBoundariesWhenIdle, { timeout: 1400 })
+        : setTimeout(loadBoundariesWhenIdle, 350);
 
     // Emit initial telemetry & viewport bbox
     const c = map.getCenter();

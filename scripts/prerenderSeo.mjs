@@ -30,6 +30,24 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+const CRITICAL_SHELL_CSS = `<style id="sifi-critical-css">
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{width:100%;height:100%;overflow:hidden;background:#e2e8f0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a}
+.sifi-ssg-shell{position:relative;width:100%;height:100dvh;overflow:hidden;background:#e2e8f0}
+.sifi-ssg-map{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#f1f5f9 0%,#e2e8f0 70%,#cbd5e1 100%)}
+.sifi-ssg-chrome{position:absolute;top:10px;left:10px;right:10px;z-index:900;display:flex;flex-direction:column;gap:8px;max-width:820px}
+.sifi-ssg-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 12px;background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:14px;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.sifi-ssg-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0f172a;min-height:44px}
+.sifi-ssg-logo{width:32px;height:32px;border-radius:6px;background:#0284c7;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
+.sifi-ssg-title{font-size:18px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1.1;margin:0}
+.sifi-ssg-sub{font-size:11.5px;color:#475569;margin-top:2px;display:block}
+.sifi-ssg-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 11px;border-radius:999px;background:#0369a1;color:#fff;font-size:13px;font-weight:600;width:fit-content}
+.sifi-ssg-seo{position:absolute;left:8px;bottom:36px;z-index:830;max-width:min(92vw,540px)}
+.sifi-ssg-seo details{background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:10px;padding:5px 10px;font-size:11.5px}
+.sifi-ssg-seo summary{cursor:pointer;font-weight:600;color:#334155}
+@media(max-width:639px){.sifi-ssg-sub{display:none}.sifi-ssg-title{font-size:17px;letter-spacing:.16em}}
+</style>`;
+
 function injectRouteSeoIntoHtml(templateHtml, {
   title,
   description,
@@ -70,6 +88,7 @@ function injectRouteSeoIntoHtml(templateHtml, {
     <meta name="twitter:title" content="${escapeHtml(safeTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(safeDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
+    ${CRITICAL_SHELL_CSS}
     ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
   `;
 
@@ -79,14 +98,39 @@ function injectRouteSeoIntoHtml(templateHtml, {
       /<meta\s+name="description"[\s\S]*?\/>/i,
       `<meta name="description" content="${escapeHtml(safeDesc)}" />`
     )
+    // Convert Vite's main CSS link to non-render-blocking preload (critical shell CSS is inlined above!)
+    .replace(
+      /<link\s+rel="stylesheet"\s+crossorigin\s+href="(\/assets\/index-[^"]+\.css)"\s*\/?>/i,
+      '<link rel="preload" as="style" crossorigin href="$1" onload="this.onload=null;this.rel=\'stylesheet\'" /><noscript><link rel="stylesheet" crossorigin href="$1" /></noscript>'
+    )
     .replace('</head>', `${headTags}\n  </head>`);
 
   if (crawlerBodyHtml) {
-    // Pre-populate #root with semantic crawlable HTML that React cleanly replaces on mount
-    html = html.replace(
-      '<div id="root"></div>',
-      `<div id="root"><article class="sifi-prerender-article">${crawlerBodyHtml}</article></div>`
-    );
+    // Immediate First-Paint SSG Map-First Shell (Header + Map Skeleton + Collapsed Semantic SEO Footer)
+    const shellHtml = `
+      <div class="sifi-ssg-shell">
+        <main class="sifi-ssg-map" aria-label="Peta Banjir Interaktif SIFI"></main>
+        <div class="sifi-ssg-chrome">
+          <header class="sifi-ssg-header">
+            <a class="sifi-ssg-brand" href="/">
+              <span class="sifi-ssg-logo" aria-hidden="true">SIFI</span>
+              <div>
+                <h1 class="sifi-ssg-title">SIFI</h1>
+                <span class="sifi-ssg-sub">Sistem Inventory of Flood Information</span>
+              </div>
+            </a>
+          </header>
+          <div class="sifi-ssg-pill">Thailand &bull; L1</div>
+        </div>
+        <footer class="sifi-ssg-seo" aria-label="Ringkasan Data dan Indeks Wilayah SIFI">
+          <details>
+            <summary>Indeks Data Banjir &amp; Direktori Provinsi SIFI</summary>
+            <article class="sifi-prerender-article">${crawlerBodyHtml}</article>
+          </details>
+        </footer>
+      </div>
+    `;
+    html = html.replace('<div id="root"></div>', `<div id="root">${shellHtml}</div>`);
   }
 
   return html;
