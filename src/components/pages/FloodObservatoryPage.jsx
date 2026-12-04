@@ -135,9 +135,7 @@ export default function FloodObservatoryPage() {
     let timerId = null;
     const rafId = requestAnimationFrame(() => {
       timerId = setTimeout(() => {
-        startTransition(() => {
-          setShellPainted(true);
-        });
+        setShellPainted(true);
       }, 0);
     });
     return () => {
