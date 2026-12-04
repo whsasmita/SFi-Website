@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "generate:seo": "node scripts/optimizeGeojson.mjs && node scripts/generateSitemap.mjs",
+    "build": "node scripts/generateSitemap.mjs && vite build && node scripts/prerenderSeo.mjs",
+    "build:analyze": "vite build --mode analyze",
     "lint": "eslint .",
     "preview": "vite preview"
   },
