@@ -2,2539 +2,1669 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sifi.wefgis.com/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/amnat-charoen</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/ang-thong</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/bangkok-metropolis</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/bueng-kan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/buri-ram</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chachoengsao</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chai-nat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chaiyaphum</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chanthaburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chiang-mai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chiang-rai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chon-buri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/chumphon</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/kalasin</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/kamphaeng-phet</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/kanchanaburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/khon-kaen</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/krabi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/lampang</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/lamphun</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/loei</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/lop-buri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/mae-hong-son</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/maha-sarakham</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/mukdahan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-nayok</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-pathom</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-phanom</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-ratchasima</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-sawan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nakhon-si-thammarat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/narathiwat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nong-bua-lam-phu</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nong-khai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/nonthaburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/pathum-thani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/pattani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phangnga</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phatthalung</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phayao</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phetchabun</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phetchaburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.70</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phichit</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phitsanulok</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phra-nakhon-si-ayutthaya</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phrae</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/phuket</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/prachin-buri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/prachuap-khiri-khan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/ranong</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/ratchaburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/rayong</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/roi-et</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/sa-kaeo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/sakon-nakhon</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/samut-prakan</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/samut-sakhon</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/samut-songkhram</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/saraburi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/satun</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/si-sa-ket</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/sing-buri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/songkhla</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/sukhothai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/suphan-buri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/surat-thani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/surin</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/tak</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/trang</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/trat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/ubon-ratchathani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/udon-thani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/uthai-thani</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/uttaradit</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/yala</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/provinsi/yasothon</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/694-nationwide-24-after-the-apse-immersive-sewerage-pipe-repair-of-r</loc>
+    <lastmod>2024-04-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/693-heavy-rainfall-trat-all-day-flooded-roads-khao-saming-bo-rai-x-2</loc>
+    <lastmod>2024-07-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/691-here-are-5-thousand-farms-nakhon-phanom-jointly-mekong-river-dam</loc>
+    <lastmod>2024-08-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/688-governor-mae-hong-son-ordered-to-accelerate-bridge-repair-flood</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/687-satanas-orders-the-livestock-department-to-help-farmers-who-rais</loc>
+    <lastmod>2024-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/685-the-nation-is-trembling-regarded-as-a-brotherly-rain-such-heat-i</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-03-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/683-sludge-flash-flood-pigs-drown-40-dead-and-another-8-thousand-sti</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-01-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/679-national-technical-commission-to-inspect-floodwaters-in-the-city</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/677-pivandhu-orders-the-care-of-the-tenant-tenant-manager-of-the-flo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/676-croatian-people-cry-water-for-5-days-a-child-has-to-swim-in-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-06-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/675-heavy-rainfall-flash-flood-hill-valley-pool-sin-flooded-house-ho</loc>
+    <lastmod>2024-05-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/671-in-a-crisis-falling-or-flooding-decreases-back-into-normalcy-psh</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-07-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/669-after-being-flooded-around-3-waterways-mud-sliding-pipelines-dem</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/667-it-s-raining-rayong-deluxe-submersible-or-vice-mayor-sub-mid-str</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/666-flood-resistant-slide-trat-province-maximum-water-level-of-50-cm</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/665-satellite-sentinel-1a-points-to-sukhothai-more-than-one-hundred</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/664-the-water-situation-in-chiang-rai-is-slightly-clear-but-the-chia</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/663-heavy-rain-all-night-long-bangkok-flooded-flood-water-tank-28-8</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/662-heavy-rainfall-bueng-kan-2-days-caught-8-districts-jointly-plant</loc>
+    <lastmod>2024-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/659-the-municipality-of-nan-announces-a-warning-to-citizens-in-the-f</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/658-trat-flooded-heavy-floodwaters-power-lines-and-overhead-power-li</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-07-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/657-flash-flood-he-s-a-big-ass-flood-the-100-year-old-market-communi</loc>
+    <lastmod>2024-08-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/656-open-image-of-damage-flood-water-almost-1-meter-primary-school-m</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-07-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/655-flooding-in-several-areas-after-continuous-rainfall-almost-all-n</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-07-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/653-printing-has-returned-to-normal-after-heavy-rains-flash-flood-po</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/649-nan-3-days-still-worrisome-floodwaters-flood-2-thousand-homes-su</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/645-rainstorms-nan-villagers-hit-by-floodwaters-survived-flu-deaths</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/643-mekong-river-beginning-of-autumn-flooding-impact-of-branch-strea</loc>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/642-chiang-rai-crash-sudden-flood-water-tank-caught-in-the-middle-of</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/641-nan-crisis-5th-hole-of-water-leak-closed-after-500-holes-of-wate</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/640-residents-of-nan-trapped-in-the-village-running-water-missing-br</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/637-all-places-in-the-northern-risk-area-prepare-for-heavy-rain-incl</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/636-the-governor-nan-landed-on-the-ground-after-flooding-of-more-tha</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/635-it-s-been-hot-for-thousands-of-years-flash-flood-damaged-lampang</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/631-in-the-event-of-floodwaters-causing-repairs-8-utilities-had-to-b</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/628-nan-can-t-take-it-anymore-mass-flooding-inundated-municipal-terr</loc>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/627-naturanas-aid-worker-luyu-phayao-nan-x-donated-a-life-jacket-to</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/626-the-prime-minister-apologizes-to-the-people-of-phrae-the-weather</loc>
+    <lastmod>2024-08-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/625-commander-in-chief-charged-field-units-to-expedite-disaster-reli</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/623-phayao-heavily-affected-5-districts-the-governor-has-ordered-all</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/622-flash-flood-valley-of-the-hill-phetchabun-floodplain-flooded-are</loc>
+    <lastmod>2024-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/621-bangkok-equipped-with-north-water-intake-vice-governor-sailing-a</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/619-a-jet-ski-team-enters-a-resort-in-long-county-to-save-300-floodw</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/617-flooding-nan-the-heaviest-in-100-years-urban-areas-are-still-inu</loc>
+    <lastmod>2024-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/610-the-city-phrae-water-is-decreasing-and-is-flowing-to-3-districts</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/608-geography-order-to-give-real-information-do-not-lie-p-s-it-is-no</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/607-statistics-framework-water-situation-2011-2565-2567-office-of-th</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/606-bueng-kan-is-still-in-the-mix-12-meters-of-farmland-have-been-sh</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/605-all-departments-are-on-high-alert-monitoring-the-situation-and-r</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/603-open-the-war-room-be-on-the-lookout-receive-a-flood-alert-rise-a</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/598-shopping-monitoring-water-situation-bang-ban-prepare-to-receive</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/596-chao-phraya-dam-increased-water-leakage-warns-citizens-in-11-pro</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/595-mekong-river-rises-more-recently-reaches-10-meters-level-watch-o</loc>
+    <lastmod>2024-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/594-the-department-of-agriculture-promotion-expedited-the-inspection</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/593-the-national-monitor-of-the-northern-water-yankunkong-block-chao</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/591-nan-the-water-has-already-receded-leaving-billions-of-dollars-in</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/590-the-little-river-lingling-falls-district-sena-u-s-641-roof-of-th</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/587-victory-attracts-the-attention-of-the-bengal-state-flood-relief</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/585-mekong-river-rise-up-another-uh-long-anti-tolling-dam-along-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/584-teacher-n-r-fleeing-high-water-ordered-to-cease-classes-fleeing</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/582-sukhothai-the-floodwaters-of-tling-laam-reached-group-4-of-the-v</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/581-lampang-midnight-record-flash-flood-landslide-north-palace-distr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/579-water-from-the-north-enters-chao-phraya-dam-the-unscrupulous-vil</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/576-floodwaters-in-4-districts-chiang-mai-province-no-injuries-found</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/575-in-the-capital-please-invite-his-excellency-the-deputy-minister</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/574-sukhothai-explore-the-area-affected-by-the-disaster-provide-rein</loc>
+    <lastmod>2024-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/572-gulf-delivers-a-relief-force-handing-out-supplies-to-flood-victi</loc>
+    <lastmod>2024-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/571-practice-participate-in-the-discussion-join-sukhothai-develop-a</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://sifi.wefgis.com/event/569-warning-people-of-nakhon-phanom-get-ready-to-deal-with-mekong-ri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://sifi.wefgis.com/event/570-the-inhabitants-of-nong-khai-suffer-mekong-river-is-still-higher</loc>
+    <lastmod>2024-08-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/569-warning-people-of-1-september-get-ready-to-deal-with-mekong-rive</loc>
+    <lastmod>2024-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/568-shopping-malls-in-thailand-assess-disaster-damage-6-billion-let</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/567-joint-4-provinces-affecting-4-026-households-boosting-emergency</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/566-taking-lessons-from-the-1954-disaster-thailand-s-economy-stopped</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/565-phichit-flooding-floodwaters-flooding-in-tlingit-2-districts-17</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/564-record-midnight-flash-flood-large-mountainous-plains-flooded-vil</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/563-natural-precipitation-3-months-of-accumulated-rainfall-13-higher</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/562-cold-sea-water-in-the-evening-uh-joined-community-mosque-to-bric</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/561-bangkok-will-it-survive-set-the-past-set-the-future-maybe-it-s-t</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/560-residents-carrying-supplies-fleeing-the-flood-are-in-severe-dist</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/559-farmer-rescues-flood-relief-6-months-of-initial-repayment-increa</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/557-manpr-sheng-of-the-central-bank-4-8-billion-repairing-roads-dama</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/556-community-village-residents-of-the-house-at-the-mouth-of-the-dit</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://sifi.wefgis.com/event/554-typhoon-haiyan-in-vietnam-killed-35-people-injured-nearly-300-re</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://sifi.wefgis.com/event/555-chiang-rai-join-in-water-infiltration-into-the-mae-chan-area-mae</loc>
+    <lastmod>2024-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/553-mae-ai-wet-flash-flood-leak-found-the-body-of-child-dead-floatin</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/550-mae-ai-landing-crash-crushed-1-life-is-searched-for-4-more-missi</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/549-samrajedi-anxiety-of-villagers-stress-during-floods-directs-ment</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/548-floodwaters-chiang-rai-mae-sai-xendx-still-critical-two-deaths-a</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/547-the-price-of-flowers-is-160-kilos-the-price-of-flowering-plants</loc>
+    <lastmod>2024-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/544-tak-observed-the-2nd-joint-vigil-within-a-year-of-finding-the-1s</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/540-electricity-chiang-rai-announces-35-area-power-cuts-after-floodw</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/537-anutin-chi-governor-chiang-rai-chiang-mai-x-the-island-is-stuck</loc>
+    <lastmod>2024-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/536-assembly-fang-rushing-citizens-out-of-their-homes-in-a-low-lying</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/533-landing-area-urban-economy-chiang-rai-flood-tracking-shows-that</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/532-ministry-of-emergency-relief-to-disaster-victims-in-7-provinces</loc>
+    <lastmod>2024-09-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/530-the-flood-crisis-in-the-northern-part-of-the-tourist-sphere-caus</loc>
+    <lastmod>2024-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/528-real-estate-chiang-rai-joint-gobank-failed-to-pass-80-flood-repe</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/527-nakhon-phanom-worrying-mekong-river-x-postponed-the-leaping-agai</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/524-n-t-rush-check-out-of-hotel-escape-together-chiang-rai-carrying</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/521-mekong-river-up-the-hill-city-municipality-chiang-rai-xendx-meas</loc>
+    <lastmod>2024-09-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/520-the-swimming-pool-at-mae-fa-luang-high-school-is-open-to-the-pub</loc>
+    <lastmod>2024-09-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/519-added-waterproof-walls-city-council-chiang-rai-repeat-elderly-pe</loc>
+    <lastmod>2024-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/517-sundari-floodwaters-floods-collective-debt-big-problem-for-small</loc>
+    <lastmod>2024-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/516-coach-record-a-minute-see-the-flood-have-to-sleep-on-the-roof-fo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://sifi.wefgis.com/event/510-mekong-river-luang-prabang-chiang-khan-vientiane-xprevents-the-j</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://sifi.wefgis.com/event/513-ink-sugar-water-hugging-flood-survivors-trembling-without-abando</loc>
+    <lastmod>2024-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/512-the-department-of-agricultural-promotion-has-opened-a-temporary</loc>
+    <lastmod>2024-09-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/510-18-september-luang-prabang-chiang-khan-vientiane-xprevents-the-j</loc>
+    <lastmod>2024-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/509-pm-unveils-the-names-of-300-rescuers-from-across-the-country-flo</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/508-bueng-kan-mekong-river-xendx-shoot-another-60-cm-the-villagers-g</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/506-help-vulnerable-groups-send-a-social-worker-to-the-united-states</loc>
+    <lastmod>2024-09-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/503-the-precious-metal-waterproofing-wall-has-collapsed-and-the-meko</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/501-more-than-2-100-victims-were-involved-521-were-found-to-have-hig</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/499-tragic-agents-villagers-prepare-to-receive-body-s-rescue-flood-r</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/498-the-chiang-rai-hotel-can-t-stand-it-time-line-to-customers-find</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/497-the-lieutenant-governor-ordered-the-governor-general-to-warn-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/495-mekong-river-nong-khai-x-continues-to-decrease-but-is-still-not</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/494-nong-khai-mekong-river-high-support-co-existence-of-the-highway</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/492-most-of-all-the-owner-of-the-land-in-chiang-rai-included-an-open</loc>
+    <lastmod>2024-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/491-vravuth-said-the-company-has-set-up-34-temporary-shelters-in-13</loc>
+    <lastmod>2024-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/487-ramv-de-yan-net-telephone-flooded-areas-with-almost-100-occupanc</loc>
+    <lastmod>2024-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/485-thiruthin-replies-to-the-post-on-behalf-of-the-prime-minister-in</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/484-mekong-river-nong-khai-x-decreased-but-still-high-r-r-in-cities</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/479-the-department-of-disaster-prevention-and-mitigation-ddpm-rushed</loc>
+    <lastmod>2024-09-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/478-jirapra-reiterates-that-emergency-services-are-assisting-flood-v</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/477-vegetables-perfume-trees-go-up-in-price-a-little-bit-during-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/476-the-water-seeped-into-the-city-centre-lampang-not-even-the-distr</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/475-chiang-rai-rapid-supply-of-remedies-rehabilitation-after-floods</loc>
+    <lastmod>2024-09-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/473-gzigir-thai-gdp-growth-67-at-2-6-to-contain-flooding-face-specif</loc>
+    <lastmod>2024-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/472-pinging-idea-gino-spraying-with-water-washing-the-dirt-out-dash</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/471-flash-flood-from-the-hill-water-fall-flood-flood-inundated-house</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/470-rescue-rescue-helps-villagers-trapped-in-the-water-after-moving</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/469-nakhon-phanom-received-grass-for-animal-feed-by-decree-to-help-f</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/468-suggestions-recommendation-to-speed-up-water-management-plan-ind</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/467-sabieda-contacts-joint-situation-chiang-rai-directive-policy-bri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/465-the-total-payment-per-household-was-5-9-thousand-rupees-helping</loc>
+    <lastmod>2024-09-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/463-the-office-of-the-national-water-resources-onwr-has-issued-a-nat</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/462-flash-flood-flash-flooding-flooded-village-midnight-more-than-20</loc>
+    <lastmod>2024-09-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/461-loei-flash-flood-landslides-the-flood-entered-more-than-10-homes</loc>
+    <lastmod>2024-09-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/460-6-juveniles-still-facing-flooding-have-been-affected-1-8-thousan</loc>
+    <lastmod>2024-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/458-the-brain-drain-of-finding-a-way-out-after-the-great-flood-saw-t</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/457-49-dead-49-bodies-flooding-in-35-provinces-still-critical-16-pro</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/456-loei-flash-flood-flood-flowing-into-the-hamlet-accelerating-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/455-from-10-days-also-flooded-many-points-mae-sai-found-sea-mud-cost</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/454-buttons-pundada-people-s-table-mae-sai-chiang-rai-x-there-is-not</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/453-warning-phrae-province-watch-out-for-flooding-increased-tendency</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/452-flooded-ditch-heavy-rain-unable-to-drain-water-flooded-entrance</loc>
+    <lastmod>2024-09-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/451-geography-reiterates-the-need-for-focus-floodwaters-stimulate-th</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/450-temporary-closure-ordered-school-in-khon-kaen-flood-level-1-m</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/447-the-waters-of-the-eun-river-are-still-flowing-flooding-agricultu</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/446-chiang-mai-warning-at-3-p-m-this-evening-new-state-bridge-water</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/445-the-cost-of-electricity-for-houses-flooded-north-easan-district</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/444-the-mud-bath-blocking-the-yangtze-river-in-mamta-district-has-co</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/442-the-floodwaters-are-breaking-through-the-jedi-diaspora-chiang-ma</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/441-geographical-is-removed-from-the-list-accelerate-clearing-area-c</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/439-the-water-level-of-the-new-state-bridge-reaches-4-83-meters-near</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/438-madame-flour-in-collaboration-with-unicef-landed-at-chiang-rai-a</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/437-chiang-mai-flood-flooded-hospital-lanna3-water-level-pinging-cri</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/435-11-provinces-store-of-chao-phraya-dam-adds-to-the-supply-of-burn</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/433-lampang-participated-on-the-9th-of-january-and-already-4-lives-2</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/432-three-thousand-pigs-drowned-for-three-days-and-300-died</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-09-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/427-the-season-landed-on-the-ground-to-monitor-the-situation-chao-ph</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/425-yom-river-escape-from-sukhothai-phitsanulok-xendx-concentrate-on</loc>
+    <lastmod>2024-09-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/423-provincial-flooding-leaves-18-provinces-out-of-37-states-deaths</loc>
+    <lastmod>2024-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/422-loei-joint-flash-flood-joint-village-level2m-residents-in-heat-l</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/421-general-report-on-the-flood-situation-in-14-provinces-emergency</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/419-the-flooded-mass-of-chiang-mai-this-evening-the-record-breaking</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/418-the-director-of-the-administrative-center-elephant-crying-the-si</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/417-white-woman-with-a-group-of-friends-pl-o-praspchai-friends-group</loc>
+    <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/416-general-summary-50-days-water-situation-in-38-provinces-affectin</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/415-chiang-mai-crisis-new-state-bridge-water-level-is-5-01-meters-he</loc>
+    <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/414-flooded-economic-zone-chiang-mai-some-spots-are-as-narrow-as-2-m</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/411-at-the-end-of-the-rainy-season-dams-forests-conserve-water-100-s</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/408-officials-from-bangkok-come-to-help-clean-up-the-sewage-and-reha</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/406-chiang-mai-joint-transportation-of-the-2nd-and-3rd-districts-of</loc>
+    <lastmod>2024-10-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/405-singh-asaja-associate-faculty-of-medicine-m-chiang-mai-helped-a</loc>
+    <lastmod>2024-10-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/403-forward-rescue-boat-wreck-area-saraphi-71-year-old-woman-already</loc>
+    <lastmod>2024-10-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/401-the-flood-relief-dam-chiang-mai-opens-the-dam-to-supply-48-000-l</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/400-bigtaoi-is-a-regional-police-force-of-region-5-that-looks-after</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/399-agriculture-is-affirmed-waterproof-bangkok-province</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://sifi.wefgis.com/event/397-monsignor-follow-up-on-the-recovery-mae-sai-prepare-a-proposal-t</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://sifi.wefgis.com/event/398-lamphun-joint-get-water-from-chiang-mai-x-joint-2-villages-are-s</loc>
+    <lastmod>2024-10-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/397-monsignor-follow-up-on-the-recovery-10-thousand-baht-prepare-a-p</loc>
+    <lastmod>2024-10-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/396-the-floodwaters-of-the-river-led-a-team-of-youths-to-help-the-te</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/395-effect-flood-crisis-drag-accumulation-maximum-length-over-the-ye</loc>
+    <lastmod>2024-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/394-floodwaters-flash-flood-flooding-flood-house-lab-bang-latest-no</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/393-m-chamber-of-commerce-estimated-flood-damage-67-3-6-trillion</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/392-general-summary-flood-events-chiang-mai-second-round-double-up-5</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/391-the-problem-is-that-with-the-exception-of-the-dictionary-the-adv</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/390-a-record-52-accumulated-floods-in-15-provinces-affecting-50-000</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/389-bang-ban-system-water-up-by-the-hour-roads-houses-households-dum</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/388-gujarat-sri-lanka-floods-are-expected-to-cause-5-95-trillion-wor</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/387-special-warfare-commander-ordered-an-expeditionary-force-to-the</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/386-agriculture-has-reduced-the-steps-to-provide-disaster-relief</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/383-the-department-of-meteorology-warns-of-southeast-heavy-rain-sudd</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/382-there-are-still-floods-in-the-area-killing-53-people-emergency-r</loc>
+    <lastmod>2024-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/380-yala-heavy-rain-crashes-slide-down-the-side-of-the-bridge-flash</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/379-mr-repeat-mr-facilities-manager-the-city-clerk-is-offering-10-00</loc>
+    <lastmod>2024-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/377-it-s-been-5-days-city-lamphun-sinking-foul-water-smell-foul-smel</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/375-record-flash-flood-many-midnight-farm-houses-in-utai-prefecture</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://sifi.wefgis.com/event/374-the-agriculture-promotion-department-estimates-that-the-survey-o</loc>
+    <lastmod>2024-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
     <loc>https://sifi.wefgis.com/event/373-water-reduction-debt-relief-farmers-od-have-to-borrow-money-to-g</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2024-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://sifi.wefgis.com/event/371-residents-of-he-chaada-etc-landed-on-the-ground-solve-common-pro</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/370-the-bishop-asserted-that-the-governor-had-acted-in-accordance-wi</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/368-how-long-do-you-have-to-endure-the-people-of-lamphun-the-rocks-o</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/365-chapter-4-awarded-white-sigaki-thai-clothing-to-chiang-rai-teach</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/364-business-chiang-rai-hoping-to-see-thunder-after-rain-connect-thi</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/362-open-minute-flash-flood-collapse-farmhouse-uthai-thani-buying-a</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/361-bishop-chiang-rai-prepared-to-hand-over-the-area-from-28-village</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/360-the-plan-of-cure-action-is-jointly-developed-by-safe-factory-tha</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/359-chao-phraya-dam-reducer-of-water-leakage-minus-m-m-reliever-of-m</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/358-we-need-to-evacuate-urgently-floodwaters-in-the-immigration-cent</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/357-geographical-all-sectors-contribute-to-flood-south-full-after-th</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/355-pattani-joint-heavy-flooding-water-leaked-into-4-hospitals-annou</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/354-check-11-route-pattani-was-cut-off-by-floodwaters-record-hurry-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/352-rural-highway-open-flood-lane-narathiwat-vehicles-cannot-pass-th</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/349-residents-of-hat-yai-floodwaters-food-shortages-municipality-rai</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/345-heavy-rain-continues-flash-flood-flood-inundates-house-of-betong</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/344-province-5-still-has-a-flood-situation-provincial-coordinator-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/343-phatthalung-zimbadal-announcement-of-school-closure-reminder-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/342-the-governor-laid-out-4-guidelines-for-dealing-with-a-flood-situ</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/341-floodwaters-narathiwat-r-r-orders-cease-and-desist-of-teaching-c</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/339-floodwaters-begin-to-recede-phatthalung-after-the-rain-stopped-f</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/338-the-flooded-city-is-in-crisis-the-river-is-still-receiving-conti</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/337-the-department-is-still-reviewing-the-city-of-kon-finding-that-m</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/335-narathiwat-complex-flood-crisis-3-lives-rescued-from-the-flu-aft</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/334-floodwaters-songkhla-8-dead-and-8-wounded-the-governor-has-order</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/331-floodwaters-narathiwat-still-in-crisis-ask-the-pump-to-speed-up</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/330-deputy-governor-suras-sattar-hastened-to-repair-floodwaters-afte</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/327-flooded-island-after-a-calm-rain-stop-and-go-search-for-missing</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/326-phatthalung-flood-flood-even-when-it-s-not-raining-flood-when-it</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/324-the-back-of-the-water-chao-phraya-dam-level-up-makes-the-area-ou</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/322-texas-flood-drowned-24-summer-camp-kids-missing-25-more-trumps-s</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/321-the-office-of-the-national-water-resources-onwr-has-issued-an-al</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/317-heavy-rains-uncontrollable-flooding-and-hundreds-of-crops-were-d</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/316-residents-of-mae-sai-sign-a-petition-for-the-prime-minister-to-g</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/314-it-rained-heavily-all-night-participate-maha-sarakham-participat</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/313-the-prime-minister-is-following-up-on-the-floods-mae-sai-worried</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/309-nakhon-phanom-mekong-river-xendx-extend-continuously-to-the-cris</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/308-2-mission-of-national-importance-jet-ski-rescues-flooded-north-b</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/306-sri-monk-s-monastery-open-area-for-survivors-floodwaters-nan-bei</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/302-heavy-rainfall-planted-more-than-15-000-rice-fields-declared-a-d</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/301-the-water-from-spsp-lao-arrives-at-chiang-khan-this-afternoon-an</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/300-japan-is-experiencing-record-breaking-heavy-rains-flooding-in-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/298-chaiyaphum-flooded-by-rain-flash-flood-the-dam-broke-down-again</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/296-bangkok-heavy-rains-in-several-districts-heavy-rainfall-in-rural</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/295-soldiers-responded-to-help-villagers-in-the-village-of-satamuul</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/294-the-northern-water-flows-into-chao-phraya-dam-continuous-high-ti</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/292-uthai-thani-co-located-residents-of-the-house-hostel-chao-phraya</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/291-ang-thong-chao-phraya-river-continuous-elevators-flooded-public</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/290-chai-nat-heavy-rains-are-still-in-the-air-and-residents-are-acce</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/287-old-ruins-encountered-flash-flood-flooded-2-villages-affected-al</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/286-several-hours-of-rain-made-sukhothai-flooded-several-areas-of-th</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/285-the-oil-spill-in-tlingit-flooded-6-villages-with-500-inhabitants</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/284-urgently-expect-5-pm-tonight-floodwaters-low-lying-communities-b</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/283-residents-of-ranga-village-have-witnessed-massive-flooding-the-w</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/282-the-office-of-the-national-water-resources-onwr-uses-the-frontal</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/281-the-floodwaters-caused-a-catastrophic-disaster-in-1954-and-the-e</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/279-the-wall-cracks-and-water-leaks-in-residents-carrying-their-belo</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/278-the-nation-reiterates-the-water-is-not-over-but-unstoppable-orde</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/277-residents-of-wyeong-on-monday-afternoon-went-on-strike-due-to-re</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/276-let-s-work-together-bangkok-88-km-long-barrier-installed-water-p</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/275-phichit-heavy-heat-flash-flood-displacement-of-houses-jail-cells</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/273-progress-slider-village-pang-oong-chiang-mai-deaths-increased-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/271-heavy-rains-flooded-the-main-highway-making-it-difficult-for-car</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/270-p-t-j-state-responds-to-how-the-floodwaters-shekidda-flow-into-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/269-loei-province-superstorm-force-buoys-raining-all-night-flash-flo</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/266-narathiwat-warning-follow-the-announcement-closely-floodwaters-a</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/265-lieutenant-colonel-ed-peretin-announces-the-payment-of-compensat</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/264-floods-spread-across-11-districts-affecting-58-477-households-ki</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/261-water-levels-have-risen-three-times-flooding-as-high-as-2m-the-v</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/260-uttaradit-heavy-flooding-golden-sandstone-floodwaters-the-effect</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/256-shirin-calls-on-the-deputy-attorney-general-to-do-some-work-don</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/255-flash-flood-uh-joint-frontal-arthritis-phichit-administered-to-p</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/254-bangkok-equipped-with-handheld-various-north-water-high-power-pu</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/253-the-office-of-the-national-water-resources-onwr-manages-water-ma</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/252-there-are-more-than-4-000-farms-that-die-waste-water-give-off-a</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/251-nationally-deal-across-state-yan-is-not-as-worrying-as-the-year</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/249-homeowners-in-crisis-large-leakage-found-village-pharmacy-sing-b</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/248-move-chao-phraya-dam-joint-5-villages-flooded-villagers-distrust</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/244-ang-thong-avoid-the-33-fog-forest-after-the-flood-2-side-of-the</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/239-floodwaters-sena-heavy-heat-pumps-the-municipality-is-accelerati</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/238-landing-on-the-site-of-the-shelter-center-driving-a-vulnerable-g</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/237-resident-bang-ban-odd-feeling-psychotic-living-life-is-difficult</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/233-female-elephants-resistant-to-waterproofing-soy-people-war-11-tr</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/231-nationalist-sucking-the-battle-water-indicating-better-than-yest</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/230-chao-phraya-increase-water-drainage-warning-4-j-w-move-the-bucke</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/229-floodwaters-flooded-taesung-village-3rd-round-homeowners-heat-up</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/226-villagers-complained-that-the-agriculture-minister-the-head-of-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/225-chennai-main-sinkings-2nd-round-chao-phraya-dam-system-increase</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/224-the-office-of-the-national-water-resources-onwr-has-budgeted-bil</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/223-the-minister-of-water-has-joined-in-and-has-intensified-the-dese</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/222-saphyaya-is-a-pre-municipal-pump-after-chao-phraya-dam-xendx-inc</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/219-opening-of-treatment-department-of-livestock-floods-in-the-south</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/215-the-water-level-continues-to-rise-rep-sukhothai-closed-the-entra</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/214-tragic-discovery-of-a-95-year-old-woman-s-body-submerged-in-wate</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/213-the-state-department-replied-why-is-my-house-flooded-the-answer</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/211-the-breach-of-the-waterproof-walls-in-baekje-village-chai-nat-mo</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/210-question-who-let-the-people-drown-for-6-months-indicates-the-gov</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/209-in-september-11-districts-were-severely-affected-with-62-348-hou</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/207-involved-in-hat-yai-heavy-roads-lopburi-rameshwar-street-was-cut</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/206-competent-do-not-abandon-the-problem-reiterate-the-need-to-accel</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/204-the-prime-minister-apologized-to-the-people-of-ang-thong-relieve</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/199-permitting-withdrawal-of-flood-relief-funds-to-build-irrigation</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/197-the-people-of-oyuthyaya-od-who-have-been-under-heavy-water-for-m</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/196-the-office-of-the-national-water-resources-onwr-warned-at-9-p-m</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/192-the-deputy-head-of-the-department-of-water-resources-descended-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/191-community-people-in-medtal-nunt-ood-flooded-for-2-months-the-wat</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/188-hat-yai-jimbadal-municipality-hoisting-the-yellow-flag-12-area-w</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/185-the-prime-minister-s-policy-board-has-landed-on-the-spot-to-insp</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/184-more-than-10-schools-closed-this-morning-department-of-disaster</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/183-floodwaters-flooded-a-house-and-a-man-from-the-village-of-taptum</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/181-radar-sensors-have-detected-torrential-rain-in-the-southern-part</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/180-trang-heavy-loads-closure-of-14-schools-declared-disaster-zones</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/179-phatthalung-heavily-flooded-found-tin-slide-3-dots-warning-the-p</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/177-trang-swamp-lack-of-roads-denslide-after-a-downpour-officials-ar</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/176-the-crashed-pattani-water-mass-penetrated-into-the-republic-of-k</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/174-floodwaters-hat-yai-heavy-firefighters-alerted-to-9-area-blackou</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/171-piti-in-the-capital-concerned-about-floods-decree-100-million-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/170-joint-venture-joint-venture-under-pressure-capital-cost-overruns</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/168-thailand-disaster-flood-water-20-jv-under-the-baadal-crisis-18-h</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/166-participating-phatthalung-beginning-of-relief-some-areas-are-sti</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/165-hat-yai-hurry-up-all-over-the-city-open-the-pshch-coordinates-pl</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/163-prime-minister-anupam-kher-is-staying-at-the-shelter-until-it-is</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/161-dozens-of-lives-including-small-children-escaped-the-flood-hat-y</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/160-flood-hat-yai-crisis-it-s-late-in-the-night-and-people-are-waiti</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/158-q-hotel-hat-yai-the-flooded-reservoir-generated-income-for-the-r</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/157-the-national-stadium-hat-yai-is-also-open-for-service-prepare-to</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/153-hat-yai-big-cleaning-29-november-1000-people-helping-to-rebuild</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/151-the-tek-tung-foundation-is-leading-a-team-to-help-the-flood-vict</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/150-jury-points-to-flood-crisis-hat-yai-reasons-for-non-systemic-rel</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/149-please-help-urgently-staying-with-a-2-month-old-baby-rainfall-an</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/148-dr-a-sushashvir-laye-timeline-of-flood-waters-city-council-hat-y</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/146-flooding-phatthalung-2-dead-14-children-missing-the-area-of-the</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/142-the-office-of-the-national-water-resources-onwr-announced-the-ov</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/139-the-songkhla-plant-overflowed-water-losses-1-2-billion-ordered-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/138-state-of-the-nationwide-flood-summary-southern-region-9-c-joint</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/137-2-elderly-people-caught-in-a-flood-did-not-flee-5-days-the-const</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/132-dr-hat-yai-reported-14-deaths-from-flooding-mostly-elderly-and-c</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/131-heartbreaking-rescue-the-saddest-post-clip-heartbreak-comes-too</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/130-f-s-c-sub-sugar-farmers-flood-prepared-2-trillion-provide-emerge</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/122-narathiwat-announcement-announcing-8-communities-as-red-flag-are</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/116-coordinates-30-lives-stranded-in-floodwaters-hat-yai-has-not-eat</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/115-flash-flood-he-ranks-the-flood-down-another-flood-phatthalung-ho</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/103-urban-physician-nan-rotating-experience-narrates-27-steps-urban</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/96-dr-hat-yai-uploaded-the-latest-image-swimming-today-floodwater-d</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/95-it-s-like-a-city-in-the-middle-of-a-war-teacher-doctor-m-o-tells</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/93-the-death-toll-from-the-southern-flood-was-145-songkhla-110-bodi</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/90-rashda-yan-the-government-along-with-the-administration-entered</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/89-the-survivors-of-ho-oponopono-s-attack-on-the-prime-minister-per</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/88-floodwaters-trang-riverside-flooded-rooftop-white-neighbourhood</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/86-nationwide-population-network-help-urgently-worries-5-5-thousand</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/85-participate-in-pattani-heavy-flooded-hospital-converted-hostel-i</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/84-hat-yai-floor-1-all-damaged-move-to-work-at-council-swans-tempor</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/82-2-inhabitants-phatthalung-riding-a-bicycle-on-the-way-home-from</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/77-homeowner-hat-yai-ood-has-no-tap-water-used-to-wash-the-house-st</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/75-solution-to-the-flood-water-problem-don-t-look-only-at-hat-yai-b</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/73-residents-of-phichit-experiencing-severe-heat-and-flooding-in-th</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/70-police-arrested-a-30-year-old-man-who-voluntarily-fired-a-sawed</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/69-pl-o-nippatta-the-little-gold-5-ghost-towns-in-the-world-that-ac</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/68-bangkok-wheels-rotate-downward-to-recover-the-floor-songkhla-xen</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/65-the-southern-joint-subsidy-9-thousand-baht-reached-the-first-lot</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/64-one-matichon-is-stranded-on-an-island-after-a-disaster-hat-yai-t</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/63-compared-to-the-flood-of-2568-follow-up-to-the-tsunami-of-2547-q</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/61-the-bank-led-the-executives-of-the-ministry-of-industry-on-the-g</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/60-the-synagogue-follows-the-progressive-axis-of-the-floodwaters-fl</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/57-the-city-of-sri-lanka-asks-for-healing-400-000-households-pak-ph</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/54-people-hat-yai-you-are-a-total-failure-please-heal-9-thousand-st</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/53-water-begins-to-recede-schools-accelerated-mud-flushing-after-a</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/51-shipwrecked-for-more-than-4-months-13-areas-affected-sena-begins</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/50-a-look-at-thailand-s-flood-management-management-system-through</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/48-this-afternoon-the-department-of-disaster-prevention-and-mitigat</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/46-3-southern-states-also-flooded-affected-more-than-4-8-thousand-h</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/45-hua-sai-ordered-a-curfew-for-the-homeowner-to-break-the-head-of</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/43-p-s-send-cell-broadcast-warning-traffic-light-suspicion-songkhla</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/42-the-combined-aid-will-cover-more-than-1-56-million-households-in</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/41-trinoush-pushes-for-measures-to-help-employers-insurers-to-reduc</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/40-songkhla-expedited-the-payment-of-the-flood-relief-and-then-comp</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/39-citizens-pudding-project-read-puddings-handed-out-books-and-save</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/36-billion-for-flood-relief-and-then-4-9-billion-baht-who-suffered</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/35-secretary-sp-z-o-o-landed-on-site-songkhla-leading-the-way-in-re</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/34-beware-sea-water-high-tide-flooded-shopping-community-trat-provi</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/31-excluding-electricity-bills-month-of-fiscal-year-flooded-area-so</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/28-trat-flooded-4-villages-hundreds-of-greenhouse-roofs-were-cut-of</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/27-helping-out-7-days-a-week-after-shadow-glass-washing-flooded-hou</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/26-bangkok-alert-11-communities-outside-the-barricade-level-are-bei</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/22-hat-yai-residents-filed-a-claim-for-70-000-in-damages-for-repair</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/18-provincial-model-of-flood-control-divided-into-6-risk-zones-mana</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/17-deepen-the-infrastructure-the-governor-checks-progress-lays-new</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/15-s-g-j-asks-the-deputy-governor-expresses-his-concern-and-asks-fo</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/13-phetchabun-combined-4-villages-hit-by-flash-flood-sudden-flood-f</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/12-rainstorms-krabi-floodwaters-inundate-several-areas-in-the-middl</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/11-people-songkhla-od-electrical-appliances-damaged-by-flooding-rei</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/9-shopping-mall-songkhla-worry-about-moving-square-meters-traffic</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/6-a-lightning-storm-has-struck-central-and-southern-china-engulfin</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/5-trat-heavy-rainfall-heavy-flooded-villages-4-submerged-villages</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/4-china-s-earthquake-has-left-21-dead-bodies-authorities-have-call</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.65</priority>
-  </url>
-  <url>
-    <loc>https://sifi.wefgis.com/event/2-the-group-flood2567-24-september-2024-the-active</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://sifi.wefgis.com/event/372-repeatedly-issued-certificates-of-flood-beneficiaries-9-000-b-la</loc>
+    <lastmod>2024-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>

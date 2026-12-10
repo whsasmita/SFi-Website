@@ -39,39 +39,39 @@ const CrawlableSeoSummary = memo(function CrawlableSeoSummary({
   };
 
   return (
-    <footer className="sifi-seo-footer" aria-label="Ringkasan Data dan Indeks Wilayah SIFI">
+    <footer className="sifi-seo-footer" aria-label="SIFI Flood Data Summary and Province Directory">
       <details className="sifi-seo-details">
         <summary className="sifi-seo-summary-btn">
-          <span>Indeks Data Banjir &amp; Direktori Provinsi SIFI</span>
+          <span>SIFI Flood Data Index &amp; Province Directory</span>
         </summary>
 
         <div className="sifi-seo-drawer-body">
           <section className="sifi-seo-intro">
-            <h2>Tentang SIFI — Sistem Inventory of Flood Information</h2>
+            <h2>About SIFI — Semantic Inventory of Flood Information</h2>
             <p>
-              <strong>SIFI (Sistem Inventory of Flood Information)</strong> adalah platform{' '}
-              <em>Web GIS</em> interaktif dan <em>Semantic Knowledge Graph</em> berbasis RDF/OWL
-              serta SPARQL untuk memetakan kejadian banjir, titik genangan (
-              <code>flood:hasLocation_Flood</code>), posko evakuasi (
-              <code>flood:hasLocation_Evacuation</code>), waktu kejadian, dan dampak kuantitatif
-              bencana secara terstruktur pada periode pengamatan 2024–2026.
+              <strong>SIFI (Semantic Inventory of Flood Information)</strong> is an interactive{' '}
+              <em>Web GIS</em> platform and RDF/OWL- and SPARQL-powered{' '}
+              <em>Semantic Knowledge Graph</em> for mapping flood events, inundated locations (
+              <code>flood:hasLocation_Flood</code>), evacuation shelters (
+              <code>flood:hasLocation_Evacuation</code>), event timestamps, and structured
+              quantitative disaster impacts across the 2024–2026 observation period.
             </p>
             <dl className="sifi-seo-stats-dl">
               <div>
-                <dt>Total Kejadian Banjir</dt>
-                <dd>{totalEvents} kejadian</dd>
+                <dt>Total Flood Events</dt>
+                <dd>{totalEvents} events</dd>
               </div>
               <div>
-                <dt>Lokasi Terdampak</dt>
-                <dd>{totalFloodSites} titik</dd>
+                <dt>Affected Locations</dt>
+                <dd>{totalFloodSites} sites</dd>
               </div>
               <div>
-                <dt>Posko Evakuasi</dt>
-                <dd>{totalEvacSites} lokasi</dd>
+                <dt>Evacuation Shelters</dt>
+                <dd>{totalEvacSites} locations</dd>
               </div>
               <div>
-                <dt>Cakupan Wilayah</dt>
-                <dd>{totalProvinces} provinsi (2024–2026)</dd>
+                <dt>Regional Coverage</dt>
+                <dd>{totalProvinces} provinces (2024–2026)</dd>
               </div>
             </dl>
           </section>
@@ -79,7 +79,7 @@ const CrawlableSeoSummary = memo(function CrawlableSeoSummary({
           {selectedProvince && events.length > 0 && (
             <section className="sifi-seo-events-links">
               <h3>
-                Laporan Kejadian Banjir di{' '}
+                Flood Event Reports in{' '}
                 {selectedProvince.nameEn.replace(/\s+Province/i, '')} ({events.length})
               </h3>
               <ul className="sifi-seo-link-list">
@@ -91,7 +91,7 @@ const CrawlableSeoSummary = memo(function CrawlableSeoSummary({
                         href={evPath}
                         onClick={(e) => handleLinkClick(e, evPath)}
                       >
-                        {ev.titleEn || ev.title || `Kejadian Banjir #${ev.articleId}`}
+                        {ev.titleEn || ev.title || `Flood Event #${ev.articleId}`}
                       </a>
                     </li>
                   );
@@ -100,8 +100,8 @@ const CrawlableSeoSummary = memo(function CrawlableSeoSummary({
             </section>
           )}
 
-          <nav className="sifi-seo-prov-nav" aria-label="Daftar Peta Banjir per Provinsi">
-            <h3>Indeks Peta Banjir per Provinsi ({provinceCatalog.length} Provinsi)</h3>
+          <nav className="sifi-seo-prov-nav" aria-label="Flood Map Directory by Province">
+            <h3>Flood Map Index by Province ({provinceCatalog.length} Provinces)</h3>
             <ul className="sifi-seo-prov-grid">
               {provinceCatalog.map((p) => {
                 const cleanName = String(p.nameEn || '').replace(/\s+Province/i, '');

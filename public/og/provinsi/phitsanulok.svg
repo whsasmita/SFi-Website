@@ -23,6 +23,6 @@
   <text x="112" y="236" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="6">PHITSANULOK</text>
   <text x="112" y="294" fill="#cbd5e1" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="28" font-weight="500">Peta Banjir &amp; Knowledge Graph Provinsi Phitsanulok</text>
   <line x1="112" y1="342" x2="1088" y2="342" stroke="#334155" stroke-width="2"/>
-  <text x="112" y="408" fill="#38bdf8" font-family="JetBrains Mono,Consolas,monospace" font-size="24" font-weight="700">20 Recorded Flood Events • Centroid [17.0274, 100.4904]</text>
+  <text x="112" y="408" fill="#38bdf8" font-family="JetBrains Mono,Consolas,monospace" font-size="24" font-weight="700">10 Recorded Flood Events • Centroid [17.0274, 100.4904]</text>
   <text x="112" y="502" fill="#94a3b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20">sifi.wefgis.com • Interactive Web GIS &amp; RDF Knowledge Graph</text>
 </svg>

@@ -122,9 +122,9 @@ function injectRouteSeoIntoHtml(templateHtml, {
           </header>
           <div class="sifi-ssg-pill">Thailand &bull; L1</div>
         </div>
-        <footer class="sifi-ssg-seo" aria-label="Ringkasan Data dan Indeks Wilayah SIFI">
+        <footer class="sifi-ssg-seo" aria-label="SIFI Flood Data Summary and Province Directory">
           <details>
-            <summary>Indeks Data Banjir &amp; Direktori Provinsi SIFI</summary>
+            <summary>SIFI Flood Data Index &amp; Province Directory</summary>
             <article class="sifi-prerender-article">${crawlerBodyHtml}</article>
           </details>
         </footer>
