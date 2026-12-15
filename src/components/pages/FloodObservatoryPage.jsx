@@ -69,6 +69,8 @@ export default function FloodObservatoryPage() {
   const searchInputRef = useRef(null);
   const telemetryBusRef = useRef(null);
   const drilldownAbortRef = useRef(null);
+  const drilldownRequestIdRef = useRef(0);
+  const selectedProvinceRef = useRef(null);
 
   const [viewport, setViewport] = useState(() => ({
     lat: route.mapQuery?.lat ?? MAP_CONFIG.DEFAULT_CENTER[0],
@@ -171,13 +173,21 @@ export default function FloodObservatoryPage() {
 
   // 2. Load Province Drilldown (Paginated first 25 events + shelters, AbortController + IndexedDB cached)
   const loadProvinceData = useCallback(async (prov) => {
+    if (!prov?.nameEn) {
+      setDrilldownLoading(false);
+      return;
+    }
+
     drilldownAbortRef.current?.abort();
     const abortCtrl = new AbortController();
     drilldownAbortRef.current = abortCtrl;
+    const reqId = ++drilldownRequestIdRef.current;
 
+    selectedProvinceRef.current = prov;
     setSelectedProvince(prov);
     setSelectedDistrict(null);
     setFocusedEntity(null);
+    setDrilldownData({ events: [], evacuations: [], pageInfo: null });
     setDrilldownLoading(true);
     setLoadingMessage(`Loading disaster records for ${prov.nameEn}...`);
     setDrilldownError(null);
@@ -186,24 +196,49 @@ export default function FloodObservatoryPage() {
       const result = await fetchProvinceDrilldown(prov.nameEn, {
         first: 25,
         signal: abortCtrl.signal,
+        timeoutMs: 25000,
       });
-      if (!abortCtrl.signal.aborted) {
+      if (reqId === drilldownRequestIdRef.current && !abortCtrl.signal.aborted) {
+        const safeResult = {
+          events: Array.isArray(result?.events) ? result.events : [],
+          evacuations: Array.isArray(result?.evacuations)
+            ? result.evacuations
+            : [],
+          pageInfo: result?.pageInfo || null,
+        };
         startTransition(() => {
-          setDrilldownData(result);
+          setDrilldownData(safeResult);
         });
       }
     } catch (err) {
-      if (err?.name !== 'AbortError') {
+      if (
+        reqId === drilldownRequestIdRef.current &&
+        err?.name !== 'AbortError'
+      ) {
         console.error('Drilldown fetch error:', err);
         setDrilldownError(
-          `Failed to load drilldown data for ${prov.nameEn}: ${err.message}`
+          `Failed to load drilldown data for ${prov.nameEn}: ${
+            err?.message || 'Unknown error'
+          }`
         );
       }
     } finally {
-      if (!abortCtrl.signal.aborted) {
+      if (drilldownAbortRef.current === abortCtrl) {
+        drilldownAbortRef.current = null;
+      }
+      if (reqId === drilldownRequestIdRef.current) {
         setDrilldownLoading(false);
       }
     }
+  }, []);
+
+  // Cleanup any in-flight drilldown request on unmount
+  useEffect(() => {
+    return () => {
+      drilldownRequestIdRef.current += 1;
+      drilldownAbortRef.current?.abort();
+      drilldownAbortRef.current = null;
+    };
   }, []);
 
   const handleLoadMoreEvents = useCallback(async () => {
@@ -259,10 +294,11 @@ export default function FloodObservatoryPage() {
       }
 
       const targetProv = apiProv || seoProv;
+      const currentProv = selectedProvinceRef.current;
       if (
         targetProv &&
-        (!selectedProvince ||
-          slugifyProvince(selectedProvince.nameEn) !== route.slug)
+        (!currentProv ||
+          slugifyProvince(currentProv.nameEn) !== route.slug)
       ) {
         loadProvinceData(targetProv);
       }
@@ -455,13 +491,18 @@ export default function FloodObservatoryPage() {
   );
 
   const handleResetView = useCallback(() => {
+    drilldownRequestIdRef.current += 1;
     drilldownAbortRef.current?.abort();
+    drilldownAbortRef.current = null;
+    selectedProvinceRef.current = null;
     setSelectedProvince(null);
     setSelectedDistrict(null);
     setFocusedEntity(null);
     setSelectedEventForKg(null);
     setSelectedSiteForKg(null);
     setDrilldownData({ events: [], evacuations: [], pageInfo: null });
+    setDrilldownLoading(false);
+    setDrilldownError(null);
     navigate('/');
     mapRef.current?.resetToThailand();
   }, [navigate]);

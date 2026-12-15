@@ -14,7 +14,21 @@ createRoot(document.getElementById('root')).render(
       persistOptions={{
         persister: idbPersister,
         maxAge: 24 * 60 * 60 * 1000,
-        buster: 'sifi-v2',
+        buster: 'sifi-v3',
+        dehydrateOptions: {
+          shouldDehydrateQuery: (query) => {
+            if (query.state.status !== 'success') return false;
+            // Never persist empty province list from a cold-start or transient backend error
+            if (
+              Array.isArray(query.queryKey) &&
+              query.queryKey[0] === 'provincesSummary' &&
+              (!Array.isArray(query.state.data) || query.state.data.length === 0)
+            ) {
+              return false;
+            }
+            return true;
+          },
+        },
       }}
     >
       <App />

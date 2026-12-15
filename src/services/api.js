@@ -191,76 +191,154 @@ export async function fetchProvinceEventsPage(
 }
 
 /**
+ * Internal network loader for province drilldown (isolated from `queryClient.fetchQuery`
+ * so `prefetchProvinceDrilldown` never deadlocks on a re-entrant TanStack Query key).
+ */
+async function loadProvinceDrilldownData(
+  provinceName,
+  { first = 25, after = null, signal } = {}
+) {
+  if (stage2SchemaSupported) {
+    try {
+      const [eventsPage, evacData] = await Promise.all([
+        fetchProvinceEventsPage(
+          { province: provinceName, first, after },
+          { signal }
+        ),
+        executeGraphQL(
+          PROVINCE_EVACUATIONS_QUERY,
+          { province: provinceName },
+          { signal }
+        ),
+      ]);
+      return {
+        events: eventsPage?.events || [],
+        evacuations: (evacData?.getEvacuationLocations || []).map((loc) =>
+          entityStore.upsert('Location', loc.id || loc.uri, loc)
+        ),
+        pageInfo: eventsPage?.pageInfo || {
+          endCursor: null,
+          hasNextPage: false,
+          totalCount: eventsPage?.events?.length || 0,
+        },
+      };
+    } catch (err) {
+      if (err?.name === 'AbortError') throw err;
+      if (!isMissingSchemaFieldError(err)) throw err;
+      stage2SchemaSupported = false;
+    }
+  }
+
+  const slim = await executeGraphQL(
+    LEGACY_SLIM_DRILLDOWN_QUERY,
+    { province: provinceName, limit: first, offset: 0 },
+    { signal }
+  );
+  const events = (slim?.getFloodEvents || []).map((ev) =>
+    entityStore.normalizeEvent(ev)
+  );
+  return {
+    events,
+    evacuations: slim?.getEvacuationLocations || [],
+    pageInfo: {
+      endCursor: events.length >= first ? String(first) : null,
+      hasNextPage: events.length >= first,
+      totalCount: events.length,
+    },
+  };
+}
+
+function raceWithAbortAndTimeout(promise, { signal, timeoutMs = 25000 } = {}) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      const abortErr = new Error('The operation was aborted.');
+      abortErr.name = 'AbortError';
+      reject(abortErr);
+      return;
+    }
+
+    let settled = false;
+    const cleanup = () => {
+      if (timerId !== null) clearTimeout(timerId);
+      if (signal) signal.removeEventListener('abort', onAbort);
+    };
+
+    const onAbort = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      const abortErr = new Error('The operation was aborted.');
+      abortErr.name = 'AbortError';
+      reject(abortErr);
+    };
+
+    const timerId =
+      timeoutMs > 0
+        ? setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            const timeoutErr = new Error(
+              `Drilldown request timed out after ${Math.round(timeoutMs / 1000)}s`
+            );
+            timeoutErr.name = 'TimeoutError';
+            reject(timeoutErr);
+          }, timeoutMs)
+        : null;
+
+    if (signal) {
+      signal.addEventListener('abort', onAbort, { once: true });
+    }
+
+    promise.then(
+      (val) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve(val);
+      },
+      (err) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(err);
+      }
+    );
+  });
+}
+
+/**
  * Province Drilldown Loader (Parallel split: first page of 25 events + province shelters)
  * Cached persistently in IndexedDB via `queryClient` so repeat province clicks take 0ms!
  */
 export async function fetchProvinceDrilldown(
   provinceName,
-  { first = 25, after = null, signal } = {}
+  { first = 25, after = null, signal, timeoutMs = 25000 } = {}
 ) {
-  return queryClient.fetchQuery({
+  const fetchPromise = queryClient.fetchQuery({
     queryKey: ['provinceDrilldown', provinceName, first, after || 'initial'],
     staleTime: 5 * 60 * 1000,
-    queryFn: async ({ signal: rqSignal }) => {
-      const activeSignal = signal || rqSignal;
-
-      if (stage2SchemaSupported) {
-        try {
-          const [eventsPage, evacData] = await Promise.all([
-            fetchProvinceEventsPage(
-              { province: provinceName, first, after },
-              { signal: activeSignal }
-            ),
-            executeGraphQL(
-              PROVINCE_EVACUATIONS_QUERY,
-              { province: provinceName },
-              { signal: activeSignal }
-            ),
-          ]);
-          return {
-            events: eventsPage.events,
-            evacuations: (evacData.getEvacuationLocations || []).map((loc) =>
-              entityStore.upsert('Location', loc.id || loc.uri, loc)
-            ),
-            pageInfo: eventsPage.pageInfo,
-          };
-        } catch (err) {
-          if (err?.name === 'AbortError') throw err;
-          if (!isMissingSchemaFieldError(err)) throw err;
-          stage2SchemaSupported = false;
-        }
-      }
-
-      const slim = await executeGraphQL(
-        LEGACY_SLIM_DRILLDOWN_QUERY,
-        { province: provinceName, limit: first, offset: 0 },
-        { signal: activeSignal }
-      );
-      const events = (slim.getFloodEvents || []).map((ev) =>
-        entityStore.normalizeEvent(ev)
-      );
-      return {
-        events,
-        evacuations: slim.getEvacuationLocations || [],
-        pageInfo: {
-          endCursor: events.length >= first ? String(first) : null,
-          hasNextPage: events.length >= first,
-          totalCount: events.length,
-        },
-      };
-    },
+    queryFn: ({ signal: rqSignal }) =>
+      loadProvinceDrilldownData(provinceName, {
+        first,
+        after,
+        signal: rqSignal,
+      }),
   });
+
+  return raceWithAbortAndTimeout(fetchPromise, { signal, timeoutMs });
 }
 
 /**
  * Prefetch province drilldown on province badge hover / touchstart
+ * Uses `loadProvinceDrilldownData` directly to avoid TanStack Query re-entrant key deadlock.
  */
 export function prefetchProvinceDrilldown(provinceName) {
   if (!provinceName) return;
   queryClient.prefetchQuery({
     queryKey: ['provinceDrilldown', provinceName, 25, 'initial'],
     queryFn: ({ signal }) =>
-      fetchProvinceDrilldown(provinceName, { first: 25, signal }),
+      loadProvinceDrilldownData(provinceName, { first: 25, signal }),
     staleTime: 5 * 60 * 1000,
   });
 }
