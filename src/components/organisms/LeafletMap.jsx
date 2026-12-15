@@ -12,6 +12,7 @@ import {
 import { createPortal } from 'react-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import '../../styles/markerPopup.css';
 import { MAP_CONFIG } from '../../config/constants.js';
 import { formatEnglishAddress } from '../../utils/addressNormalizer.js';
 import {
@@ -248,7 +249,9 @@ const LeafletMapInner = forwardRef(function LeafletMap(
   const switchingToSheetGuardRef = useRef(false);
 
   const baseTileLayerRef = useRef(null);
+  const activeTileKeyRef = useRef(null);
   const boundaryLayerRef = useRef(null);
+  const boundaryChunkCancelRef = useRef(null);
   const activeProvDetailGeoRef = useRef(null);
 
   const callbacksRef = useRef({
@@ -398,9 +401,77 @@ const LeafletMapInner = forwardRef(function LeafletMap(
     },
   }));
 
-  // 1. Spawn Dedicated Web Worker for `supercluster` (Zero Main-Thread Clustering)
-  useEffect(() => {
-    if (typeof Worker === 'undefined') return undefined;
+  // Helper: Incrementally add GeoJSON features in idle chunks so main thread never blocks > 50ms
+  const mountNationalBoundariesChunked = (geoJson) => {
+    const map = mapInstanceRef.current;
+    const renderer = canvasRendererRef.current;
+    if (!map || !renderer || boundaryLayerRef.current || !geoJson) return;
+
+    boundaryChunkCancelRef.current?.();
+
+    const isDarkVisual = basemap === 'dark' || theme === 'dark';
+    const style = isDarkVisual
+      ? MAP_CONFIG.BOUNDARY_STYLES.DARK
+      : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
+
+    const layer = L.geoJSON(null, {
+      renderer,
+      interactive: false,
+      style: () => style,
+    }).addTo(map);
+    boundaryLayerRef.current = layer;
+
+    const features = Array.isArray(geoJson.features) ? geoJson.features : [];
+    const CHUNK_SIZE = 16;
+    let index = 0;
+    let cancelled = false;
+    let handle = null;
+
+    const scheduleNext = (fn) => {
+      if (typeof window.requestIdleCallback === 'function') {
+        handle = window.requestIdleCallback(fn, { timeout: 220 });
+      } else {
+        handle = setTimeout(fn, 16);
+      }
+    };
+
+    const processChunk = () => {
+      if (cancelled || !mapInstanceRef.current || boundaryLayerRef.current !== layer) {
+        return;
+      }
+      const end = Math.min(index + CHUNK_SIZE, features.length);
+      for (let i = index; i < end; i += 1) {
+        layer.addData(features[i]);
+      }
+      index = end;
+      if (index < features.length) {
+        scheduleNext(processChunk);
+      } else {
+        scheduleNext(() => {
+          if (!cancelled) registerGeoJsonFeatures(geoJson);
+        });
+      }
+    };
+
+    scheduleNext(processChunk);
+
+    boundaryChunkCancelRef.current = () => {
+      cancelled = true;
+      if (handle !== null) {
+        if (typeof window.cancelIdleCallback === 'function') {
+          window.cancelIdleCallback(handle);
+        } else {
+          clearTimeout(handle);
+        }
+      }
+    };
+  };
+
+  // 1. Lazy Web Worker Spawner for `supercluster` & Off-Thread GeoJSON Parsing
+  const ensureClusterWorker = () => {
+    if (clusterWorkerRef.current || typeof Worker === 'undefined') {
+      return clusterWorkerRef.current;
+    }
     const worker = new Worker(
       new URL('../../workers/cluster.worker.js', import.meta.url),
       { type: 'module' }
@@ -416,34 +487,11 @@ const LeafletMapInner = forwardRef(function LeafletMap(
         }
       } else if (msg.type === 'GEOJSON_READY' && msg.geoJson) {
         cachedNationalLowGeo = msg.geoJson;
-        registerGeoJsonFeatures(msg.geoJson);
-        const map = mapInstanceRef.current;
-        if (map && !boundaryLayerRef.current) {
-          const isDarkVisual = basemap === 'dark' || theme === 'dark';
-          const style = isDarkVisual
-            ? MAP_CONFIG.BOUNDARY_STYLES.DARK
-            : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
-          boundaryLayerRef.current = L.geoJSON(msg.geoJson, {
-            renderer: canvasRendererRef.current,
-            interactive: false,
-            style: () => style,
-          }).addTo(map);
-        }
+        mountNationalBoundariesChunked(msg.geoJson);
       } else if (msg.type === 'GEOJSON_ERROR') {
         loadNationalLowGeoJson(new AbortController().signal)
           .then((geoJson) => {
-            const map = mapInstanceRef.current;
-            const renderer = canvasRendererRef.current;
-            if (!map || !renderer || boundaryLayerRef.current) return;
-            const isDarkVisual = basemap === 'dark' || theme === 'dark';
-            const style = isDarkVisual
-              ? MAP_CONFIG.BOUNDARY_STYLES.DARK
-              : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
-            boundaryLayerRef.current = L.geoJSON(geoJson, {
-              renderer,
-              interactive: false,
-              style: () => style,
-            }).addTo(map);
+            mountNationalBoundariesChunked(geoJson);
           })
           .catch((error) => {
             console.warn('National GeoJSON load skipped:', error.message);
@@ -460,11 +508,16 @@ const LeafletMapInner = forwardRef(function LeafletMap(
       }
     };
 
+    return worker;
+  };
+
+  useEffect(() => {
     return () => {
-      worker.terminate();
+      boundaryChunkCancelRef.current?.();
+      clusterWorkerRef.current?.terminate();
       clusterWorkerRef.current = null;
     };
-  }, [disableMapAnimations]);
+  }, []);
 
   // 2. Initialize Leaflet Map with Pure Canvas Renderer & Mobile Tile Optimizations
   useEffect(() => {
@@ -525,6 +578,7 @@ const LeafletMapInner = forwardRef(function LeafletMap(
     baseTileLayerRef.current = L.tileLayer(tileConfig.url, tileConfig.options).addTo(
       map
     );
+    activeTileKeyRef.current = `${basemap}:${theme}:${isMobileRef.current}`;
 
     // Single Hardware-Accelerated `<canvas>` Marker Layer (0 DOM Marker Elements!)
     const markerLayer = new CanvasMarkerLayer({
@@ -543,21 +597,13 @@ const LeafletMapInner = forwardRef(function LeafletMap(
     const geoAbort = new AbortController();
     const loadBoundariesWhenIdle = () => {
       if (cachedNationalLowGeo) {
-        if (!mapInstanceRef.current || boundaryLayerRef.current) return;
-        const isDarkVisual = basemap === 'dark' || theme === 'dark';
-        const style = isDarkVisual
-          ? MAP_CONFIG.BOUNDARY_STYLES.DARK
-          : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
-        boundaryLayerRef.current = L.geoJSON(cachedNationalLowGeo, {
-          renderer: canvasRenderer,
-          interactive: false,
-          style: () => style,
-        }).addTo(map);
+        mountNationalBoundariesChunked(cachedNationalLowGeo);
         return;
       }
 
-      if (clusterWorkerRef.current) {
-        clusterWorkerRef.current.postMessage({
+      const worker = ensureClusterWorker();
+      if (worker) {
+        worker.postMessage({
           type: 'FETCH_GEOJSON',
           requestId: Date.now(),
           url: '/geo/thailand_provinces_low.json',
@@ -567,17 +613,7 @@ const LeafletMapInner = forwardRef(function LeafletMap(
 
       loadNationalLowGeoJson(geoAbort.signal)
         .then((geoData) => {
-          if (!mapInstanceRef.current) return;
-          const isDarkVisual = basemap === 'dark' || theme === 'dark';
-          const style = isDarkVisual
-            ? MAP_CONFIG.BOUNDARY_STYLES.DARK
-            : MAP_CONFIG.BOUNDARY_STYLES.LIGHT;
-          const layer = L.geoJSON(geoData, {
-            renderer: canvasRenderer,
-            interactive: false,
-            style: () => style,
-          }).addTo(map);
-          boundaryLayerRef.current = layer;
+          mountNationalBoundariesChunked(geoData);
         })
         .catch((err) => {
           if (err.name !== 'AbortError') {
@@ -588,10 +624,10 @@ const LeafletMapInner = forwardRef(function LeafletMap(
 
     const idleHandle =
       typeof window.requestIdleCallback === 'function'
-        ? window.requestIdleCallback(loadBoundariesWhenIdle, { timeout: 1400 })
-        : setTimeout(loadBoundariesWhenIdle, 350);
+        ? window.requestIdleCallback(loadBoundariesWhenIdle, { timeout: 1800 })
+        : setTimeout(loadBoundariesWhenIdle, 450);
 
-    // Emit initial telemetry & viewport bbox
+    // Emit initial telemetry (skip immediate URL mutation on initial mount)
     const c = map.getCenter();
     const z = map.getZoom();
     telemetryBusRef?.current?.({
@@ -599,12 +635,6 @@ const LeafletMapInner = forwardRef(function LeafletMap(
       lng: c.lng,
       zoom: z,
       mode: 'center',
-    });
-    callbacksRef.current.onViewportSettled?.({
-      lat: c.lat,
-      lng: c.lng,
-      zoom: z,
-      bbox: getMapBbox(map),
     });
 
     const hasFinePointer =
@@ -762,20 +792,23 @@ const LeafletMapInner = forwardRef(function LeafletMap(
     });
   }, [theme, maxMarkers, isLiteMode]);
 
-  // 4. React to Basemap or Theme Changes
+  // 4. React to Basemap or Theme Changes (Skip redundant swap on initial mount)
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
 
-    if (baseTileLayerRef.current) {
-      map.removeLayer(baseTileLayerRef.current);
+    const nextTileKey = `${basemap}:${theme}:${isMobile}`;
+    if (activeTileKeyRef.current !== nextTileKey) {
+      activeTileKeyRef.current = nextTileKey;
+      if (baseTileLayerRef.current) {
+        map.removeLayer(baseTileLayerRef.current);
+      }
+      const tileConfig = resolveBasemapTile(basemap, theme, isMobile);
+      const newTileLayer = L.tileLayer(tileConfig.url, tileConfig.options);
+      newTileLayer.addTo(map);
+      newTileLayer.bringToBack();
+      baseTileLayerRef.current = newTileLayer;
     }
-
-    const tileConfig = resolveBasemapTile(basemap, theme, isMobile);
-    const newTileLayer = L.tileLayer(tileConfig.url, tileConfig.options);
-    newTileLayer.addTo(map);
-    newTileLayer.bringToBack();
-    baseTileLayerRef.current = newTileLayer;
 
     if (boundaryLayerRef.current && !selectedProvince) {
       const isDarkVisual = basemap === 'dark' || theme === 'dark';
@@ -922,9 +955,10 @@ const LeafletMapInner = forwardRef(function LeafletMap(
     const bbox = getMapBbox(map);
     const zoom = map ? map.getZoom() : 11;
 
-    if (clusterWorkerRef.current) {
+    const worker = ensureClusterWorker();
+    if (worker) {
       clusterReqSeqRef.current += 1;
-      clusterWorkerRef.current.postMessage({
+      worker.postMessage({
         type: 'LOAD_POINTS',
         requestId: clusterReqSeqRef.current,
         points: rawPoints,

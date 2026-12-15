@@ -8,9 +8,8 @@ Allow: /event/
 Allow: /og/
 Allow: /geo/
 
-# Prevent duplicate crawling of raw query-param permutations (canonical points to clean URL)
-Disallow: /*?lat=*
-Disallow: /*&lat=*
+# Query-param map views (?lat=&lng=&z=&layers=) remain crawlable so bots can
+# read <link rel="canonical"> pointing to the clean URL without blocking indexing.
 Disallow: /api/admin/
 
 Sitemap: https://sifi.wefgis.com/sitemap.xml

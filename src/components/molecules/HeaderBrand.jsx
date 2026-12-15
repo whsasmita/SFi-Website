@@ -43,6 +43,7 @@ export default function HeaderBrand({
           className="sifi-brand-logo"
           width="32"
           height="32"
+          decoding="async"
           fetchPriority="high"
         />
       )}

@@ -14,31 +14,24 @@
     <meta name="theme-color" content="#0284c7" />
 
     <!-- Favicons & PWA Web Manifest -->
-    <link rel="icon" type="image/png" href="/src/assets/TA.png" />
-    <link rel="shortcut icon" type="image/png" href="/src/assets/TA.png" />
-    <link rel="apple-touch-icon" href="/src/assets/TA.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/src/assets/TA-64.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/TA-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Early TLS / DNS Resource Hints for API & Map Tile Origins -->
+    <!-- Early TLS / DNS Resource Hints for API & Map Tile Origins (OSM + CartoDB) -->
     <link rel="preconnect" href="https://sfigraphql.wefgis.com" crossorigin />
+    <link rel="dns-prefetch" href="//sfigraphql.wefgis.com" />
     <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin />
     <link rel="preconnect" href="https://b.tile.openstreetmap.org" crossorigin />
-    <link rel="preconnect" href="https://c.tile.openstreetmap.org" crossorigin />
+    <link rel="dns-prefetch" href="//a.tile.openstreetmap.org" />
+    <link rel="dns-prefetch" href="//b.tile.openstreetmap.org" />
+    <link rel="dns-prefetch" href="//c.tile.openstreetmap.org" />
     <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
-
-    <!-- Preload Initial Center Thailand OSM Tiles (Starts Before JS Executes, Eliminates LCP Load Delay) -->
-    <link
-      rel="preload"
-      as="image"
-      href="https://a.tile.openstreetmap.org/6/49/29.png"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="https://b.tile.openstreetmap.org/6/50/29.png"
-      fetchpriority="high"
-    />
+    <link rel="dns-prefetch" href="//a.basemaps.cartocdn.com" />
+    <link rel="dns-prefetch" href="//b.basemaps.cartocdn.com" />
+    <link rel="dns-prefetch" href="//c.basemaps.cartocdn.com" />
+    <link rel="dns-prefetch" href="//d.basemaps.cartocdn.com" />
 
     <!-- Self-hosted variable fonts; swap avoids blocking first paint. -->
     <link

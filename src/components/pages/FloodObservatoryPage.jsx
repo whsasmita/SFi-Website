@@ -8,7 +8,7 @@ import {
   useCallback,
   startTransition,
 } from 'react';
-import taLogo from '../../assets/TA.png';
+import taLogo from '../../assets/TA-64.png';
 import provincesSeoIndex from '../../data/provincesSeoIndex.json';
 import { THEME_CONFIG, MAP_CONFIG } from '../../config/constants.js';
 import {
@@ -37,9 +37,9 @@ import MapShell from '../templates/MapShell.jsx';
 import HeaderBrand from '../molecules/HeaderBrand.jsx';
 import SearchBox from '../molecules/SearchBox.jsx';
 import MapControls from '../organisms/MapControls.jsx';
-import NotFoundPage from './NotFoundPage.jsx';
 
 // Deferred Heavy Map & Non-Critical Panels (Removed from Critical First-Paint Path)
+const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'));
 const LeafletMap = lazy(() => import('../organisms/LeafletMap.jsx'));
 const CrawlableSeoSummary = lazy(() =>
   import('../seo/CrawlableSeoSummary.jsx')
@@ -134,16 +134,25 @@ export default function FloodObservatoryPage() {
   // Defer LeafletMap & GraphQL Data Fetches until AFTER First Paint (Shell-First)
   const [shellPainted, setShellPainted] = useState(false);
   useEffect(() => {
+    let idleId = null;
     let timerId = null;
+    const triggerHydration = () => {
+      startTransition(() => {
+        setShellPainted(true);
+      });
+    };
     const rafId = requestAnimationFrame(() => {
-      timerId = setTimeout(() => {
-        startTransition(() => {
-          setShellPainted(true);
-        });
-      }, 0);
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(triggerHydration, { timeout: 120 });
+      } else {
+        timerId = setTimeout(triggerHydration, 60);
+      }
     });
     return () => {
       cancelAnimationFrame(rafId);
+      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
       clearTimeout(timerId);
     };
   }, []);
@@ -322,8 +331,13 @@ export default function FloodObservatoryPage() {
     }
   }, [route.type, route.slug, route.eventId, provinces, loadProvinceData]);
 
-  // Sync layer toggles to query params (?layers=)
+  // Sync layer toggles to query params (?layers=) only after user interaction
+  const hasMountedLayersRef = useRef(false);
   useEffect(() => {
+    if (!hasMountedLayersRef.current) {
+      hasMountedLayersRef.current = true;
+      return;
+    }
     if (route.type === 'not-found') return;
     replaceMapStateInUrl({
       lat: viewport.lat,
@@ -629,13 +643,15 @@ export default function FloodObservatoryPage() {
 
   if (routeNotFound) {
     return (
-      <NotFoundPage
-        pathname={route.canonicalPath}
-        onNavigate={(path) => {
-          setRouteNotFound(false);
-          navigate(path);
-        }}
-      />
+      <Suspense fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}>
+        <NotFoundPage
+          pathname={route.canonicalPath}
+          onNavigate={(path) => {
+            setRouteNotFound(false);
+            navigate(path);
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -677,33 +693,37 @@ export default function FloodObservatoryPage() {
         loadingMessage={loadingMessage}
         error={error}
         map={
-          <Suspense
-            fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}
-          >
-            <LeafletMap
-              ref={mapRef}
-              theme={theme}
-              basemap={basemap}
-              isMobile={isMobile}
-              isLiteMode={isLiteMode}
-              maxMarkers={maxMarkers}
-              clusterRadius={clusterRadius}
-              disableMapAnimations={disableMapAnimations}
-              initialViewport={route.mapQuery}
-              provinces={provinces}
-              selectedProvince={selectedProvince}
-              selectedDistrict={selectedDistrict}
-              focusedEntity={focusedEntity}
-              drilldownData={drilldownData}
-              showFloods={showFloods}
-              showEvacuations={showEvacuations}
-              onProvinceSelect={handleProvinceSelect}
-              onDistrictSelect={handleDistrictSelect}
-              onOpenEventKg={handleOpenEventKg}
-              telemetryBusRef={telemetryBusRef}
-              onViewportSettled={handleViewportSettled}
-            />
-          </Suspense>
+          shellPainted ? (
+            <Suspense
+              fallback={<div className="sifi-map-skeleton" aria-hidden="true" />}
+            >
+              <LeafletMap
+                ref={mapRef}
+                theme={theme}
+                basemap={basemap}
+                isMobile={isMobile}
+                isLiteMode={isLiteMode}
+                maxMarkers={maxMarkers}
+                clusterRadius={clusterRadius}
+                disableMapAnimations={disableMapAnimations}
+                initialViewport={route.mapQuery}
+                provinces={provinces}
+                selectedProvince={selectedProvince}
+                selectedDistrict={selectedDistrict}
+                focusedEntity={focusedEntity}
+                drilldownData={drilldownData}
+                showFloods={showFloods}
+                showEvacuations={showEvacuations}
+                onProvinceSelect={handleProvinceSelect}
+                onDistrictSelect={handleDistrictSelect}
+                onOpenEventKg={handleOpenEventKg}
+                telemetryBusRef={telemetryBusRef}
+                onViewportSettled={handleViewportSettled}
+              />
+            </Suspense>
+          ) : (
+            <div className="sifi-map-skeleton" aria-hidden="true" />
+          )
         }
         controls={
           <MapControls

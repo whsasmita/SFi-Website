@@ -33,19 +33,20 @@ function escapeHtml(str = '') {
 const CRITICAL_SHELL_CSS = `<style id="sifi-critical-css">
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body,#root{width:100%;height:100%;overflow:hidden;background:#e2e8f0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a}
-.sifi-ssg-shell{position:relative;width:100%;height:100dvh;overflow:hidden;background:#e2e8f0}
-.sifi-ssg-map{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 45%,#f1f5f9 0%,#e2e8f0 70%,#cbd5e1 100%)}
-.sifi-ssg-chrome{position:absolute;top:10px;left:10px;right:10px;z-index:900;display:flex;flex-direction:column;gap:8px;max-width:820px}
-.sifi-ssg-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 12px;background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:14px;box-shadow:0 2px 6px rgba(15,23,42,.12)}
-.sifi-ssg-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0f172a;min-height:44px}
-.sifi-ssg-logo{width:32px;height:32px;border-radius:6px;background:#0284c7;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
-.sifi-ssg-title{font-size:18px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1.1;margin:0}
-.sifi-ssg-sub{font-size:11.5px;color:#475569;margin-top:2px;display:block}
+.sifi-ssg-shell,.sifi-map-shell{position:relative;width:100%;height:100dvh;overflow:hidden;background:#e2e8f0}
+.sifi-ssg-map,.sifi-map-stage,.sifi-map-skeleton{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:radial-gradient(circle at 50% 45%,#f1f5f9 0%,#e2e8f0 70%,#cbd5e1 100%)}
+.sifi-ssg-chrome,.sifi-top-chrome{position:absolute;top:10px;left:10px;right:10px;z-index:900;display:flex;flex-direction:column;gap:8px;max-width:820px;pointer-events:none}
+.sifi-ssg-header,.sifi-glass-header{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 12px;background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:14px;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.sifi-ssg-brand,.sifi-header-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#0f172a;min-height:44px}
+.sifi-ssg-logo,.sifi-brand-logo{width:32px;height:32px;border-radius:6px;flex-shrink:0}
+.sifi-ssg-logo{background:#0284c7;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.sifi-ssg-title,.sifi-brand-title{font-size:18px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1.1;margin:0}
+.sifi-ssg-sub,.sifi-brand-subtitle{font-size:11.5px;color:#475569;margin-top:2px;display:block}
 .sifi-ssg-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 11px;border-radius:999px;background:#0369a1;color:#fff;font-size:13px;font-weight:600;width:fit-content}
-.sifi-ssg-seo{position:absolute;left:8px;bottom:36px;z-index:830;max-width:min(92vw,540px)}
-.sifi-ssg-seo details{background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:10px;padding:5px 10px;font-size:11.5px}
-.sifi-ssg-seo summary{cursor:pointer;font-weight:600;color:#334155}
-@media(max-width:639px){.sifi-ssg-sub{display:none}.sifi-ssg-title{font-size:17px;letter-spacing:.16em}}
+.sifi-ssg-seo,.sifi-seo-footer{position:absolute;left:8px;bottom:36px;z-index:830;max-width:min(92vw,540px)}
+.sifi-ssg-seo details,.sifi-seo-details{background:rgba(255,255,255,.95);border:1px solid rgba(15,23,42,.12);border-radius:10px;padding:5px 10px;font-size:11.5px}
+.sifi-ssg-seo summary,.sifi-seo-summary-btn{cursor:pointer;font-weight:600;color:#334155}
+@media(max-width:639px){.sifi-ssg-sub,.sifi-brand-subtitle{display:none}.sifi-ssg-title,.sifi-brand-title{font-size:17px;letter-spacing:.16em}}
 </style>`;
 
 function injectRouteSeoIntoHtml(templateHtml, {
@@ -88,8 +89,9 @@ function injectRouteSeoIntoHtml(templateHtml, {
     <meta name="twitter:title" content="${escapeHtml(safeTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(safeDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />
     ${CRITICAL_SHELL_CSS}
-    ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+    ${jsonLd ? `<script type="application/ld+json" data-sifi-jsonld="true">${JSON.stringify(jsonLd)}</script>` : ''}
   `;
 
   let html = templateHtml
@@ -179,13 +181,12 @@ function main() {
     ogImageAlt: 'SIFI — Sistem Inventory of Flood Information | Peta Banjir Interaktif',
     jsonLd: buildHomeJsonLd({ stats }),
     crawlerBodyHtml: `
-      <header><h1>SIFI — Sistem Inventory of Flood Information</h1></header>
       <section>
         <h2>Ringkasan Inventaris Banjir &amp; Knowledge Graph Spasial</h2>
         <p>Platform Web GIS interaktif dan grafik pengetahuan RDF/SPARQL untuk pemetaan kejadian banjir (${stats.totalEvents} laporan), ${stats.totalFloodLocations} lokasi terdampak banjir, dan ${stats.totalEvacuationLocations} posko evakuasi pada 77 provinsi (periode 2024–2026).</p>
       </section>
       <nav aria-label="Daftar Peta Banjir Provinsi">
-        <h2>Indeks Peta Banjir per Provinsi</h2>
+        <h3>Indeks Peta Banjir per Provinsi</h3>
         <ul>${provinceLinksHtml}</ul>
       </nav>
     `,
@@ -212,10 +213,9 @@ function main() {
         eventsCount: evCount,
       }),
       crawlerBodyHtml: `
-        <header><h1>Peta &amp; Data Banjir Provinsi ${escapeHtml(cleanName)} — SIFI</h1></header>
         <nav aria-label="Breadcrumb"><a href="/">Beranda SIFI</a> &rsaquo; <span>Provinsi ${escapeHtml(cleanName)}</span></nav>
         <section>
-          <h2>Statistik Spasial Banjir ${escapeHtml(cleanName)}</h2>
+          <h2>Statistik Spasial Banjir Provinsi ${escapeHtml(cleanName)} — SIFI</h2>
           <p>Wilayah Provinsi ${escapeHtml(cleanName)} (koordinat pusat ${prov.lat}, ${prov.lng}) memiliki ${evCount} kejadian banjir tercatat pada SIFI Semantic Flood Inventory.</p>
         </section>
       `,
@@ -244,9 +244,11 @@ function main() {
       ogImageAlt: `${evTitle} — SIFI`,
       jsonLd: buildEventJsonLd({ event: ev }),
       crawlerBodyHtml: `
-        <header><h1>${escapeHtml(evTitle)}</h1></header>
         <nav aria-label="Breadcrumb"><a href="/">Beranda SIFI</a> &rsaquo; <span>Event #${ev.articleId}</span></nav>
-        <p>Tanggal pencatatan: ${escapeHtml(ev.publishDate || 'Recorded Date')} • ID Artikel Knowledge Graph: #${ev.articleId}.</p>
+        <section>
+          <h2>${escapeHtml(evTitle)}</h2>
+          <p>Tanggal pencatatan: ${escapeHtml(ev.publishDate || 'Recorded Date')} • ID Artikel Knowledge Graph: #${ev.articleId}.</p>
+        </section>
       `,
     });
     fs.writeFileSync(path.join(outDir, 'index.html'), evHtml);

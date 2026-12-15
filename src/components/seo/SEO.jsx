@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import {
   SITE_URL,
   SITE_NAME,
@@ -7,12 +7,67 @@ import {
   clampDescription,
 } from '../../seo/seoUtils.js';
 
+function upsertMeta(attrName, attrValue, content) {
+  const selector = `meta[${attrName}="${attrValue}"]`;
+  const existing = Array.from(document.head.querySelectorAll(selector));
+  let el = existing[0];
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+  // Remove any accidental duplicates
+  for (let i = 1; i < existing.length; i += 1) {
+    existing[i].remove();
+  }
+}
+
+function upsertLink(rel, href, extraAttrs = {}) {
+  const extraSelector = Object.entries(extraAttrs)
+    .map(([k, v]) => `[${k}="${v}"]`)
+    .join('');
+  const selector = `link[rel="${rel}"]${extraSelector}`;
+  const existing = Array.from(document.head.querySelectorAll(selector));
+  let el = existing[0];
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    Object.entries(extraAttrs).forEach(([k, v]) => el.setAttribute(k, v));
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+  for (let i = 1; i < existing.length; i += 1) {
+    existing[i].remove();
+  }
+}
+
+function upsertJsonLd(jsonLd) {
+  const existing = Array.from(
+    document.head.querySelectorAll('script[type="application/ld+json"]')
+  );
+  if (!jsonLd) {
+    existing.forEach((node) => node.remove());
+    return;
+  }
+  let el = existing[0];
+  if (!el) {
+    el = document.createElement('script');
+    el.setAttribute('type', 'application/ld+json');
+    el.setAttribute('data-sifi-jsonld', 'true');
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(jsonLd);
+  for (let i = 1; i < existing.length; i += 1) {
+    existing[i].remove();
+  }
+}
+
 /**
  * <SEO /> Component
- * Dynamically manages document metadata per route (Home, Province, Event, 404)
- * utilizing React 19 native <head> hoisting + HTML lang synchronization.
- * Ensures canonical URLs strip map state query params (?lat=&lng=&z=&layers=)
- * to prevent duplicate content indexing.
+ * Synchronizes document metadata in-place on <head> per route (Home, Province, Event, 404)
+ * without duplicating prerendered static tags from `prerenderSeo.mjs`.
+ * Ensures canonical URLs always strip map state query params (?lat=&lng=&z=&layers=).
  */
 export default function SEO({
   title = 'SIFI — Sistem Inventory of Flood Information | Peta Banjir',
@@ -32,65 +87,67 @@ export default function SEO({
   const absoluteOgImage = ogImage.startsWith('http')
     ? ogImage
     : `${SITE_URL}/${ogImage.replace(/^\/+/, '')}`;
+  const robotsContent = noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
+  const jsonLdSerialized = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
-    }
-  }, [lang]);
+    if (typeof document === 'undefined') return;
 
-  return (
-    <>
-      <title>{safeTitle}</title>
-      <meta name="description" content={safeDescription} />
-      <meta
-        name="robots"
-        content={
-          noindex
-            ? 'noindex, follow'
-            : 'index, follow, max-image-preview:large, max-snippet:-1'
-        }
-      />
-      <meta name="theme-color" content={themeColor} />
+    document.documentElement.lang = lang;
+    document.title = safeTitle;
 
-      {/* Clean Canonical URL (strips ?lat=&lng=&z=&layers= query params) */}
-      <link rel="canonical" href={canonicalUrl} />
+    upsertMeta('name', 'description', safeDescription);
+    upsertMeta('name', 'robots', robotsContent);
+    upsertMeta('name', 'theme-color', themeColor);
 
-      {/* Bilingual Hreflang Annotations (ID & EN) */}
-      <link rel="alternate" hrefLang="id" href={canonicalUrl} />
-      <link rel="alternate" hrefLang="en" href={`${canonicalUrl}?lang=en`} />
-      <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
+    // Strictly single clean canonical URL (strips ?lat=&lng=&z=&layers=)
+    upsertLink('canonical', canonicalUrl);
 
-      {/* Open Graph (1200x630) */}
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={safeTitle} />
-      <meta property="og:description" content={safeDescription} />
-      <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:image" content={absoluteOgImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={ogImageAlt} />
-      <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
-      <meta
-        property="og:locale:alternate"
-        content={lang === 'en' ? 'id_ID' : 'en_US'}
-      />
+    // Bilingual Hreflang annotations (single set, no duplicates)
+    upsertLink('alternate', canonicalUrl, { hreflang: 'id' });
+    upsertLink('alternate', `${canonicalUrl}?lang=en`, { hreflang: 'en' });
+    upsertLink('alternate', canonicalUrl, { hreflang: 'x-default' });
 
-      {/* Twitter Card */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={safeTitle} />
-      <meta name="twitter:description" content={safeDescription} />
-      <meta name="twitter:image" content={absoluteOgImage} />
-      <meta name="twitter:image:alt" content={ogImageAlt} />
+    // Open Graph (1200x630)
+    upsertMeta('property', 'og:site_name', SITE_NAME);
+    upsertMeta('property', 'og:title', safeTitle);
+    upsertMeta('property', 'og:description', safeDescription);
+    upsertMeta('property', 'og:type', ogType);
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', absoluteOgImage);
+    upsertMeta('property', 'og:image:width', '1200');
+    upsertMeta('property', 'og:image:height', '630');
+    upsertMeta('property', 'og:image:alt', ogImageAlt);
+    upsertMeta('property', 'og:locale', lang === 'en' ? 'en_US' : 'id_ID');
+    upsertMeta(
+      'property',
+      'og:locale:alternate',
+      lang === 'en' ? 'id_ID' : 'en_US'
+    );
 
-      {/* Structured Data JSON-LD */}
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
-    </>
-  );
+    // Twitter Card
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', safeTitle);
+    upsertMeta('name', 'twitter:description', safeDescription);
+    upsertMeta('name', 'twitter:image', absoluteOgImage);
+    upsertMeta('name', 'twitter:image:alt', ogImageAlt);
+
+    // Structured Data JSON-LD (in-place update, zero duplicate scripts)
+    upsertJsonLd(jsonLdSerialized ? JSON.parse(jsonLdSerialized) : null);
+  }, [
+    safeTitle,
+    safeDescription,
+    robotsContent,
+    themeColor,
+    canonicalUrl,
+    ogType,
+    absoluteOgImage,
+    ogImageAlt,
+    lang,
+    jsonLdSerialized,
+  ]);
+
+  return null;
 }
